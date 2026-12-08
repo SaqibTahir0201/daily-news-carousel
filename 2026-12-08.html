@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Tech Intelligence — 2026-12-08</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+h2 { color: #f0883e; margin-top: 40px; }
+h3 { color: #79c0ff; }
+h4 { color: #a5d6ff; margin-bottom: 4px; }
+strong { color: #ffa657; }
+code { background: #161b22; padding: 2px 6px; border-radius: 4px; }
+hr { border-color: #30363d; }
+a { color: #58a6ff; }
+</style>
+</head>
+<body>
+
+<h1>🌍 DAILY TECH INTELLIGENCE — 2026-12-08</h1>
+<p><strong>DATE:</strong> Tuesday, December 8, 2026 (Pakistan Standard Time)<br>
+<strong>Written for:</strong> a MERN / full-stack JavaScript developer moving into backend, system design, AI agents and creative development.</p>
+
+<hr>
+
+<h2>⚡ TODAY IN 60 SECONDS</h2>
+
+<h3>1. Four big AI companies agreed to make "agent context" portable between products</h3>
+<p><strong>WHAT HAPPENED:</strong> On December 7, OpenAI, Microsoft, NVIDIA and Notion published a joint letter launching a working group called <strong>Interoperable Context</strong>. The promise: the instructions, skills, plugins and knowledge bases you give to one AI agent should work in another company's agent too. Status: <strong>ANNOUNCED</strong> — it is a pledge, not a shipped specification. No new spec and no timeline were named.</p>
+<p><strong>WHAT IS THIS?</strong></p>
+<p><strong>TERM:</strong> Agent context</p>
+<p><strong>SIMPLE MEANING:</strong> "Context" is everything an AI agent needs besides the model itself — your rules, your preferred style, your company documents, the tools it is allowed to call. The model is the engine; context is the map, the fuel and the house rules.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> You write an <code>AGENTS.md</code> file in your repo saying "use TypeScript strict mode, never edit <code>/dist</code>, run <code>npm test</code> before finishing." That file is context. Today it works in some coding agents but not others. The initiative wants one file to work everywhere.</p>
+<p><strong>WHY IT MATTERS:</strong> Right now, switching AI agents means re-teaching everything. That is vendor lock-in through knowledge, not through code.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You are learning AI agents and MCP. The four standards named as the foundation — <strong>MCP, AGENTS.md, Agent Skills, Agent Plugins</strong> — are exactly the layer you should be building on. This announcement is a strong signal that MCP is now the industry's default plumbing, not a niche Anthropic project.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Keep learning MCP. Write an <code>AGENTS.md</code> in your next repo today — it takes 10 minutes and is already a real standard.</p>
+
+<h3>2. The official MCP servers shipped 32 security fixes — 5 of them critical</h3>
+<p><strong>WHAT HAPPENED:</strong> On December 5 the <code>modelcontextprotocol/servers</code> project released <strong>v2.7.0</strong>, fixing 32 security advisories: 5 critical, 11 high, 9 medium, 7 low. All five critical bugs are in <code>mcp-server-git</code> — the server that gives AI agents Git tools. A malicious repository could make the server execute programs defined by that repository. Status: <strong>CONFIRMED</strong> (official release notes).</p>
+<p><strong>WHAT IS THIS?</strong></p>
+<p><strong>TERM:</strong> MCP (Model Context Protocol)</p>
+<p><strong>SIMPLE MEANING:</strong> MCP is a standard way for an AI model to talk to outside tools — files, databases, Git, APIs. Think of it as "REST for AI tools": the agent is the client, an MCP server exposes tools, and both sides agree on the message format.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> An MCP Git server exposes tools like <code>git_status</code>, <code>git_add</code>, <code>git_merge</code>. Your AI coding agent calls them instead of you typing commands.</p>
+<p><strong>WHY IT MATTERS:</strong> The flaws are <em>command injection</em> — a repo's own Git config (e.g. <code>gpg.program</code>) named a program, and the server ran it. That means cloning an untrusted repo and pointing an agent at it could run attacker code on your machine.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You run AI coding agents. If any of them use <code>mcp-server-git</code>, you are directly exposed. This is also a perfect lesson in a backend rule you already half-know: <strong>never let untrusted data decide which program you execute.</strong></p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Today. Pin <code>mcp-server-git==2026.12.5</code>, <code>@modelcontextprotocol/server-filesystem@2.4.2</code> in your MCP config and clear your <code>uvx</code>/<code>npx</code> cache. Unpinned <code>npx -y</code> silently reuses the old vulnerable build.</p>
+
+<h3>3. A security researcher proved your AI prompts are not private</h3>
+<p><strong>WHAT HAPPENED:</strong> HD Moore (Dragos) sent ~2 million prompts to popular AI services from July to November 2026. Each prompt carried a unique "canary" — a one-off URL and a real-but-empty AWS key. If anyone ever used them, he knew exactly which prompt leaked and where. Findings: at least <strong>three AI hosting providers were breached</strong> and none noticed until told; resellers logged prompts; and some providers read prompts that were explicitly flagged "Zero Data Retention." OpenRouter responded by off-boarding three providers and removing 125 endpoints from ZDR eligibility. Status: <strong>CONFIRMED</strong> (published research + provider disclosures + Ars Technica).</p>
+<p><strong>WHAT IS THIS?</strong></p>
+<p><strong>TERM:</strong> AI router / AI gateway</p>
+<p><strong>SIMPLE MEANING:</strong> A middleman service that takes your prompt and forwards it to whichever model provider is cheapest or fastest right now. You call one API; it fans out to many backends.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> You call OpenRouter from your Express backend. OpenRouter forwards your request to a reseller, which forwards it to the actual GPU host. Three companies touched your prompt and you contracted with one.</p>
+<p><strong>TERM:</strong> Canary token</p>
+<p><strong>SIMPLE MEANING:</strong> A fake secret planted on purpose, which is useless to you but monitored. If it is ever used, you have proof of a leak.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You are building AI features on Node/Express. This is the practical rule: <strong>treat every prompt you send to a third party as a public log entry.</strong> No API keys, no customer PII, no DB connection strings in prompts — even with a privacy flag set.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Add a secret-scrubbing step in your AI service layer before any outbound LLM call. 30 minutes of work.</p>
+
+<h3>4. GitHub Copilot now picks the models for you, per turn</h3>
+<p><strong>WHAT HAPPENED:</strong> GitHub published its engineering writeup on December 7 for <strong>Copilot Fusion</strong>, now generally available on all Copilot plans. Instead of you choosing a model, Fusion decides per turn which models run, how they cooperate, and how hard each thinks. GitHub reports Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about one-third the cost per task of Claude Code with Opus 5.5 Max, and 71.2% on Terminal-Bench 4.1. Status: <strong>CONFIRMED</strong> for GA; benchmark numbers are <strong>vendor-reported ANALYSIS</strong> against independent leaderboards as of Dec 4.</p>
+<p><strong>WHAT IS THIS?</strong></p>
+<p><strong>TERM:</strong> Model routing / orchestration</p>
+<p><strong>SIMPLE MEANING:</strong> Deciding at runtime which AI model should handle each small step, instead of using one expensive model for everything.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> Three patterns GitHub actually ships — <strong>Single</strong> (one model answers), <strong>Cascade</strong> (a cheap model drafts, a judge model scores it 1–5, scores under 3 escalate to a stronger model), <strong>Critique</strong> (one model drafts, up to three critics from a different model family review, the original revises).</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is the single most copyable architecture in today's news. Cascade and Critique are patterns you can implement in Node/Express in an afternoon, and they are how you cut AI costs by 50–80% in a real product. This is backend engineering, not AI research.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Build a tiny Cascade router in Express this week (details in "What I should learn today").</p>
+
+<h3>5. Next.js 16.5 is out, and it was partly designed for AI agents</h3>
+<p><strong>WHAT HAPPENED:</strong> Next.js 16.5 shipped December 2, 2026. Headlines: Turbopack cold-start compile <strong>4× faster</strong> than 16.4.6 on Vercel's own dashboard benchmark; <code>next build --analyze</code> generates a bundle report from the production build; Turbopack disk-cache garbage collection on by default; <code>prefetch="navigation"</code> per-link; experimental <strong>Go Route Handlers</strong> (<code>route.go</code> next to your TypeScript routes); a sandboxed "safe mode" for image optimization; and <code>next upgrade --ci</code>, which sets up a GitHub Action where a coding agent upgrades your app and opens a PR. Vercel explicitly says they optimised builds because developers now run <em>fleets of agents</em> spinning up dozens of Next.js servers on one machine. Also announced: a scheduled Next.js security release on <strong>December 15, 2026</strong>. Status: <strong>CONFIRMED</strong> (official blog + GitHub release).</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Next.js is your stack. Two things are actionable immediately: the bundle analyzer (free performance wins) and the Dec 15 security release (plan a patch window).</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Run <code>next build --analyze</code> on your biggest Next.js project and look at the three heaviest routes.</p>
+
+<hr>
+
+<h2>🔥 BIGGEST DEVELOPMENTS</h2>
+
+<h3>1. Interoperable Context — and the companies who did <em>not</em> sign</h3>
+<p><strong>WHAT HAPPENED:</strong> Covered above. The detail worth your attention: the group is built on <strong>Anthropic's</strong> MCP and Agent Skills — and Anthropic is not a founding member. Neither is Google. No governance model was described. The letter also explicitly <em>excludes</em> conversation histories, memories and personalization data from what will be made portable.</p>
+<p><strong>WHY DOES IT MATTER?</strong> Read the exclusion list carefully, because it tells you where lock-in is moving. Tool connections (MCP) are already portable. What an agent <em>learned about you over time</em> is not, and nobody promised it would be. That is the valuable asset now.</p>
+<p><strong>TERM:</strong> Agent memory</p>
+<p><strong>SIMPLE MEANING:</strong> Information an agent accumulates across sessions — your preferences, past decisions, corrections you made — stored outside the model so it persists after the conversation ends.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> You tell an agent "I prefer Mongoose over the raw MongoDB driver." A memory layer writes that to a database and injects it into future prompts. Technically it is usually a MongoDB/Postgres collection plus a retrieval step — very ordinary backend work.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Agent memory is a CRUD + retrieval problem, which is exactly your skillset. If you want one differentiating AI skill as a MERN developer, memory systems are more within reach than model training will ever be.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> MCP server authoring, <code>AGENTS.md</code>, and a simple memory store in MongoDB (write, retrieve by relevance, inject into prompt).</p>
+
+<h3>2. MCP reference servers v2.7.0 — 54 security fixes in 25 days</h3>
+<p><strong>WHAT HAPPENED:</strong> Beyond the 32 fixes on Dec 5, look at the trend: v2.4.0 (Nov 11) fixed 6, v2.5.0 (Nov 18) fixed 8, v2.6.0 (Nov 27) fixed 8, v2.7.0 (Dec 5) fixed 32. One external reporter account is credited with 25 of the 32. At least one further critical advisory was deferred to a future v2.8.0 — meaning the surface is not fully closed yet.</p>
+<p><strong>WHY DOES IT MATTER?</strong> This is what an immature ecosystem looks like under its first serious security audit. Importantly, the flaws are in <em>reference implementations</em>, not in the MCP protocol itself. The protocol is fine; the sample servers were written assuming a friendly environment.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> A direct architectural lesson for anything you build with agents: <strong>the tool server is a security boundary, not a convenience wrapper.</strong> If an agent can call your tool, treat every input as hostile, exactly like an Express route handler.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> Command injection, path traversal, and version pinning in agent toolchains.</p>
+
+<h3>3. The AI supply chain leaks — and "Zero Data Retention" did not save anyone</h3>
+<p><strong>WHAT HAPPENED:</strong> Covered above. Extra details worth knowing: in the largest breach, attackers copied requests <em>at the provider's front door</em> — even requests the provider rejected before any model ran. Stolen AWS keys were validated within hours and used to list S3 buckets, search Secrets Manager and Parameter Store, and try to create IAM users. Together AI's own disclosure says the leak path started when <strong>an AI coding agent committed a credential</strong> into a public repo.</p>
+<p><strong>TERM:</strong> Zero Data Retention (ZDR)</p>
+<p><strong>SIMPLE MEANING:</strong> A flag or contract term saying the provider will not store your prompt after answering. It is a <em>policy</em> promise, not a technical guarantee — and until this research, nobody independently verified it.</p>
+<p><strong>WHY DOES IT MATTER?</strong> This reframes AI providers as a <strong>supply chain</strong>, with the same risks as npm. You do not just trust the company you pay; you trust everyone they silently forward to.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Two concrete rules for your code. (1) Scrub secrets and PII before any outbound LLM call. (2) That Together AI detail is a warning about your own workflow: an AI agent with write access to your repo can leak a credential. Keep agents away from <code>.env</code>, and keep secret-scanning on in GitHub.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> Secret management, pre-commit secret scanning (gitleaks / GitHub push protection), and data minimisation in prompts.</p>
+
+<h3>4. Copilot Fusion: routing is now a product feature, not a research idea</h3>
+<p><strong>WHAT HAPPENED:</strong> Covered above. The architectural detail GitHub published is unusually useful: they keep <strong>one root model owning the conversation</strong> and only switch when the task genuinely changes, because switching models throws away the prompt cache.</p>
+<p><strong>TERM:</strong> Prompt caching</p>
+<p><strong>SIMPLE MEANING:</strong> Providers can cache the processed form of a long, repeated prompt prefix. Re-sending the same prefix to the same model is much cheaper and faster. Switching models throws that cache away.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> Your agent has a 40k-token conversation history. Sending turn 51 to the same model is cheap. Sending it to a different model means re-processing all 40k tokens at full price.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is a caching and cost problem — core backend engineering. It is also a direct answer to "how do I make AI features affordable?", which is a question you will be asked in interviews and in client work.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> Cascade routing, LLM-as-judge scoring, prompt caching economics.</p>
+
+<h3>5. Next.js 16.5 ships a Go runtime — the "JS framework" is quietly becoming polyglot</h3>
+<p><strong>WHAT HAPPENED:</strong> 16.5 includes experimental <strong>Go Route Handlers</strong>: you can write <code>route.go</code> beside your TypeScript routes. Vercel also began rewriting the <code>next start</code> server itself in Go. Status: <strong>EARLY / EMERGING</strong> — explicitly experimental.</p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> A route handler is the Next.js equivalent of an Express endpoint — a file that receives a request and returns a response. Until now it had to be JS/TS. Now a single route can be compiled Go.</p>
+<p><strong>WHY DOES IT MATTER?</strong> Node.js is excellent at I/O-bound work (waiting on databases and APIs) but weak at CPU-bound work (image processing, parsing, crypto, heavy data transforms) because it is effectively single-threaded per process. Teams usually solve that with a separate microservice. 16.5 offers a third option: keep one app, use a faster language only for the hot endpoint.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Do not learn Go today. But understand the <em>reason</em>, because it is a system-design interview answer: "Node blocks on CPU-bound work, so you move that work off the event loop — to a worker, a queue, or a different runtime."</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM<br>
+<strong>WHAT SHOULD I LEARN?</strong> The event loop, CPU-bound vs I/O-bound work, and Node <code>worker_threads</code>. Skip Go for now.</p>
+
+<h3>6. Cohere open-sourced strong speech-to-text under Apache 2.0</h3>
+<p><strong>WHAT HAPPENED:</strong> Cohere released <strong>Transcribe 2</strong> (2B parameters) and <strong>Transcribe 2 Nano</strong> (450M) under the Apache 2.0 licence. 14 languages, automatic language detection, word-level timestamps, verbatim or cleaned-up output modes. Reported 4.39% word error rate on the Hugging Face Open ASR English leaderboard. Nano is designed to run on everyday devices. Status: <strong>CONFIRMED</strong> (Cohere blog, models on Hugging Face).</p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM:</strong> Open weights + Apache 2.0</p>
+<p><strong>SIMPLE MEANING:</strong> You can download the model file and run it on your own server, and the licence permits commercial use. Many "open" AI models forbid commercial use; Apache 2.0 does not.</p>
+<p><strong>TERM:</strong> Word Error Rate (WER)</p>
+<p><strong>SIMPLE MEANING:</strong> The percentage of words a transcription system gets wrong. 4.39% ≈ roughly 4 mistakes per 100 words. Lower is better.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> This is the most immediately <em>buildable</em> item in today's news. Voice input is a feature you can add to a MERN app, and self-hosting means no per-minute API bill and no audio leaving your server — which, given story #3, matters.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM<br>
+<strong>WHAT SHOULD I LEARN?</strong> Audio upload handling in Express, and calling a local inference server (vLLM or similar) from Node.</p>
+
+<h3>7. Interesting, but not important for you right now</h3>
+<ul>
+<li><strong>California's Assure Act</strong> (auditors placed inside AI companies) and the federal <strong>SAFE AI Act</strong> discussion draft. ⚪ NOT IMPORTANT RIGHT NOW — real policy, zero effect on your learning plan. Watch only if open-weight models get restricted, since that would change which models you can self-host.</li>
+<li><strong>California SB 951</strong> requiring layoff notices to name AI as a cause, effective Jan 1, 2027. ⚪ NOT IMPORTANT RIGHT NOW. (Note: summaries saying July 2027 are wrong.)</li>
+<li><strong>Oracle −9.4%, NVIDIA −6%, chip index −4%</strong> on OpenAI revenue reports. ⚪ NOT IMPORTANT RIGHT NOW — market noise, not a technical signal.</li>
+<li><strong>WPP Media forecasting generative-search advertising above $120B by 2030.</strong> ⚪ NOT IMPORTANT RIGHT NOW for your skills.</li>
+<li><strong>AI labs reportedly finding a weakness in elliptic-curve cryptography</strong>, with browsers moving to phase out P-256 certificates. 🟡 RELATED but <strong>EARLY / unverified in public detail</strong> — do not act on it, and do not repeat it as fact. If it holds up, TLS certificate migration becomes an ops topic in 2027. File it; don't study it.</li>
+<li><strong>AI systems resolving 32 of 100 long-open maths problems at ~$100 compute each; robotics releases (Spirit v1.8 at 40.4% success on unfamiliar tasks); AI in cancer-related neurology.</strong> ⚪ NOT IMPORTANT for your career. The only transferable lesson is the one in the next section.</li>
+</ul>
+
+<hr>
+
+<h2>🤖 AI &amp; AI AGENTS</h2>
+
+<h3>Deep dive: Cascade and Critique — the two agent patterns you can copy today</h3>
+<p><strong>WHAT IS IT?</strong> Two concrete multi-model workflows that GitHub documented publicly for Copilot Fusion.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> An hour-long coding task can mean hundreds of model calls. Most are routine (read a file, fix an import). A few decide whether the task succeeds. Send everything to the strongest model and you overpay massively. Send everything to a cheap model and the hard parts fail. You need to tell them apart — cheaply.</p>
+<p><strong>HOW DOES IT WORK?</strong></p>
+<ul>
+<li><strong>Cascade:</strong> a cheap model attempts the task → a read-only "judge" model scores the result 1–5 → score ≥3 accepts the draft → score &lt;3 escalates to a stronger model to repair.</li>
+<li><strong>Critique:</strong> one model drafts → up to three critics <em>from a different model family</em> review in parallel → feedback is aggregated → the original model revises.</li>
+</ul>
+<p><strong>TERM:</strong> LLM-as-judge</p>
+<p><strong>SIMPLE MEANING:</strong> Using one AI model to grade another AI model's output against criteria you write down.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> A cheap model writes a product description. A judge model is asked: "Score 1–5 — does this mention the price, stay under 60 words, and avoid superlatives?" Score 2 → re-run with the expensive model.</p>
+<p><strong>WHY ARE PEOPLE USING IT?</strong> Because it moves AI quality from "hope the model is good" to "measure and escalate" — and because it cuts cost dramatically. GitHub's reported figure is first place on the Coding Agent Index at roughly one-third the cost per task.</p>
+<p><strong>HOW COULD I USE IT IN A REAL PROJECT?</strong> In an Express service: <code>POST /generate</code> → call a cheap model → call a judge with a scoring rubric → if score &lt; 3, call the strong model → log model used, score, tokens and cost to MongoDB. You now have a cost dashboard and a quality metric, which almost no junior AI feature has.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Writing scoring rubrics, structured output (forcing the judge to return strict JSON), timeouts and fallbacks, and per-request cost logging.</p>
+<p><strong>DO I NEED TO LEARN THIS NOW?</strong> Yes. It is the highest-leverage AI skill on this list for a backend developer, and it requires no new framework.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH &nbsp;|&nbsp; <strong>LEARN DEEPLY</strong></p>
+
+<h3>AI research → the only transferable lesson</h3>
+<p><strong>SCIENCE RESULT:</strong> AI systems have resolved 32 of 100 widely-studied open mathematics problems since May, at roughly $100 of compute each.</p>
+<p><strong>WHY AM I TELLING YOU THIS?</strong> Not for the maths. The maths does not affect your career at all.</p>
+<p><strong>TECHNOLOGY LESSON:</strong> The economics. ~$100 per solved problem means these systems run <em>many parallel attempts</em> and keep the ones that verify. That only works when you have a cheap, automatic way to check whether an answer is correct.</p>
+<p><strong>WHAT THIS MEANS:</strong> The architecture is: generate many candidates in parallel → verify each automatically → keep the winners. The expensive part is generation; the <em>valuable</em> part is the verifier.</p>
+<p><strong>WHY YOU CARE:</strong> This is the same shape as Cascade above, and the same shape as a test suite. In maths, the verifier is a proof checker. In coding agents, it is your unit tests. In your own app, it is a validation function. The practical takeaway for a backend developer: <strong>AI output becomes reliable when you build a cheap automatic checker around it, not when you buy a better model.</strong></p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED (the architecture) / ⚪ NOT IMPORTANT (the mathematics) &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM &nbsp;|&nbsp; <strong>UNDERSTAND THE BASICS</strong></p>
+
+<h3>Interesting AI news — but not something you need to learn</h3>
+<ul>
+<li><strong>MiniMax M4</strong> (2.74T total / 66B active parameters, 1M-token context, $0.80 per 1M input tokens) — open weights delayed. Note: MiniMax endpoints are central to the prompt-theft story above. ⚪ WATCH ONLY.</li>
+<li><strong>Ant's Ling-3.2-flash</strong> (560B total / 25B active, multimodal, open-sourced). ⚪ WATCH ONLY. One useful term below.</li>
+<li><strong>Goodfire's activation-probe safety monitors</strong> — reading a model's internal activations to detect misuse, unauthorized actions, reward hacking and prompt injection. 🟡 RELATED, interesting direction for AI security, but research-grade. WATCH ONLY.</li>
+<li><strong>Anthropic's randomized controlled trial</strong> giving Claude Code to 400 social scientists who had never used coding agents. ⚪ Not a skill, but worth noting that vendors are now running real RCTs instead of posting demos.</li>
+<li><strong>ElevenLabs video editing in Flows, Vidu S3, InvokeAI 7</strong> — creator tools. ⚪ IGNORE FOR NOW unless you need them for content.</li>
+</ul>
+<p><strong>TERM:</strong> MoE (Mixture of Experts) — "total" vs "active" parameters</p>
+<p><strong>SIMPLE MEANING:</strong> The model contains many specialist sub-networks ("experts") but only routes each token through a few of them. So a 560B-parameter model may only use 25B parameters per token.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> A hospital with 560 specialists. A patient does not see all of them — a router sends them to the 25 relevant ones. Same building, far less work per visit.</p>
+<p><strong>WHY IT MATTERS:</strong> It explains why huge models can be fast and cheap to serve, and why "parameter count" headlines are misleading. <em>Active</em> parameters drive cost and speed; <em>total</em> drives memory needed to host it.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Purely so you can read model announcements and pricing correctly. You will never train one. <strong>UNDERSTAND THE BASICS, then stop.</strong></p>
+
+<hr>
+
+<h2>💻 MERN / JAVASCRIPT / WEB</h2>
+
+<h3>Next.js 16.5 — what actually changed, and what you should do</h3>
+<p><strong>WHAT CHANGED?</strong> Faster Turbopack builds (4× faster cold compile vs 16.4.6 on Vercel's 30-core benchmark), bundle reports from the real production build, Turbopack disk-cache garbage collection on by default, per-link <code>prefetch="navigation"</code>, cross-deployment caching, experimental Go route handlers, sandboxed image optimization, and <code>next upgrade --ci</code>.</p>
+
+<h4>Feature 1: <code>next build --analyze</code></h4>
+<p><strong>WHAT IS IT?</strong> A bundle report generated directly from your production build's compilation step.</p>
+<p><strong>TERM:</strong> Bundle analysis</p>
+<p><strong>SIMPLE MEANING:</strong> A breakdown of which JavaScript packages are making your page download large, and how large each one is.</p>
+<p><strong>WHY WAS IT CREATED?</strong> Previously this needed a separate plugin whose numbers could drift from your real build output. Now it comes from the same compilation that ships.</p>
+<p><strong>SIMPLE EXAMPLE:</strong> You run it and discover a date library adding 70 KB to every page because one component imported the whole library instead of one function. You switch the import, and every route gets faster.</p>
+<p><strong>WHY SHOULD A NEXT.JS DEVELOPER CARE?</strong> Bundle size is the most reliable, least glamorous way to improve real-world performance scores. This is a 15-minute task with visible results.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Tree shaking, dynamic <code>import()</code>, and the client/server component boundary (anything marked <code>"use client"</code> ships JavaScript to the browser; server components do not).</p>
+<p><strong>SHOULD I LEARN IT? HOW DEEPLY?</strong> Yes — <strong>EXPERIMENT</strong> today, 15 minutes.</p>
+
+<h4>Feature 2: Request Insights (experimental)</h4>
+<p><strong>WHAT IS IT?</strong> Enable <code>experimental.requestInsights</code> in <code>next.config.ts</code> and <code>next dev</code> keeps the last 500 requests in memory. Select one in Next.js DevTools and see exactly how long compilation, module loading, data fetching and rendering each took. Vercel's own example: one metadata fetch accounted for 3.53 seconds of a 3.65-second request.</p>
+<p><strong>WHY WAS IT CREATED?</strong> "My page is slow" is useless information. You need to know <em>which stage</em> is slow.</p>
+<p><strong>WHAT EXISTING CONCEPT DOES IT IMPROVE?</strong> This is <strong>observability</strong> for App Router requests, built in instead of bolted on.</p>
+<p><strong>TERM:</strong> Observability</p>
+<p><strong>SIMPLE MEANING:</strong> Being able to tell what your system is doing from the outside — through logs, metrics and traces — without adding new code each time something breaks.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> A trace shows one request spent 3.5s in a single <code>fetch</code>. You add a cache to that one call and the page becomes 10× faster. Without the trace, you would have optimised the wrong thing.</p>
+<p><strong>WHY SHOULD A NEXT.JS DEVELOPER CARE?</strong> Because the most common performance mistake is an un-cached data fetch inside a layout or metadata function, running on every single request.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Spans and traces (the vocabulary of OpenTelemetry), and Next.js caching behaviour per fetch.</p>
+<p><strong>SHOULD I LEARN IT? HOW DEEPLY?</strong> <strong>EXPERIMENT</strong> — turn it on in dev on one project. 20 minutes.</p>
+
+<h4>Feature 3: <code>prefetch="navigation"</code></h4>
+<p><strong>WHAT IS IT?</strong> Setting <code>prefetch="navigation"</code> on an individual <code>&lt;Link&gt;</code> lets that link prefetch cached content that would otherwise be deferred until the click.</p>
+<p><strong>TERM:</strong> Prefetching</p>
+<p><strong>SIMPLE MEANING:</strong> Downloading a page's data before the user clicks, so the navigation feels instant.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> On a dashboard, the "Reports" link is the one everybody clicks next. Prefetch that one link and it opens instantly; leave the other twenty alone so you do not waste bandwidth.</p>
+<p><strong>WHY IT MATTERS:</strong> Prefetching everything is wasteful; prefetching nothing feels slow. Per-link control is the right trade-off, and it is a nice small lesson in caching: <em>cache what is likely to be needed, not everything.</em></p>
+<p><strong>SHOULD I LEARN IT?</strong> <strong>UNDERSTAND THE BASICS</strong> — 10 minutes of docs.</p>
+
+<h4>Feature 4: <code>next upgrade --ci</code> and sandboxed image optimization</h4>
+<p><strong>WHAT IS IT?</strong> <code>next upgrade --ci</code> sets up a GitHub Actions workflow where a coding agent upgrades your app and opens a pull request when a new release ships. Separately, an experimental <code>next/image</code> "safe mode" uses sandboxing and memory-safe image decoders to reduce risk when processing untrusted images.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Two signals. First, framework vendors now assume a coding agent is part of your CI pipeline — that is where the industry is heading, and it is good news for your agent skills. Second, the image safe mode exists because <em>decoding an image uploaded by a stranger is dangerous</em>. If your MERN app accepts avatar uploads, that applies to you too.</p>
+<p><strong>SHOULD I LEARN IT?</strong> <strong>WATCH ONLY</strong> on <code>--ci</code>. But do read your own image-upload path with fresh eyes.</p>
+<p><strong>⚠️ Also note:</strong> Vercel has announced a scheduled Next.js security release for <strong>December 15, 2026</strong>. Plan to patch that week.</p>
+
+<hr>
+
+<h2>🏗️ TODAY'S SYSTEM DESIGN CONCEPT</h2>
+
+<p><strong>CONCEPT:</strong><br>Cascade (tiered escalation with a cheap gatekeeper)</p>
+
+<p><strong>IN ONE SENTENCE:</strong><br>Try the cheap path first, check the result automatically, and only escalate to the expensive path when the check fails.</p>
+
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong><br>When requests vary wildly in difficulty but you only have one pipeline, you must size that pipeline for the hardest case — so you overpay on every easy request. Cascade lets most traffic take the cheap path while the hard minority still gets handled correctly.</p>
+
+<p><strong>SIMPLE REAL-WORLD EXAMPLE:</strong><br>A hospital triage desk. A nurse sees everyone first (cheap). Most people get treated there. A simple rule — "fever over 39, chest pain, trouble breathing" — escalates the rest to a specialist (expensive). You did not hire a specialist for every patient, and nobody serious got missed.</p>
+
+<p><strong>HOW IT WORKS:</strong></p>
+<ol>
+<li>Request arrives.</li>
+<li><strong>Tier 1</strong> handles it cheaply (cheap model, cached result, heuristic, small index).</li>
+<li>A <strong>verifier</strong> scores the result against written criteria. The verifier must be much cheaper than Tier 2, or the whole thing is pointless.</li>
+<li>Score passes → return. Score fails → <strong>Tier 2</strong> (expensive model, full computation) → return.</li>
+<li>Log tier used, score, latency and cost for every request.</li>
+</ol>
+<p>The two numbers that decide whether it works: the <strong>escalation rate</strong> (what fraction goes to Tier 2) and the <strong>verifier's cost</strong>. If 90% of traffic escalates, you have added latency and saved nothing.</p>
+
+<p><strong>WHERE IS IT USED?</strong> GitHub Copilot Fusion (documented Dec 7). CDN caching (edge cache → origin). Database query caching (Redis → MongoDB). Spam filtering (fast classifier → human review). Fraud detection. Search (keyword index → expensive semantic reranking).</p>
+
+<p><strong>HOW WOULD I USE IT WITH NODE / EXPRESS / MONGODB?</strong></p>
+<pre><code>// POST /api/summarize
+// 1. Tier 1: cheap model generates a summary
+// 2. Verifier: judge model returns strict JSON { score: 1-5, reason: string }
+// 3. if (score &gt;= 3) return summary
+//    else Tier 2: strong model regenerates
+// 4. Always insert into Mongo:
+//    { requestId, tier, score, inputTokens, outputTokens, costUsd, latencyMs, createdAt }
+//
+// Then query Mongo to answer the questions that actually matter:
+//   - What % of requests escalated?  (your escalation rate)
+//   - What did Cascade cost vs always using the strong model?
+//   - Which inputs escalate most? (those are your real hard cases)
+</code></pre>
+<p>Do not skip step 4. Without logging you cannot tell whether your cascade saves money or quietly wastes it.</p>
+
+<p><strong>COMMON MISTAKE:</strong><br>Making the verifier as expensive as Tier 2. If your judge is the same strong model you were trying to avoid, you now pay for both. The verifier must be cheap and narrowly scoped — a short rubric, a tiny model, a schema check, or plain code. <br>Second most common mistake: no timeout on the escalation path, so a slow Tier 2 call holds the user's request open forever.</p>
+
+<p><strong>WHAT I SHOULD BUILD TO LEARN IT:</strong><br>An Express endpoint <code>POST /summarize</code> implementing exactly the flow above, with a MongoDB <code>ai_requests</code> collection. Then run 50 mixed inputs through it and compute your escalation rate and total cost versus always-strong. That single number — "we cut AI cost 60% with a cascade, measured" — is a stronger portfolio line than any tutorial project.</p>
+
+<p><strong>DIFFICULTY:</strong><br>Intermediate (the code is easy; designing a verifier that is actually cheap and actually correlates with quality is the hard, interesting part).</p>
+
+<hr>
+
+<h2>🎨 CREATIVE DEVELOPMENT</h2>
+
+<h3>The measured truth about Three.js: development has moved to WebGPU and TSL</h3>
+<p><strong>WHAT HAPPENED:</strong> No new Three.js release today — the current version is <strong>r187</strong> (<code>three@0.187.0</code>), published October 30, 2026; releases land every 7–11 weeks, so r188 is due soon. But a line-counting analysis of the codebase (published Oct 31, updated Dec 1) found that in r187, <strong>roughly eight out of ten changed lines in the core were on the side of the new WebGPU renderer and TSL</strong>, not the old WebGL renderer. Status: <strong>CONFIRMED</strong> release; the ratio is third-party <strong>ANALYSIS</strong>.</p>
+<p>That is the number that should decide your learning plan. The library's energy has visibly shifted.</p>
+
+<p><strong>TERM:</strong> WebGPU</p>
+<p><strong>SIMPLE MEANING:</strong> The browser's new, lower-level way to talk to the graphics card. It replaces WebGL, which was designed around a much older desktop graphics API. Crucially, WebGPU also allows <em>compute</em> work on the GPU, not only drawing.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> With WebGL, simulating 100,000 particles means the CPU calculating positions and shipping them to the GPU every frame — the bottleneck is the handoff. With WebGPU you run a compute shader so the GPU updates all 100,000 positions itself, and the CPU barely participates.</p>
+<p><strong>WHY IS IT BECOMING IMPORTANT?</strong> It is now on by default in Chrome, Edge, Safari 26, and Firefox on Windows and Apple Silicon. Browser support is no longer the blocker. Three.js's <code>WebGPURenderer</code> also falls back to WebGL 2 automatically, so you are not gambling on it.</p>
+
+<p><strong>TERM:</strong> TSL (Three.js Shading Language)</p>
+<p><strong>SIMPLE MEANING:</strong> TSL lets you write GPU shader logic <em>in JavaScript</em>, as a graph of composable nodes, instead of writing GLSL shader code as strings. Three.js then compiles your graph to WGSL for WebGPU or GLSL for WebGL automatically.</p>
+<p><strong>WHY WAS IT CREATED?</strong> The old way was fragile. A shader was a big string of GLSL glued together with string concatenation — no autocomplete, no type checking, no imports, and variable-name collisions when you combined effects. Errors surfaced only when the GPU failed to compile at runtime.</p>
+<p><strong>HOW DOES IT WORK?</strong> You import functions from <code>three/tsl</code> and compose them like normal JavaScript. Because it is a node graph rather than text, Three.js can cache, reuse and optimise pieces — r187 added automatic type promotion in TSL maths, and r186/r187 shipped things like a lens-dirt TSL function.</p>
+<p><strong>SIMPLE EXAMPLE:</strong> You want a glow that pulses with time. In GLSL you write a shader string with a <code>uniform float time</code> and hand-wire it. In TSL you compose node expressions in JS, export that as a reusable module, and import it into three different materials — with IDE autocomplete the whole way.</p>
+<p><strong>WHY DOES IT MATTER FOR CREATIVE DEVELOPMENT?</strong> Shaders are the single biggest gap between "nice 3D website" and Awwwards-level work. TSL removes the main barrier to entry for a JavaScript developer, because the language is now the one you already know.</p>
+<p><strong>WHY SHOULD I CARE?</strong> This is the rare case where being a JavaScript developer is an <em>advantage</em> in graphics. TSL is JavaScript-shaped, it is backend-agnostic (compiles to both WGSL and GLSL), and the official TSL Guide is maintained per-release at <a href="https://threejs.org/tsl">threejs.org/tsl</a>.</p>
+<p><strong>WHAT CAN I BUILD WITH IT?</strong> Animated gradient and noise backgrounds, hover-distortion effects on images, GPU particle fields, custom post-processing, and scroll-driven material transitions.</p>
+<p><strong>WHAT SHOULD I LEARN FIRST?</strong> In order: (1) UV coordinates — the 0→1 grid that maps a texture onto a surface; (2) a noise function and how to animate it with time; (3) one TSL fragment-shader effect applied to a plane. Do <em>not</em> start with compute shaders, meshlets or the new drawing pipelines in r187 (<code>StandardDrawingPipeline</code>, <code>MeshletDrawingPipeline</code>, <code>VisibilityBufferDrawingPipeline</code>) — those are for advanced renderer work and are still settling.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM (high value, but your backend/AI goals are the priority this quarter) &nbsp;|&nbsp; <strong>EXPERIMENT</strong></p>
+<p><strong>One practical warning if you upgrade an existing project:</strong> r187 removed code deprecated in r177 and removed <code>CubeUVReflectionMapping</code>, and <code>WebGLRenderer.setViewport()</code>/<code>setScissor()</code> no longer scale by pixel ratio when a render target is bound. r186 removed <code>PCFSoftShadowMap</code>, the <code>rangeFog</code> and <code>viewportResolution</code> TSL exports, and the minified builds. Read the migration guide before bumping the version.</p>
+
+<hr>
+
+<h2>🛡️ CYBERSECURITY</h2>
+
+<h3>Vulnerability 1: Command injection in <code>mcp-server-git</code> (5 critical, CVSS-critical class)</h3>
+<p><strong>WHAT HAPPENED?</strong> MCP reference servers v2.7.0 (Dec 5) fixed five critical flaws in <code>mcp-server-git</code>. Fixed version: <strong>2026.12.5</strong>. Every earlier version is affected — including the 2026.11.27 build released only eight days before.</p>
+<p><strong>WHAT IS THE VULNERABILITY?</strong></p>
+<p><strong>TERM:</strong> OS command injection (CWE-78)</p>
+<p><strong>SIMPLE MEANING:</strong> Your program builds a command to run on the operating system, and part of that command comes from data you did not control. The attacker supplies data that changes <em>which program runs</em>.</p>
+<p><strong>HOW DOES THE ATTACK WORK (defensive explanation)?</strong> Git reads configuration from inside the repository. One advisory describes <code>git_merge</code> and <code>git_branch</code> invoking whatever signing program the repository's own config named in <code>gpg.program</code>. So a repository could name a program and the server would execute it. Other paths reached Git filter drivers through <code>git_add</code>, and two defeated the confinement check that was supposed to keep the server inside the authorized folder — one by ignoring <code>core.worktree</code>, one by approving a bare repository while a hidden <code>.git</code> directory supplied the filter.</p>
+<p>The pattern to internalise: <strong>the repository is untrusted input, and Git configuration is executable.</strong></p>
+<p><strong>WHO IS AFFECTED?</strong> Anyone running <code>mcp-server-git</code> below 2026.12.5 — especially AI coding-agent setups pointed at freshly cloned or untrusted repositories. Also update <code>@modelcontextprotocol/server-filesystem</code> to 2.4.2, <code>server-memory</code> to 2.2.3, <code>server-everything</code> to 2.4.1, <code>mcp-server-fetch</code> and <code>mcp-server-time</code> to 2026.12.5.</p>
+<p><strong>WHY SHOULD A MERN DEVELOPER CARE?</strong> Because you write the same bug in Node. Every <code>child_process.exec()</code> that interpolates a user string is this vulnerability. And every Express route that builds a filesystem path from <code>req.params</code> is the path-traversal half of it.</p>
+<p><strong>HOW DO I PROTECT MY APPLICATION?</strong></p>
+<ul>
+<li><strong>Pin versions.</strong> Unpinned <code>npx -y</code> and <code>uvx</code> silently reuse cached vulnerable builds even after you "update." Pin exact versions in your MCP config and clear the cache.</li>
+<li>Use <code>child_process.execFile()</code> or <code>spawn()</code> with an argument <em>array</em> — never <code>exec()</code> with a built-up string. An array means the shell never re-parses your input.</li>
+<li>Never let user input choose an executable path, an interpreter, or a config file location.</li>
+<li>For file paths: resolve with <code>path.resolve()</code>, then verify the result still starts with your allowed root directory. Reject otherwise.</li>
+<li>Give agents the narrowest tool set and filesystem scope that still works.</li>
+</ul>
+<p><strong>WHAT SHOULD I LEARN?</strong> CWE-78 (command injection), CWE-22 (path traversal), and the principle of least privilege for agent tools.</p>
+<p><strong>SAFE PRACTICAL LAB (fully local, no attacking anyone):</strong> In an empty folder, write a tiny Express endpoint that takes a filename in <code>req.query</code> and reads it with <code>fs.readFile(path.join('./data', name))</code>. Now request <code>?name=../package.json</code> and watch it escape the folder. Fix it with <code>path.resolve()</code> plus a prefix check, and confirm the escape now returns 403. That is path traversal understood permanently, in 15 minutes.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH &nbsp;|&nbsp; <strong>LEARN DEEPLY</strong></p>
+
+<h3>Vulnerability 2: Prompts as a data-leak channel (the Dragos canary study)</h3>
+<p><strong>WHAT HAPPENED?</strong> Covered above: ~2 million canary-seeded prompts, three breached AI hosting providers, resellers logging prompts, and ZDR flags not honoured. Provider disclosures describe distinct failure modes — Phala reported an attacker taking control of an inference VM; Novita reported a routing misconfiguration forwarding some requests upstream for more than five months; Together AI reported stored prompt samples exfiltrated after <strong>an AI coding agent committed a credential</strong> to a repo.</p>
+<p><strong>WHAT IS THE VULNERABILITY?</strong> Not a single bug — a <strong>supply-chain</strong> exposure. Your prompt passes through parties you never contracted with, and you cannot audit them.</p>
+<p><strong>TERM:</strong> Supply-chain attack</p>
+<p><strong>SIMPLE MEANING:</strong> Instead of attacking you, the attacker compromises something you depend on and trust. You get breached through a dependency.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> You already know the npm version: a package you install is compromised, and now your build runs attacker code. The AI version is: a provider in your model-routing chain is compromised, and now your prompts are read.</p>
+<p><strong>HOW DO I PROTECT MY APPLICATION?</strong></p>
+<ul>
+<li><strong>Never put secrets in prompts.</strong> No API keys, tokens, connection strings or private keys — not even in examples or test fixtures.</li>
+<li><strong>Minimise data.</strong> Send the smallest slice of user data the task needs. Replace names/emails/IDs with placeholders where you can, and map them back in your own code.</li>
+<li>Do not treat ZDR as a technical guarantee. It is a contract term, and this research showed it was not independently verified before now.</li>
+<li>Know your routing chain. If you use a gateway, find out which providers can actually serve your requests.</li>
+<li><strong>Protect yourself from your own agents.</strong> Enable GitHub push protection / secret scanning, add a pre-commit secret scanner like gitleaks, and keep <code>.env</code> out of any directory an agent can read or commit from.</li>
+<li>Rotate anything that may have been in a prompt.</li>
+</ul>
+<p><strong>WHAT SHOULD I LEARN?</strong> Secret management, data minimisation / PII redaction, and pre-commit secret scanning.</p>
+<p><strong>SAFE PRACTICAL LAB:</strong> Write a <code>redactSecrets(text)</code> function that strips AWS-key-shaped strings, JWT-shaped strings, <code>mongodb+srv://</code> URIs, bearer tokens and email addresses, and call it on every prompt before it leaves your server. Unit-test it with fake secrets. This is 30 minutes and genuinely belongs in production code.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH &nbsp;|&nbsp; <strong>LEARN DEEPLY</strong></p>
+
+<hr>
+
+<h2>🧩 OPEN SOURCE</h2>
+
+<h3>1. <code>modelcontextprotocol/servers</code></h3>
+<p><strong>WHAT IS IT?</strong> The official reference implementations of MCP servers — git, filesystem, fetch, memory, time.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> It gives AI agents a standard, ready-made way to touch the outside world, and gives developers a canonical example of how to write their own MCP server.</p>
+<p><strong>WHY IS IT INTERESTING?</strong> Right now, for an unusual reason: 54 security fixes in 25 days are all public, with advisories describing exactly what was wrong. That is a free, high-quality case study in how tool-exposing servers get broken.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You want to build MCP servers. Reading the <code>filesystem</code> server is the fastest way to learn the protocol's shape — tool definitions, schemas, error handling. Then read the v2.7.0 advisories to see the mistakes before you make them.</p>
+<p><strong>WHAT CAN I LEARN BY READING THE CODE?</strong> How a tool is declared and schema-validated; how path confinement is enforced (and the four ways it was bypassed); how to design a tool boundary that assumes hostile input.</p>
+<p><strong>SHOULD I:</strong> <strong>Read it</strong> — specifically <code>server-filesystem</code> plus the v2.7.0 advisories. Do not clone the old version to run it; if you run it at all, run the patched version.</p>
+
+<h3>2. Cohere Transcribe 2 / Transcribe 2 Nano</h3>
+<p><strong>WHAT IS IT?</strong> Open-weight speech-to-text models (2B and 450M parameters) under Apache 2.0, available on Hugging Face and deployable locally or via vLLM.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Accurate transcription without sending audio to a third party and without per-minute billing. Nano is small enough for everyday devices.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> It is the most directly <em>shippable</em> thing in today's briefing. "Voice notes in my MERN app, transcribed on my own server" is a complete, impressive portfolio feature, and the Apache 2.0 licence means you may use it commercially.</p>
+<p><strong>WHAT CAN I LEARN BY READING THE CODE?</strong> Less from the model, more from the integration: handling audio uploads in Express, streaming large files, and calling a local inference server from Node. Word-level timestamps let you build a transcript that highlights as the audio plays — a genuinely nice UI.</p>
+<p><strong>SHOULD I:</strong> <strong>Build something similar</strong> — but only after the AI-cost-router project below. One at a time.</p>
+
+<h3>3. <code>vercel/next.js</code> — a note on how to read it</h3>
+<p><strong>WHY IT MATTERS TO ME:</strong> You use it daily and you have never read it. You do not need to understand Turbopack's Rust internals. But reading the PR discussions on partial prefetching and cached navigations teaches you how a serious team reasons about caching trade-offs — which is the system-design skill you are trying to build.</p>
+<p><strong>SHOULD I:</strong> <strong>Read selectively</strong> — pick two or three PRs from the 16.5 notes with interesting titles and read the discussion, not the diff. Do not attempt the codebase as a whole; that is not a good use of your time.</p>
+
+<hr>
+
+<h2>📈 SKILLS TO LEARN</h2>
+
+<h3>SKILLS I SHOULD LEARN NOW</h3>
+
+<p><strong>1. Skill:</strong> AI cost &amp; quality engineering (routing, cascades, LLM-as-judge, prompt caching)<br>
+<strong>Why:</strong> Today's biggest developer story — Copilot Fusion — is an infrastructure story, not a model story. The valuable skill is no longer "call the LLM API"; it is "make AI features cheap, measurable and reliable." That is backend work, and it is in short supply.<br>
+<strong>What exactly to learn:</strong> Cascade and Critique patterns; writing a scoring rubric; forcing structured JSON output from a judge; prompt caching and why switching models costs you; logging tokens, cost and latency per request; timeouts and fallbacks.</p>
+
+<p><strong>2. Skill:</strong> Agent security (command injection, path traversal, least privilege, secret hygiene)<br>
+<strong>Why:</strong> Two of today's top stories are the same lesson. The MCP servers were broken by treating repository config as trustworthy; the AI supply chain leaked because prompts were treated as private. Both are input-trust failures.<br>
+<strong>What exactly to learn:</strong> CWE-78 and CWE-22 hands-on in Node; <code>execFile</code>/<code>spawn</code> with argument arrays; <code>path.resolve()</code> plus prefix checks; capability scoping for agent tools; secret scanning in CI and pre-commit; prompt redaction before outbound calls.</p>
+
+<p><strong>3. Skill:</strong> MCP server authoring<br>
+<strong>Why:</strong> Four of the biggest companies in the industry just publicly committed to MCP as the foundation of agent interoperability. The protocol is now a safe bet, and most developers still cannot write a server for it.<br>
+<strong>What exactly to learn:</strong> The MCP spec basics (tools, resources, prompts); writing one server in TypeScript that exposes two or three tools backed by your own MongoDB; schema validation on every tool input; writing an <code>AGENTS.md</code>.</p>
+
+<p><strong>4. Skill:</strong> Observability for your own apps<br>
+<strong>Why:</strong> Next.js 16.5's Request Insights exists because nobody can optimise what they cannot see. The same gap exists in every Express app you have written.<br>
+<strong>What exactly to learn:</strong> Spans and traces as concepts; structured logging with a request ID that flows through every call; recording duration per external call; then finding your own slowest endpoint and fixing it.</p>
+
+<p>That is four. Not twenty. Do them in that order.</p>
+
+<h3>SKILLS I SHOULD WATCH</h3>
+<ul>
+<li><strong>TSL and WebGPU compute shaders.</strong> The clear future of Three.js — 8 of 10 changed core lines in r187 were on that side. But creative dev is your second priority this quarter. Experiment on weekends; do not restructure your learning plan around it yet.</li>
+<li><strong>Go in the JavaScript toolchain.</strong> Next.js Go route handlers and a Go <code>next start</code> rewrite. Understand <em>why</em> (CPU-bound work off the event loop). Do not learn Go.</li>
+<li><strong>Local / on-device models.</strong> Copilot Fusion routing to local models, Transcribe 2 Nano on everyday devices. Privacy and cost pressure both push this direction. Watch.</li>
+<li><strong>Post-quantum / TLS certificate migration.</strong> The elliptic-curve story is early and the public detail is thin. If browsers really phase out P-256 roots, this becomes an ops topic in 2027. Watch only — and do not repeat it as a settled fact.</li>
+</ul>
+
+<h3>SKILLS I CAN IGNORE FOR NOW</h3>
+<ul>
+<li><strong>Model training, fine-tuning and MoE internals.</strong> Understand "active vs total parameters" well enough to read pricing. Then stop. You will never be competitive here and you do not need to be.</li>
+<li><strong>Heavyweight agent frameworks.</strong> You will learn far more building Cascade yourself in 120 lines of Express than by learning a framework's abstractions first. Build it raw, then adopt a framework once you know what it is hiding.</li>
+<li><strong>AI video / image generation tooling</strong> (ElevenLabs Flows, Vidu S3, InvokeAI 7). Fun, not career-relevant to you.</li>
+<li><strong>AI policy and regulation</strong> (Assure Act, SAFE AI Act, SB 951). Zero effect on your skills. Skim headlines at most.</li>
+<li><strong>Robotics / embodied AI</strong> (Spirit v1.8, Kawasaki Home LEO). Different career entirely.</li>
+</ul>
+
+<hr>
+
+<h2>🎓 FREE / CHEAP LEARNING</h2>
+
+<h3>1. Three.js TSL Guide (official)</h3>
+<p><strong>WHAT IS IT?</strong> The official, versioned guide to Three.js Shading Language — updated per release (currently r187), covering node basics, noise, blend modes, context flow, raymarching, and the WGSL/GLSL escape hatches.<br>
+<strong>PROVIDER:</strong> Three.js (mrdoob / sunag)<br>
+<strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How to write shader logic in JavaScript using the node system that the library is actively being rebuilt around.<br>
+<strong>DIFFICULTY:</strong> Intermediate (hard if you have never touched shaders — start with the display and noise sections, not raymarching).<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> Primary source, maintained by the people writing the library, and directly aimed at your creative-development goal.<br>
+<strong>LINK:</strong> <a href="https://threejs.org/tsl">https://threejs.org/tsl</a></p>
+
+<h3>2. Next.js 16.5 release notes + "Native Languages in Next.js"</h3>
+<p><strong>WHAT IS IT?</strong> The official announcement posts for everything in Section 4, including the Go route handler explanation and the Turbopack benchmark methodology.<br>
+<strong>PROVIDER:</strong> Vercel<br>
+<strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Bundle analysis, Request Insights configuration, prefetch stages, caching behaviour — all with real code.<br>
+<strong>DIFFICULTY:</strong> Beginner–Intermediate for a Next.js developer.<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> It is your framework, and release notes are the highest-density learning material that exists for a tool you already use.<br>
+<strong>LINK:</strong> <a href="https://nextjs.org/blog/next-16-5">https://nextjs.org/blog/next-16-5</a></p>
+
+<h3>3. "Copilot Fusion: #1 among coding agents, at one-third the cost"</h3>
+<p><strong>WHAT IS IT?</strong> GitHub's engineering blog post (December 7) explaining the routing architecture: the three execution patterns, the decision table, why they keep one root model owning the conversation, and how prompt-cache warmth factors into switching cost.<br>
+<strong>PROVIDER:</strong> GitHub<br>
+<strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> A production multi-model orchestration design, described concretely enough to reimplement. Read it as a system-design case study — and remember the benchmark numbers are vendor-reported.<br>
+<strong>DIFFICULTY:</strong> Intermediate.<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> It is the source material for both today's system-design concept and today's project. Primary source, from engineers, with numbers.<br>
+<strong>LINK:</strong> <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub Blog — Copilot Fusion</a></p>
+
+<h3>4. Dragos: "AI Supply Chain Security: Canary Tokens"</h3>
+<p><strong>WHAT IS IT?</strong> HD Moore's writeup of the two-million-prompt canary experiment, published November 19, 2026, plus the Cloud Security Alliance research note summarising it with citations.<br>
+<strong>PROVIDER:</strong> Dragos / Cloud Security Alliance<br>
+<strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How to design an experiment that <em>proves</em> a leak rather than suspecting one, and what actually happens to a stolen AWS key within hours. It will permanently change how you write prompts.<br>
+<strong>DIFFICULTY:</strong> Beginner to read, advanced in craft.<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> It is the best security reading available for anyone shipping LLM features from a Node backend, and it is a masterclass in detection design.<br>
+<strong>LINK:</strong> <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens</a></p>
+
+<h3>5. MCP servers v2.7.0 security advisories</h3>
+<p><strong>WHAT IS IT?</strong> 32 public advisories on the <code>modelcontextprotocol/servers</code> GitHub repo, each describing a real flaw, its CWE class, and its fix.<br>
+<strong>PROVIDER:</strong> Model Context Protocol project (GitHub Security Advisories)<br>
+<strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Real-world command injection and sandbox-escape patterns, written up precisely, in a codebase small enough to actually read.<br>
+<strong>DIFFICULTY:</strong> Intermediate.<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> Free security training on the exact technology you want to build with. Reading five of the critical advisories is worth more than any generic "web security" course module.<br>
+<strong>LINK:</strong> <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0">https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0</a></p>
+
+<hr>
+
+<h2>▶️ YOUTUBE</h2>
+<p>No YouTube recommendations today — today is <strong>Tuesday</strong>. YouTube recommendations are Wednesday only. Check back tomorrow.</p>
+
+<hr>
+
+<h2>🧠 WHAT I SHOULD LEARN TODAY</h2>
+
+<h3>LEARN THIS #1 — Cascade routing with an LLM judge</h3>
+<p><strong>WHAT IS IT?</strong> Try a cheap model first, have a cheap judge score the result, escalate to an expensive model only when the score is too low.</p>
+<p><strong>WHY NOW?</strong> GitHub published the full architecture yesterday and the benchmark results that justify it. The pattern is validated at production scale and the writeup is free.</p>
+<p><strong>WHY ME?</strong> It is pure backend engineering — routing, caching, cost accounting, fallbacks — expressed in AI terms. It plays entirely to your Node/Express/MongoDB strengths and requires no ML knowledge.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> The Cascade flow; writing a 3-line scoring rubric; forcing the judge to return strict JSON; logging <code>{ tier, score, tokens, costUsd, latencyMs }</code> per request; computing your escalation rate.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Fine-tuning, embeddings, vector databases, agent frameworks, and the Critique pattern. Get Cascade working first.</p>
+<p><strong>TIME:</strong> 1 hour to read and build a working version.</p>
+<p><strong>FREE RESOURCE:</strong> <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub's Copilot Fusion engineering post</a></p>
+<p><strong>PRACTICAL MINI PROJECT:</strong> An Express <code>POST /api/summarize</code> endpoint implementing Cascade, with every request logged to a MongoDB <code>ai_requests</code> collection. Then run 50 mixed inputs and report: escalation rate, total cost, and cost versus always-strong.</p>
+
+<h3>LEARN THIS #2 — Prompt redaction and secret hygiene</h3>
+<p><strong>WHAT IS IT?</strong> Stripping secrets and personal data out of text before it leaves your server for any LLM, plus blocking secrets from ever reaching your repo.</p>
+<p><strong>WHY NOW?</strong> It is now <em>proven</em>, not theoretical, that prompts leak: three breached providers, resellers logging traffic, and ZDR flags ignored. And one provider's own leak started with an AI agent committing a credential.</p>
+<p><strong>WHY ME?</strong> You are adding AI features to real apps and you run AI coding agents with repo access. You are exposed on both sides of this story.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> Regex-based detection of AWS keys, JWTs, bearer tokens, <code>mongodb+srv://</code> URIs and emails; data minimisation (placeholder substitution, mapped back in your own code); GitHub push protection; gitleaks as a pre-commit hook.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Self-hosting models to avoid the problem, enterprise DLP products, or formal compliance frameworks. One function and one pre-commit hook covers most of your real risk.</p>
+<p><strong>TIME:</strong> 30 minutes.</p>
+<p><strong>FREE RESOURCE:</strong> <a href="https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens">The Dragos canary study</a></p>
+<p><strong>PRACTICAL MINI PROJECT:</strong> A unit-tested <code>redactSecrets(text)</code> module wired into the AI service layer you build in project #1, so every outbound prompt passes through it.</p>
+
+<hr>
+
+<h2>🔮 WHERE TECHNOLOGY IS GOING</h2>
+
+<p><strong>TREND 1:</strong> AI agents are becoming a plumbing and standards problem, not a model problem.<br>
+<strong>WHAT THAT MEANS:</strong> Yesterday's news was not a new model — it was four companies agreeing on file formats and protocols (MCP, AGENTS.md, Agent Skills, Agent Plugins) so agents can share context. The hard problems now are interoperability, permissions and portability.<br>
+<strong>WHY IT MATTERS:</strong> Those are integration problems, and integration is what backend developers do. The people who build the connective tissue between agents and real systems will be in demand longer than the people who know this month's best model.<br>
+<strong>WHAT I SHOULD LEARN:</strong> MCP server authoring, tool-call schema design, capability scoping, OAuth and authorization for agent access.</p>
+
+<p><strong>TREND 2:</strong> Orchestration is replacing model selection.<br>
+<strong>WHAT THAT MEANS:</strong> "Which model should I use?" is being answered by software at runtime, per step, weighing cost against difficulty. GitHub reports tens of thousands of possible plans narrowed by effort levels and a decision table.<br>
+<strong>WHY IT MATTERS:</strong> AI features stop being a flat API bill and become a tunable system — which means they become an engineering discipline with measurable wins.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Cascade and Critique patterns, LLM-as-judge, prompt caching, per-request cost logging.</p>
+
+<p><strong>TREND 3:</strong> Security is catching up to the AI stack, loudly.<br>
+<strong>WHAT THAT MEANS:</strong> 54 fixes in 25 days in the official MCP servers. Three breached inference providers. Privacy flags that were never verified. A credential leaked by a coding agent. The AI tooling layer is being audited for the first time and it is not passing cleanly.<br>
+<strong>WHY IT MATTERS:</strong> Every new layer gets exploited before it gets hardened. The companies that ship AI features safely will need people who understand both sides.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Command injection, path traversal, least privilege for agents, secret management, prompt-level data minimisation.</p>
+
+<p><strong>TREND 4:</strong> Agents are now a first-class user of developer tooling.<br>
+<strong>WHAT THAT MEANS:</strong> Vercel optimised Turbopack builds specifically because developers now run <em>fleets of agents</em> spawning dozens of dev servers on one machine, and shipped <code>next upgrade --ci</code> so an agent opens the upgrade PR. Framework design now assumes agents are in the loop.<br>
+<strong>WHY IT MATTERS:</strong> Build speed, fresh-checkout performance and machine-readable output become product requirements. And your workflow is expected to include agents.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Writing good <code>AGENTS.md</code> files, scoping agent permissions in CI, and reviewing agent-authored PRs properly.</p>
+
+<p><strong>TREND 5:</strong> The browser graphics stack is being rebuilt on WebGPU, and shaders are moving into JavaScript.<br>
+<strong>WHAT THAT MEANS:</strong> WebGPU is on by default across major browsers, roughly 8 of every 10 changed core lines in Three.js r187 were on the WebGPU/TSL side, and TSL lets you write GPU logic in JavaScript that compiles to both WGSL and GLSL.<br>
+<strong>WHY IT MATTERS:</strong> GPU compute in the browser becomes normal, and the barrier to high-end visual work drops for JavaScript developers specifically.<br>
+<strong>WHAT I SHOULD LEARN:</strong> UV coordinates, noise functions, one TSL fragment effect. Later: compute shaders.</p>
+
+<hr>
+
+<h2>🚀 MY ACTION PLAN</h2>
+
+<h3>TODAY — 30 MINUTES</h3>
+<p>Two small things, both urgent:<br>
+(1) Pin your MCP server versions — <code>mcp-server-git==2026.12.5</code>, <code>@modelcontextprotocol/server-filesystem@2.4.2</code>, <code>server-memory@2.2.3</code>, <code>mcp-server-fetch==2026.12.5</code> — and clear your <code>npx</code>/<code>uvx</code> cache so an old vulnerable build is not silently reused.<br>
+(2) Read GitHub's Copilot Fusion engineering post, focusing on the Single / Cascade / Critique section.</p>
+
+<h3>TODAY — 1 HOUR</h3>
+<p>Build the Cascade endpoint: Express <code>POST /api/summarize</code> → cheap model drafts → judge model returns <code>{ score, reason }</code> as strict JSON → escalate if score &lt; 3 → log <code>{ tier, score, tokens, costUsd, latencyMs }</code> to MongoDB. Run it on ten inputs and look at your log collection.</p>
+
+<h3>THIS WEEK</h3>
+<p><strong>Agent security.</strong> Do the path-traversal lab in Section 7, read five of the critical v2.7.0 advisories, replace any <code>child_process.exec()</code> in your code with <code>execFile</code>/<code>spawn</code> using argument arrays, and enable gitleaks as a pre-commit hook. Also: calendar the Next.js security release on <strong>December 15</strong>.</p>
+
+<h3>THIS WEEK'S PROJECT</h3>
+<p><strong>"AI Cost Router" — a small Express + MongoDB service that makes LLM calls cheap and measurable.</strong></p>
+<ul>
+<li>One endpoint, Cascade routing with an LLM judge.</li>
+<li><code>redactSecrets()</code> runs on every prompt before it leaves your server.</li>
+<li>Every request logged to MongoDB with tier, score, tokens, cost and latency.</li>
+<li>A tiny dashboard route (or just an aggregation query) showing escalation rate, total spend, and spend avoided versus always-strong.</li>
+<li>A README stating the measured saving on 50 test inputs.</li>
+</ul>
+<p>Why this project and not another: it uses only your existing stack, it demonstrates four things employers actually want (AI integration, cost control, security awareness, observability), and it produces a <em>number</em> you can put in a sentence. Most AI portfolio projects are a chat UI. This is engineering.</p>
+
+<h3>IGNORE FOR NOW</h3>
+<p><strong>Model internals and the big-model news cycle</strong> — MiniMax M4's 2.74T parameters, Ling-3.2-flash's MoE architecture, open-weight release politics. Learn "active vs total parameters" so you can read pricing correctly, then stop. Also ignore AI regulation news entirely this quarter; it does not change a single line of code you will write.</p>
+
+<hr>
+
+<h2>🎯 IF I ONLY HAVE 1 HOUR TODAY</h2>
+
+<p>Spend it like this, in one session, no tab-switching:</p>
+<p><strong>0:00–0:05 — Patch.</strong> Pin your MCP server versions and clear the <code>npx</code>/<code>uvx</code> cache. Five minutes, removes a critical remote-code-execution path.</p>
+<p><strong>0:05–0:20 — Read one thing.</strong> GitHub's Copilot Fusion post, specifically the Single / Cascade / Critique section and the part about why switching models costs you cache warmth. Write the Cascade flow on paper in five steps before you continue.</p>
+<p><strong>0:20–1:00 — Build it.</strong> One Express endpoint. Cheap model drafts. Judge model scores 1–5 as strict JSON. Escalate below 3. Log every call to MongoDB with tier, score, tokens, cost and latency. It does not need a UI, auth, or tests — it needs to run and write log documents.</p>
+<p>At the end of the hour you will have closed a real vulnerability and built the skeleton of this week's project. That is a good hour. Everything else in this briefing can wait.</p>
+
+<hr>
+<p><em>Sources prioritised: official release notes and company announcements (nextjs.org/blog, GitHub release v16.5.0, modelcontextprotocol/servers v2.7.0, blog.github.com, docs.github.com, interoperable-context.org, Cohere), primary security research (Dragos, Cloud Security Alliance), and reputable reporting (Ars Technica, SecurityWeek, The Verge) for context. Vendor benchmark claims are labelled as vendor-reported. The elliptic-curve cryptography story is labelled EARLY and should not be treated as settled.</em></p>
+
+</body>
+</html>
