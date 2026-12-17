@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Tech Intelligence &mdash; 2026-12-17</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+h2 { color: #f0883e; margin-top: 40px; }
+h3 { color: #79c0ff; }
+h4 { color: #a5d6ff; }
+strong { color: #ffa657; }
+code { background: #161b22; padding: 2px 6px; border-radius: 4px; }
+pre { background: #161b22; padding: 14px; border-radius: 6px; overflow-x: auto; border: 1px solid #30363d; }
+pre code { background: none; padding: 0; }
+hr { border: 0; border-top: 1px solid #30363d; margin: 32px 0; }
+a { color: #58a6ff; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { border: 1px solid #30363d; padding: 8px 10px; text-align: left; }
+th { background: #161b22; color: #ffa657; }
+ul { margin: 10px 0 10px 20px; }
+</style>
+</head>
+<body>
+<h1>🌍 DAILY TECH INTELLIGENCE — 2026-12-17</h1>
+<p>DATE: 2026-12-17 (Thursday)</p>
+
+<hr>
+
+<h2>⚡ TODAY IN 60 SECONDS</h2>
+
+<h3>1. A Linux bug called &quot;Dirty Wrap&quot; lets any normal user become root — and escape Docker containers</h3>
+
+<p>WHAT HAPPENED:</p>
+<p>A kernel bug (CVE-2026-145930) was publicly disclosed on 16 December 2026, with a working exploit already published on GitHub. Fixes landed in all supported stable kernels on 14 December. It gives a <em>local</em> user (someone who can already run code on the box) full root access, and in some setups lets an attacker break out of a Docker container onto the host machine.</p>
+
+<p>WHAT IS THIS?</p>
+<p>TERM: <strong>Page cache</strong></p>
+<p>SIMPLE MEANING: When Linux reads a file from disk, it keeps a copy in RAM so the next read is fast. Every program reading or running that file uses that same shared RAM copy.</p>
+<p>REAL-WORLD EXAMPLE: You run <code>/bin/su</code>. Linux loads it once into the page cache; the next 100 runs come from memory.</p>
+<p>WHY IT MATTERS: If an attacker can <em>write</em> into that in-RAM copy of a file they are only allowed to <em>read</em>, they can replace a root-owned program&#x27;s code without ever touching the disk — so disk-based file integrity scanners see nothing.</p>
+<p>WHY IT MATTERS TO ME: Every Node.js app you deploy runs on a Linux kernel — on a VPS, in a Docker container, on a Kubernetes node, or in a CI runner. This is a patch-your-servers day.</p>
+<p>WHAT I SHOULD DO: Patch / verify your kernel version. Learn the concept, don&#x27;t study the exploit.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>IMPORTANCE: 🔥 HIGH</p>
+<p>WHAT I SHOULD DO: If you have any VPS (Hetzner, DigitalOcean, EC2), run <code>uname -r</code>, compare to the fixed versions below, and <code>apt upgrade</code> the kernel + reboot today.</p>
+
+<hr>
+
+<h3>2. GitHub shipped &quot;Copilot Fusion&quot; — an AI that picks which AI to use, per message</h3>
+
+<p>WHAT HAPPENED:</p>
+<p>On 7 December 2026 GitHub made Copilot Fusion generally available on all Copilot plans. It looks like a model in the model picker, but it is not a model — it is a <strong>router</strong>. For every single turn of a coding task it decides which models run, how they cooperate, and how hard each thinks.</p>
+
+<p>WHAT IS THIS?</p>
+<p>TERM: <strong>Model router / orchestration</strong></p>
+<p>SIMPLE MEANING: Instead of you choosing &quot;GPT or Claude&quot;, a small program looks at each request and chooses the cheapest model that is good enough, escalating to an expensive model only when needed.</p>
+<p>REAL-WORLD EXAMPLE: GitHub describes three patterns — <em>Single</em> (one model answers), <em>Cascade</em> (a cheap model answers, a read-only judge scores it 1–5, anything under 3 is re-done by a stronger model), and <em>Critique</em> (up to three reviewer models from a different family check the draft in parallel, then the original model revises).</p>
+<p>WHY IT MATTERS TO ME: This is <strong>exactly the backend architecture you are trying to learn.</strong> Judge, cascade, critique, fallback, cost-weighting — these are Node.js-shaped problems, not ML problems. You can build a tiny version of this in Express in an afternoon.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>IMPORTANCE: 🔥 HIGH</p>
+<p>WHAT I SHOULD DO: Build a mini cascade router in Node (see Section 14).</p>
+
+<hr>
+
+<h3>3. OpenRouter published hard numbers: 79% of all AI tokens are now sent by agents, not humans</h3>
+
+<p>WHAT HAPPENED:</p>
+<p>OpenRouter&#x27;s <em>State of AI 2026</em> report (trending on Hacker News today) covers 3.13 quadrillion tokens from Dec 2025 → Nov 2026. Headline facts: agentic API keys sent <strong>79% of all tokens</strong> in November (up from 19% a year earlier); the average agentic request carries <strong>86,200 tokens</strong> vs ~3,500 for a human; <strong>91% of agent input tokens are now served from cache</strong>; open-weight models handled <strong>78%</strong> of tokens but closed models still take ~3/4 of the money.</p>
+
+<p>WHY IT MATTERS TO ME:</p>
+<p>This is the single most useful document for you today. It tells you what AI <em>infrastructure</em> actually looks like in production: huge inputs, massive caching, aggressive cost control, models replaced every few weeks. That is a backend engineering problem, and you are a backend engineer.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>IMPORTANCE: 🔥 HIGH</p>
+<p>WHAT I SHOULD DO: Read it (free, 30 min). It is the cheapest system-design education available this week.</p>
+
+<hr>
+
+<h3>4. HashiCorp&#x27;s build systems were attacked — and the industry lesson is &quot;pin your dependencies&quot;</h3>
+
+<p>WHAT HAPPENED:</p>
+<p>HashiCorp (Terraform, Vault, Consul) found malicious activity in its CI systems on 5 December. Two long-lived bot accounts pushed secret-stealing GitHub Actions workflows to 12 repositories. HCP Terraform (the cloud product) was suspended for days and has now been restored with every credential rotated and all bots removed from the GitHub org. HashiCorp says it found <strong>no evidence</strong> that any published release was tampered with.</p>
+
+<p>WHAT IS THIS?</p>
+<p>TERM: <strong>Supply-chain attack</strong></p>
+<p>SIMPLE MEANING: Instead of attacking you, the attacker attacks something you install — a library, a provider, a build pipeline — so your own <code>npm install</code> delivers the malware.</p>
+<p>WHY IT MATTERS TO ME: You run <code>npm install</code> constantly and you push to GitHub Actions. The exact techniques used here (a bot account with push access, a workflow that dumps <code>secrets</code> to an outside server) are reproducible against <em>your</em> repos.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>IMPORTANCE: 🔥 HIGH</p>
+<p>WHAT I SHOULD DO: Audit your GitHub Actions today — see the 30-minute task in Section 14.</p>
+
+<hr>
+
+<h3>5. Next.js 16.5 is out, and a security release with 8 HIGH-severity fixes shipped on 15 December</h3>
+
+<p>WHAT HAPPENED:</p>
+<p>Next.js 16.5 landed on 2 December 2026: Turbopack cold compiles ~4.2× faster with 38% less memory, cached data can now survive a redeploy, and there are experimental <strong>Go route handlers</strong>. Vercel then gave two weeks&#x27; notice that the December security release — 8 high, 1 medium, 1 low severity — would ship on the <strong>16.5.x</strong> line on 15 December, with no 16.4 backport announced.</p>
+
+<p>WHY IT MATTERS TO ME:</p>
+<p>If you have a Next.js app in production on 16.4 or older, you are now behind a security release with 8 HIGH findings and the only way forward is a minor version bump. That is a real task on your plate, not news.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>IMPORTANCE: 🔥 HIGH</p>
+<p>WHAT I SHOULD DO: Upgrade your Next.js apps to the latest 16.5.x this week.</p>
+
+<hr>
+
+<h2>🔥 BIGGEST DEVELOPMENTS</h2>
+
+<h3>1. Dirty Wrap (CVE-2026-145930) — root on every major Linux distro</h3>
+<p><strong>Status: CONFIRMED</strong></p>
+
+<p>WHAT HAPPENED</p>
+<p>Researcher Juan Agustin Niccolini disclosed the bug on the oss-sec mailing list on 16 Dec 2026 and published a proof-of-concept exploit. The flaw is in <strong>kTLS</strong>, the kernel module that handles TLS encryption on behalf of programs. It has existed since kernel 4.20 (December 2018).</p>
+
+<p>WHAT IS THE TECHNOLOGY?</p>
+<p>TERM: <strong>kTLS (kernel TLS)</strong></p>
+<p>SIMPLE MEANING: Normally your Node.js process encrypts HTTPS traffic itself. kTLS lets a program hand that encryption job to the Linux kernel instead, which is faster for high-volume servers.</p>
+<p>REAL-WORLD EXAMPLE: Nginx and some CDNs use kTLS to serve HTTPS files without copying data back and forth between the kernel and the app.</p>
+<p>WHY IT MATTERS: Here the bug is that one code path (<code>splice</code>, which sends file data without copying it) left an internal cursor in a bad state, so a later copy wrapped around and wrote into pages that belonged to a read-only file.</p>
+
+<p>WHY DOES IT MATTER?</p>
+<p>The public exploit got root on default cloud images of Ubuntu 24.04, Debian 13, RHEL 8.10, SLES 16.1, Amazon Linux 2023 and Fedora 45. Worse, because some distros auto-load the <code>tls</code> module at boot <em>inside containers too</em>, the researcher demonstrated escaping a <strong>default Docker container with no extra capabilities</strong> to host root on Ubuntu 22.04 and 24.04.</p>
+
+<p>WHY DOES IT MATTER TO ME?</p>
+<p>Shared servers, CI runners and Kubernetes nodes are the danger zone. If you ever run untrusted code (a customer&#x27;s build, a sandboxed AI agent executing shell commands — which is increasingly what agentic apps do), this is your threat model.</p>
+
+<p>Fixed stable kernels (all released 14 Dec 2026): <strong>6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9</strong>; mainline 7.4-rc6.</p>
+<p>Temporary mitigation if you cannot patch yet (per the disclosure): block the module from loading and unload it —</p>
+<pre><code>
+echo &quot;install tls /bin/false&quot; | sudo tee /etc/modprobe.d/dirtywrap.conf
+sudo modprobe -r bonding tls
+lsmod | grep -w tls   # must print nothing
+</code></pre>
+<p>Note: blacklisting <code>tls</code> alone is <em>not</em> enough, and the <code>bonding</code> module can pull it back in.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>LEARNING PRIORITY: 🔥 HIGH (patching) / 🟠 MEDIUM (the kernel internals)</p>
+<p>WHAT SHOULD I LEARN? Not kernel exploitation. Learn <strong>container isolation boundaries</strong> — what a container actually shares with the host (the kernel) versus what it isolates (filesystem, network, PIDs). That one mental model explains why container escapes exist at all.</p>
+
+<hr>
+
+<h3>2. GitHub Copilot Fusion: the model router becomes a product</h3>
+<p><strong>Status: CONFIRMED (GA, 7 Dec 2026)</strong></p>
+
+<p>WHAT HAPPENED</p>
+<p>Fusion grew out of GitHub&#x27;s research preview &quot;Project HydraFusion&quot;. You pick an effort level — Standard, High, or Max — and Fusion decides per turn which models run and how. GitHub reports Fusion Max ranked <strong>1st of 17 agents</strong> on the independent Artificial Analysis Coding Agent Index (score 60), at <strong>$4.13 per task vs $12.61</strong> for Claude Code with Opus 5.5 (max), and 71.2% on Terminal-Bench 4.1. Billing is per model used, at each model&#x27;s normal rate; paid plans get 30% off model costs until 31 Dec 2026.</p>
+
+<p>WHY DOES IT MATTER?</p>
+<p>The industry just admitted that &quot;which model is best&quot; is the wrong question. The right question is &quot;which model, for this turn, at what cost&quot;. That is routing, and routing is infrastructure.</p>
+
+<p>WHY DOES IT MATTER TO ME?</p>
+<p>TERM: <strong>LLM-as-a-judge</strong></p>
+<p>SIMPLE MEANING: Using one AI model to score another AI model&#x27;s answer, instead of a human reviewing it.</p>
+<p>REAL-WORLD EXAMPLE: In Fusion&#x27;s Cascade pattern, a cheap model writes a draft; a <em>read-only</em> judge model scores it 1–5; scores under 3 get escalated to an expensive model.</p>
+<p>WHY IT MATTERS: It is how you get cheap-model prices with expensive-model quality most of the time.</p>
+<p>WHY IT MATTERS TO ME: You can implement a cascade in Express with <code>if (score &lt; 3) escalate()</code>. No ML knowledge needed. This is the highest-leverage AI skill available to a MERN developer right now.</p>
+<p>WHAT I SHOULD DO: Build it (Section 14).</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>LEARNING PRIORITY: 🔥 HIGH</p>
+<p>WHAT SHOULD I LEARN? Model routing, cascade/critique patterns, LLM-as-a-judge, per-request cost accounting.</p>
+
+<hr>
+
+<h3>3. OpenRouter State of AI 2026 — the economics of agents, with real data</h3>
+<p><strong>Status: CONFIRMED (primary data, published by OpenRouter; also summarised by Stripe)</strong></p>
+
+<p>KEY NUMBERS WORTH MEMORISING</p>
+<ul>
+<li>Agentic keys: <strong>19% → 79%</strong> of tokens in one year. Agents overtook humans in the week of 2 February 2026.</li>
+<li>Average agentic request: <strong>86,200 tokens</strong>. Average human request: <strong>~3,500</strong>. A 24× gap.</li>
+<li>Agentic conversations average <strong>112 turns</strong>; human ones average 6. Agents use a tool in 80% of requests; humans, 1%.</li>
+<li><strong>91% of agent input tokens are read from cache</strong> (up from 55%). Uncached input costs ~8× a cached token; output costs ~28×.</li>
+<li>Open-weight models: <strong>78%</strong> of tokens, but closed models still take ~75% of spend.</li>
+<li><strong>84% of November tokens went to models under 3 months old.</strong> Models older than 6 months get 6%.</li>
+<li>Paid tokens grew <strong>52×</strong>, paid spend only <strong>8.4×</strong>, price per token fell <strong>84%</strong>.</li>
+</ul>
+
+<p>WHAT IS THE TECHNOLOGY?</p>
+<p>TERM: <strong>Prompt caching (context caching)</strong></p>
+<p>SIMPLE MEANING: An agent re-sends almost the same long prompt (system instructions + files + previous tool results) on every step. Providers store that prefix and charge a fraction of the price when you send it again unchanged.</p>
+<p>REAL-WORLD EXAMPLE: Your agent&#x27;s 50,000-token system prompt + repo context is identical on turn 2, 3, 4… If it is byte-identical and at the <em>start</em> of the prompt, it is cached and costs ~1/8th.</p>
+<p>WHY IT MATTERS: It is the difference between an agent costing $0.12 and $1.00 per million tokens.</p>
+<p>WHY IT MATTERS TO ME: When you build an AI agent in Node, <strong>prompt order is an architecture decision.</strong> Put stable content first (system prompt, docs, schema) and volatile content last (the user&#x27;s new message). Get that wrong and you pay 8× for nothing.</p>
+<p>WHAT I SHOULD DO: Learn deeply. This is cheap and immediately monetisable knowledge.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>LEARNING PRIORITY: 🔥 HIGH</p>
+<p>Link: <a href="https://openrouter.ai/state-of-ai/2026">https://openrouter.ai/state-of-ai/2026</a></p>
+
+<hr>
+
+<h3>4. HashiCorp CI compromise (HCSEC-2026-64) — a clinic in CI/CD security</h3>
+<p><strong>Status: CONFIRMED (vendor bulletin + status page). Investigation effectively closed with no evidence of tampered releases.</strong></p>
+
+<p>WHAT HAPPENED (timeline)</p>
+<ul>
+<li>5 Dec: Two HashiCorp <strong>bot accounts</strong> (<code>hc-github-team-secure-vault-core</code>, <code>hashibot-web</code>) pushed secret-stealing GitHub Actions workflows to 12 repos including Vault, Consul, Packer and the AWS/Azure/Google/HCP Terraform providers.</li>
+<li>7 Dec: HashiCorp published HCSEC-2026-64 and restricted new releases.</li>
+<li>9 Dec: Unauthorized access found inside HCP Terraform; the service was <strong>suspended</strong>.</li>
+<li>Since restored: all cloud, service-to-service, source-control credentials and internal crypto keys rotated; hosting and deploy infrastructure <strong>rebuilt</strong>; <strong>all bots removed from the HashiCorp GitHub org</strong>; auto-apply turned off on every workspace so customers resume deliberately.</li>
+<li>Verified: signing keys not exfiltrated; no unauthorized successful release signing 4–12 Dec; published Vault/Terraform/Packer/Boundary/Consul/Nomad binaries and HashiCorp-maintained providers authentic.</li>
+</ul>
+
+<p>WHY DOES IT MATTER TO ME?</p>
+<p>Look at <em>what the attacker tried</em> (from StepSecurity&#x27;s public reconstruction): dumping <code>toJSON(secrets)</code>, requesting OIDC tokens, exfiltrating via an outbound POST, then — when that was blocked — hiding the exfil in an artifact upload, in a Go test&#x27;s <code>init()</code>, in an existing composite action, and finally just printing secrets as base64 <strong>into the job log</strong>. They changed technique six times in 80 minutes.</p>
+
+<p>HOW DO I PROTECT MY APPLICATION?</p>
+<ul>
+<li><code>pull_request_target</code> and workflows triggered by forks should never see secrets.</li>
+<li>Never allow <code>secrets: inherit</code> into a reusable workflow you do not control.</li>
+<li>Require review for workflow-file changes (CODEOWNERS on <code>.github/workflows/</code>).</li>
+<li>Delete or scope down every bot/machine account; they are long-lived and over-privileged.</li>
+<li>Pin third-party actions to a <strong>commit SHA</strong>, not a tag.</li>
+<li>Commit a lockfile and pin provider/dependency versions.</li>
+</ul>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>LEARNING PRIORITY: 🔥 HIGH</p>
+<p>WHAT SHOULD I LEARN? GitHub Actions security: trigger types, secret scoping, OIDC, and action pinning.</p>
+
+<hr>
+
+<h3>5. Next.js 16.5 — faster builds, cache that survives deploys, and Go inside Next</h3>
+<p><strong>Status: CONFIRMED (released 2 Dec 2026)</strong></p>
+
+<p>WHAT CHANGED (the parts that matter for you)</p>
+<table>
+<tr><th>Change</th><th>What it does</th></tr>
+<tr><td>Turbopack speedups</td><td>Cold compile 183s → 44s on vercel.com; peak memory 24.1 GB → 15.0 GB</td></tr>
+<tr><td>Cross-deployment caching</td><td><code>&#x27;use cache: remote&#x27;</code> entries now survive a redeploy</td></tr>
+<tr><td><code>next build --analyze</code></td><td>Bundle report generated from the real production build, no second compile</td></tr>
+<tr><td><code>&lt;Link prefetch=&quot;navigation&quot;&gt;</code></td><td>Prefetch content that <code>navigation()</code> would otherwise defer until click</td></tr>
+<tr><td><code>next upgrade --ci</code></td><td>A GitHub Actions workflow where a coding agent upgrades your app and opens a PR</td></tr>
+<tr><td>Turbopack GC</td><td>On by default; opt out with <code>experimental.turbopackGc: false</code></td></tr>
+<tr><td>Go Route Handlers (experimental)</td><td>Drop a <code>route.go</code> next to your TS routes; Turbopack compiles it to a native binary</td></tr>
+<tr><td>Image &quot;safe mode&quot; (experimental)</td><td><code>next/image</code> with sandboxing + memory-safe decoders for untrusted images</td></tr>
+</table>
+
+<p>WHAT IS CROSS-DEPLOYMENT CACHING?</p>
+<p>WHAT IS IT? A cached function result that is not thrown away when you deploy.</p>
+<p>WHY WAS IT CREATED? Previously the <strong>deployment ID</strong> was part of every cache key, so every deploy emptied your cache and the first users after a deploy paid full price for slow work.</p>
+<p>HOW DOES IT WORK? In 16.5, a Turbopack production build replaces the deploy ID with a hash of: the cached function&#x27;s own module + the modules it imports + the Next.js version + the values of the environment variables it reads. Arguments are still part of the key. If none of those changed, the new deployment reuses the old entries.</p>
+<p>SIMPLE EXAMPLE: A <code>getHomepageProducts()</code> marked <code>&#x27;use cache: remote&#x27;</code> that hits MongoDB. You deploy a CSS change. The function&#x27;s code and imports did not change → the cached product list carries over → no cold DB hit.</p>
+<p>WHY SHOULD A NEXT.JS DEVELOPER CARE? It removes the &quot;deploy = cache stampede&quot; problem, and it teaches you the correct way to build a cache key: <strong>from content, not from time or build number.</strong></p>
+
+<p>WHAT EXISTING CONCEPT DOES IT IMPROVE? Manual <code>revalidate</code> + Redis keys that you had to version by hand.</p>
+
+<p>SHOULD I LEARN IT? Yes. HOW DEEPLY? Learn <code>use cache</code> + cache keys properly. <strong>Ignore Go Route Handlers for now</strong> — experimental, and adding a second language to your stack buys you nothing today.</p>
+
+<p>⚠️ Action: the 15 December security release (8 high / 1 medium / 1 low) ships on the 16.5.x line with no announced 16.4 backport. Upgrade.</p>
+
+<p>RELEVANCE: 🟢 DIRECT</p>
+<p>LEARNING PRIORITY: 🔥 HIGH</p>
+
+<hr>
+
+<h3>6. Google DeepMind&#x27;s &quot;Gemini Titanium&quot; — an AI model for finding vulnerabilities, deliberately not released</h3>
+<p><strong>Status: ANNOUNCED (16 Dec 2026)</strong></p>
+
+<p>WHAT HAPPENED</p>
+<p>Google DeepMind unveiled Gemini Titanium, a frontier model built specifically for vulnerability discovery. In a 48-hour evaluation with security researchers it reportedly identified over 100 critical software bugs including 140 Chromium flaws. Crucially, Google is <strong>not</strong> shipping it on the public API — access is limited to vetted defensive researchers.</p>
+
+<p>TERM: <strong>Dual-use / gated release</strong></p>
+<p>SIMPLE MEANING: A capability that helps defenders and attackers equally. A &quot;gated release&quot; means the vendor ships it only to approved users instead of making it a public API.</p>
+<p>REAL-WORLD EXAMPLE: A model that reads your code and finds the SQL injection is the same model that finds <em>someone else&#x27;s</em> SQL injection.</p>
+<p>WHY IT MATTERS TO ME: Two things. (1) Automated code auditing is becoming normal; expect &quot;AI found a bug in your repo&quot; issues. (2) The <em>release</em> decision is the interesting part — frontier labs are starting to treat capability as something to be permissioned, which is the same instinct you should apply to your own AI agents (give an agent only the tools it needs).</p>
+
+<p>RELEVANCE: 🟡 RELATED</p>
+<p>LEARNING PRIORITY: 🟠 MEDIUM — watch only. You cannot use it; you can copy the thinking.</p>
+
+<hr>
+
+<h3>7. Post-quantum cryptography went from &quot;2031 problem&quot; to &quot;move now&quot;</h3>
+<p><strong>Status: CONFIRMED (joint statement + NSA advisory), but the underlying findings are NOT public</strong></p>
+
+<p>WHAT HAPPENED</p>
+<p>In early December, Anthropic published mathematical findings suggesting a route to attacking lattice-based post-quantum encryption (ML-KEM), and the NSA — co-signed by the White House Office of the National Cyber Director and CISA — advised immediate transition to post-quantum cryptography. OpenAI, Anthropic, Google, Microsoft, Apple, Amazon, Oracle and Cloudflare issued a rare <strong>joint statement</strong> backing it. OpenAI and Anthropic have pulled their own migration forward from &quot;several years out&quot; to <strong>the first half of 2027</strong>. Anthropic also delayed pretraining of its next model by at least six weeks.</p>
+
+<p>Important honesty note: the agencies explicitly said these discoveries <strong>&quot;do not present an immediate and widespread threat&quot;</strong>, and former NSA official Rob Joyce publicly called it <em>&quot;a strategic call to arms, not a tactical emergency&quot;</em>. Treat the panicked headlines as ANALYSIS, not fact.</p>
+
+<p>TERM: <strong>Post-quantum cryptography (PQC)</strong></p>
+<p>SIMPLE MEANING: Encryption designed to stay safe even against a future quantum computer. Today&#x27;s TLS mostly relies on elliptic-curve maths that a big enough quantum computer could break.</p>
+<p>TERM: <strong>Harvest now, decrypt later</strong></p>
+<p>SIMPLE MEANING: An attacker records your encrypted traffic today and stores it, planning to decrypt it in 5–10 years when the tools exist. This is why &quot;we&#x27;ll upgrade later&quot; is wrong for long-lived secrets.</p>
+
+<p>WHY DOES IT MATTER TO ME?</p>
+<p>Honestly: as a MERN developer you will not implement PQC yourself. Your TLS comes from Cloudflare / Vercel / nginx / Node. But you <em>should</em> understand the vocabulary, because in 2027 clients and employers will ask &quot;is our app post-quantum ready?&quot; and the answer is a procurement/infra answer, not a code answer.</p>
+
+<p>RELEVANCE: 🟡 RELATED</p>
+<p>LEARNING PRIORITY: 🟠 MEDIUM — understand the basics, do not learn the maths.</p>
+
+<hr>
+
+<h3>Interesting, but not important for you right now</h3>
+<ul>
+<li><strong>Microsoft and Amazon joined the White House Accord on Super Intelligence</strong> (announced 17 Dec). Policy, not engineering. ⚪ NOT IMPORTANT RIGHT NOW.</li>
+<li><strong>Apple&#x27;s $8.5B Micron memory deal</strong> and the 2027 iPhone roadmap. Hardware/supply chain. ⚪</li>
+<li><strong>X.Org Server 26.1, VirtualBox winding down, MariaDB post-auth RCE.</strong> Real news, zero overlap with your stack. ⚪</li>
+<li><strong>Apple adding Global Privacy Control in iOS 27.3.</strong> Mildly relevant if you ever build consent banners. ⚪</li>
+</ul>
+
+<hr>
+
+<h2>🤖 AI &amp; AI AGENTS</h2>
+
+<p>Today&#x27;s AI story is not a new model. It is <strong>agents becoming a cost-engineering discipline</strong>. Three things to internalise:</p>
+
+<h3>A. Agents are input-heavy, not output-heavy</h3>
+<p>WHAT IS IT? 99% of agentic token usage in October was <em>input</em> tokens, per OpenRouter.</p>
+<p>WHAT PROBLEM DOES IT SOLVE / CREATE? Agents re-send their whole history and tool results every step. Your bill is dominated by what you <em>send</em>, not what the model writes.</p>
+<p>HOW DOES IT WORK? Each loop iteration = system prompt + tools schema + all prior messages + all prior tool outputs + new step.</p>
+<p>WHY DOES IT MATTER TO ME? In Node, the fix is architectural: summarise or truncate old tool results, store large blobs in MongoDB and pass an ID instead of the content, and keep the stable prefix byte-identical so it caches.</p>
+<p>HOW COULD I USE IT IN A REAL PROJECT? A <code>buildContext()</code> function in your agent that enforces a token budget per section.</p>
+<p>DO I NEED TO LEARN THIS NOW? <strong>Yes.</strong></p>
+<p>RELEVANCE: 🟢 DIRECT | PRIORITY: 🔥 HIGH</p>
+
+<h3>B. Routing beats picking</h3>
+<p>Covered above (Copilot Fusion). The pattern is now validated by a shipping product with public benchmark numbers.</p>
+<p>RELEVANCE: 🟢 DIRECT | PRIORITY: 🔥 HIGH | <strong>LEARN DEEPLY</strong></p>
+
+<h3>C. Model half-life is ~3 months</h3>
+<p>84% of November tokens went to models under three months old. Fourteen different models led coding tokens for at least one week during the year.</p>
+<p>WHY DOES IT MATTER TO ME? <strong>Never hard-code a model name in your app.</strong> Put it in config/env, abstract your provider behind one interface, and write evals so you can swap models in an hour instead of a sprint.</p>
+<p>TERM: <strong>Evals</strong></p>
+<p>SIMPLE MEANING: A small test suite for AI output — 20–50 saved inputs with expected qualities, scored automatically — so you can tell whether a new model made your app better or worse.</p>
+<p>REAL-WORLD EXAMPLE: For an AI support bot, 30 real questions + a checker that asserts the answer contains the right policy and does not invent a refund rule.</p>
+<p>WHY IT MATTERS TO ME: This is just integration testing with fuzzy assertions. You already know Jest. It is the most undervalued skill in AI engineering.</p>
+<p>RELEVANCE: 🟢 DIRECT | PRIORITY: 🔥 HIGH | <strong>LEARN DEEPLY</strong></p>
+
+<h3>AI research with no career relevance — but a transferable lesson</h3>
+<p><strong>Gemini Titanium found 100+ critical bugs and 140 Chromium flaws in 48 hours.</strong></p>
+<p>SECURITY RESULT: Interesting, but you are not a vulnerability researcher.</p>
+<p>TECHNOLOGY LESSON: A frontier model was pointed at an enormous codebase and run as a <em>batch auditing workload</em>, not a chat.</p>
+<p>WHAT THIS MEANS: Large AI jobs are increasingly &quot;one giant corpus → many parallel scoped sub-tasks → aggregated findings&quot;. That is fan-out/fan-in with a queue, rate limits and deduplication.</p>
+<p>WHY YOU CARE: The same shape powers AI code review bots, document-processing pipelines, and bulk data enrichment — all things a Node backend developer gets paid to build.</p>
+
+<h3>Interesting AI news — but not something you need to learn</h3>
+<ul>
+<li>Nano Banana 3&#x27;s SynthID watermarking and C2PA Content Credentials internals.</li>
+<li>The lattice-cryptography mathematics behind the PQC alarm.</li>
+<li>Who signed which White House AI accord.</li>
+</ul>
+
+<hr>
+
+<h2>💻 MERN / JAVASCRIPT / WEB</h2>
+
+<h3>Next.js 16.5 + the 15 December security release</h3>
+<p>Covered in detail in Section 2 (story 5). <strong>Your action: upgrade to the latest 16.5.x.</strong> Note that <code>next build</code> now <em>fails</em> when <code>NODE_ENV=development</code>, <code>experimental.lockDistDir</code> is gone, and Turbopack GC is on by default — those are the behaviour changes that break a 16.4 → 16.5 upgrade.</p>
+
+<h3>Cloudflare CLI (<code>cf</code>) reached 1.0 GA</h3>
+<p>WHAT CHANGED? Cloudflare shipped version 1.0 of a general-purpose <code>cf</code> command-line tool (announced on the Cloudflare blog, trending on HN today).</p>
+<p>WHAT IS IT? A single CLI for managing Cloudflare resources from the terminal instead of clicking the dashboard.</p>
+<p>WHY DOES IT MATTER TO A MERN DEVELOPER? If you use Cloudflare for DNS, caching, Workers or R2, scriptable infra beats clicking — and it is a step toward <em>infrastructure as code</em> without learning Terraform.</p>
+<p>WHAT EXISTING CONCEPT DOES IT IMPROVE? The dashboard, and partly <code>wrangler</code> (which remains the Workers-specific tool).</p>
+<p>SHOULD I LEARN IT? 🟠 MEDIUM. Only if you actually use Cloudflare. Install it, do one real task with it, move on.</p>
+<p>RELEVANCE: 🟡 RELATED</p>
+
+<h3>A JavaScript reality check worth reading: &quot;Solving the 1B Concurrent Connections problem on my laptop&quot;</h3>
+<p>Trending on HN today. You do not need a billion connections. But the <em>reasoning</em> — file descriptors, memory per connection, event loop behaviour, kernel tuning — is directly the mental model you need when someone asks &quot;how many WebSocket clients can one Node process hold?&quot;</p>
+<p>RELEVANCE: 🟡 RELATED | PRIORITY: 🟠 MEDIUM | <strong>UNDERSTAND THE BASICS</strong></p>
+
+<hr>
+
+<h2>🏗️ TODAY&#x27;S SYSTEM DESIGN CONCEPT</h2>
+
+<p>CONCEPT:</p>
+<p><strong>Cache keys / content-addressed caching</strong> (and its twin, cache invalidation)</p>
+
+<p>IN ONE SENTENCE:</p>
+<p>A cache key is the &quot;name&quot; you store a result under — and if that name includes things that change for no good reason, your cache is useless.</p>
+
+<p>WHAT PROBLEM DOES IT SOLVE?</p>
+<p>Two opposite failures. <strong>Stale data</strong>: the key is too coarse, so you serve the old answer after the inputs changed. <strong>Cold cache / cache stampede</strong>: the key is too specific (it includes a timestamp, a build ID, a random request ID), so almost nothing ever hits and every request does the expensive work again.</p>
+
+<p>SIMPLE REAL-WORLD EXAMPLE:</p>
+<p>Next.js before 16.5 put the <strong>deployment ID</strong> into every <code>use cache: remote</code> key. Deploy a one-line CSS fix → every cache key changed → every cached database result was thrown away → the first visitors after each deploy hammered your database. In 16.5 the key is instead a hash of the function&#x27;s code, its imported modules, the Next.js version, the environment variables it reads, and its arguments. Nothing semantic changed, so the cache carries over. Same data, better <em>name</em>.</p>
+
+<p>HOW IT WORKS:</p>
+<p>A good key is a hash of <strong>everything the result depends on, and nothing else</strong>:</p>
+<p><code>key = hash(logic_version + inputs + relevant_config)</code></p>
+<p>If any dependency changes, the key changes and you naturally get a fresh value — you never have to &quot;delete&quot; anything. This is why it is called <em>content-addressed</em>: the content determines the address.</p>
+
+<p>WHERE IS IT USED?</p>
+<ul>
+<li>Next.js <code>use cache</code> (deployment-independent keys)</li>
+<li>Turbopack / Bazel / Nx build caches</li>
+<li>Docker layer caching</li>
+<li>CDN cache keys (which query params, headers and cookies are part of the key)</li>
+<li><strong>LLM prompt caching</strong> — the cache key is literally the prefix of your prompt, which is why stable content must come first</li>
+<li>HTTP <code>ETag</code></li>
+</ul>
+
+<p>HOW WOULD I USE IT WITH NODE/EXPRESS/MONGODB?</p>
+<pre><code>
+import crypto from &#x27;node:crypto&#x27;;
+
+const LOGIC_VERSION = &#x27;v3&#x27;; // bump this when you change the function&#x27;s logic
+
+function cacheKey(name, params) {
+  const payload = JSON.stringify({ name, params, LOGIC_VERSION });
+  return `${name}:${crypto.createHash(&#x27;sha256&#x27;).update(payload).digest(&#x27;hex&#x27;).slice(0, 16)}`;
+}
+
+async function getTopProducts({ category, limit }) {
+  const key = cacheKey(&#x27;topProducts&#x27;, { category, limit });
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit);
+
+  const data = await Product.find({ category }).sort({ sales: -1 }).limit(limit).lean();
+  await redis.set(key, JSON.stringify(data), { EX: 600 });
+  return data;
+}
+</code></pre>
+<p>The key moves are: <strong>sort the params</strong> before hashing (so <code>{a,b}</code> and <code>{b,a}</code> match), and keep a <code>LOGIC_VERSION</code> you bump by hand when you change the query — that gives you invalidation without a delete script.</p>
+
+<p>COMMON MISTAKE:</p>
+<p>Putting <code>Date.now()</code>, a request ID, a deploy ID, or a full user object into the key. Your hit rate silently drops to near zero and the cache becomes pure overhead. <strong>Always measure hit rate</strong> — a cache you never measure is a cache you do not have.</p>
+
+<p>WHAT I SHOULD BUILD TO LEARN IT:</p>
+<p>Add Redis caching to one existing Express endpoint, log <code>hit</code>/<code>miss</code> for every request, then deliberately break it by adding <code>Date.now()</code> to the key and watch the hit rate collapse. Fifteen minutes, and you will never make that mistake in production.</p>
+
+<p>DIFFICULTY: Intermediate</p>
+
+<hr>
+
+<h2>🎨 CREATIVE DEVELOPMENT</h2>
+
+<h3>Niantic Spatial&#x27;s &quot;Vega&quot; — Gaussian splats go industrial</h3>
+<p><strong>Status: ANNOUNCED (8 Dec 2026), early access now, GA planned January 2027</strong></p>
+
+<p>WHAT IS IT?</p>
+<p>A foundation model that turns ordinary camera footage into accurate, measurable 3D reconstructions of real places. Niantic Spatial (the Pokémon Go spinout) reports: a minute of 360° video reconstructed in a minute; a 25-acre drone survey in under two minutes; and San Francisco rebuilt as a <strong>15-billion-Gaussian splat over a weekend</strong>. Once a place is mapped, it can locate where a new photo was taken to within ~17 cm on average, at night, from odd angles, or from decades-old photos.</p>
+
+<p>TERM: <strong>Gaussian splatting</strong></p>
+<p>SIMPLE MEANING: Instead of representing 3D with triangles and textures (like Three.js meshes), you represent it as millions of tiny soft coloured blobs (&quot;Gaussians&quot;) floating in space. Rendered together they look photorealistic — and they are fast to render.</p>
+<p>REAL-WORLD EXAMPLE: Also on Hacker News today: a Gaussian splat of a <em>Blue Morpho didius</em> butterfly you can rotate in a browser. That is the consumer-facing version of the same technology.</p>
+<p>WHY IT MATTERS: It is the first genuinely new 3D representation to reach the web since glTF meshes, and it makes &quot;photoreal real place, in a browser, on a phone&quot; practical.</p>
+
+<p>WHY IS IT BECOMING IMPORTANT?</p>
+<p>Because capture became cheap. A $400 360° camera plus a model now produces what used to need LiDAR and months of work.</p>
+
+<p>WHY DOES IT MATTER FOR CREATIVE DEVELOPMENT / WHY SHOULD I CARE?</p>
+<p>Awwwards-tier sites in 2027 will not all be abstract shaders. &quot;Scan a real product / real shop / real venue, put it in the browser, let the user orbit it&quot; is going to be a client request, and whoever can do it in React Three Fiber gets the job. Three.js and R3F already have community splat renderers.</p>
+
+<p>WHAT CAN I BUILD WITH IT?</p>
+<p>Capture a real object with your phone, generate a splat, and render it in a React Three Fiber scene with scroll-driven camera movement. That single portfolio piece is more differentiating than ten shader demos.</p>
+
+<p>WHAT SHOULD I LEARN FIRST?</p>
+<p>Not the model. Learn <strong>how to load and render a <code>.splat</code>/<code>.ply</code> Gaussian splat in React Three Fiber</strong>, then camera control and performance budgeting on mobile.</p>
+
+<p>RELEVANCE: 🟡 RELATED (🟢 DIRECT for your creative-dev ambition)</p>
+<p>LEARNING PRIORITY: 🟠 MEDIUM — <strong>EXPERIMENT</strong>, do not go deep yet.</p>
+
+<h3>Nano Banana 3 — AI images that output <em>layers</em> and <em>editable SVG</em></h3>
+<p><strong>Status: CONFIRMED (GA 8 Dec 2026, Gemini API + Gemini for Business)</strong></p>
+
+<p>WHAT IS IT?</p>
+<p>Google&#x27;s latest image generation/editing model (<code>gemini-nano-banana-3</code>). What is genuinely new for a developer:</p>
+<ul>
+<li><strong>Native alpha transparency</strong> (real RGBA PNG output, not a fake white background)</li>
+<li><strong>Layer decomposition</strong> — split a flat image into 3–6 full-canvas layers (background, objects, text) in one request</li>
+<li><strong>Editable layered SVG</strong> output, with text you can retype without regenerating the image</li>
+<li>Native 1K/2K generation with direct upsampling to 2K/4K/8K</li>
+<li><strong>Binary mask editing</strong> — change only the region you mark</li>
+<li>Object segmentation and depth/normal maps (&quot;promptable dense visual perception&quot;)</li>
+</ul>
+
+<p>WHY DOES IT MATTER FOR CREATIVE DEVELOPMENT?</p>
+<p>Previous image models gave you a flat JPEG — useless as a production asset. Transparent PNGs, separated layers and editable SVG text are <em>actual web assets</em>. And the depth maps feed straight into Three.js displacement/parallax effects.</p>
+
+<p>WHY SHOULD I CARE?</p>
+<p>You already run an automated LinkedIn/briefing pipeline. &quot;Generate a transparent-background hero asset + an editable SVG headline&quot; is a pipeline step, not a design task.</p>
+
+<p>WHAT SHOULD I LEARN FIRST?</p>
+<p>Just the API shape: <code>imageConfig.background: &quot;transparent&quot;</code> on <code>generateContent</code>, and the upscale task flag. Half an hour. Note all outputs carry SynthID watermarks and C2PA Content Credentials.</p>
+
+<p>RELEVANCE: 🟡 RELATED</p>
+<p>LEARNING PRIORITY: 🟠 MEDIUM — <strong>EXPERIMENT</strong></p>
+
+<hr>
+
+<h2>🛡️ CYBERSECURITY</h2>
+
+<h3>Vulnerability of the day: Dirty Wrap (full detail in Section 2)</h3>
+<p>WHO IS AFFECTED? Anyone running a Linux kernel from 4.20 (2018) onward, including backported distro kernels, where the <code>tls</code> module is loaded.</p>
+<p>WHY SHOULD A MERN DEVELOPER CARE? Your Express app&#x27;s uptime depends on a host you probably last patched months ago. And if you give an AI agent shell access inside a container, you have just created the exact &quot;untrusted local code&quot; situation this bug needs.</p>
+<p>HOW DO I PROTECT MY APPLICATION?</p>
+<ul>
+<li>Patch the kernel and reboot (reboot is required — a kernel fix does not apply to a running kernel).</li>
+<li>Treat containers as a <em>convenience</em> boundary, not a security boundary. For untrusted code use a VM or a provider sandbox.</li>
+<li>Enable unattended security upgrades on any VPS you own.</li>
+</ul>
+<p>WHAT SHOULD I LEARN? Container isolation boundaries; the difference between a namespace and a hypervisor.</p>
+<p>SAFE PRACTICAL LAB: On your own machine only — run <code>uname -r</code>, then <code>lsmod | grep -w tls</code>, then look up your distro&#x27;s fixed version and confirm you are patched. Do <strong>not</strong> download or run the public exploit. Reading the AlmaLinux write-up is the educational part; running exploits on shared or cloud hosts is not.</p>
+
+<h3>The one that actually targets <em>your</em> workflow: CI/CD secret exfiltration</h3>
+<p>WHAT IS THE VULNERABILITY? Not a CVE — a <em>design</em> weakness. GitHub Actions workflows run with access to repository secrets, and anyone who can push a workflow file (or trigger one) can make those secrets leave the building.</p>
+<p>HOW DOES THE ATTACK WORK (defensive view)? The HashiCorp attacker&#x27;s escalation ladder is the textbook: dump all secrets as JSON → POST them out → blocked → hide them in an uploaded artifact → hide them in a Go test&#x27;s <code>init()</code> → print them base64-encoded into the job log → finally, exfiltrate from a Vercel preview build, outside GitHub entirely. Each step avoids one specific control.</p>
+<p>WHO IS AFFECTED? Every repo with secrets and loose workflow permissions. Yours included.</p>
+<p>HOW DO I PROTECT MY APPLICATION?</p>
+<ul>
+<li>Set <code>permissions:</code> explicitly at the top of every workflow (default to <code>contents: read</code>)</li>
+<li>Never expose secrets to <code>pull_request_target</code> or fork-triggered runs</li>
+<li>Pin third-party actions to a full commit SHA</li>
+<li>Add <code>.github/workflows/</code> to CODEOWNERS and require review</li>
+<li>Delete unused machine accounts and Personal Access Tokens; prefer short-lived OIDC</li>
+<li>Scope secrets per-environment, not per-org</li>
+</ul>
+<p>WHAT SHOULD I LEARN? GitHub Actions <code>permissions</code>, OIDC, and environment protection rules.</p>
+<p>SAFE PRACTICAL LAB: In one of your own repos, add a workflow step that prints <code>${{ secrets.SOME_TEST_SECRET }}</code> and watch GitHub&#x27;s log masking redact it — then print it base64-encoded and watch masking <strong>fail</strong>. That is the whole lesson about why &quot;logs are masked&quot; is not a control. Use a throwaway secret value, and delete the workflow afterwards.</p>
+
+<h3>AI agent security principle to adopt today</h3>
+<p>TERM: <strong>Capability scoping (least privilege for agents)</strong></p>
+<p>SIMPLE MEANING: Give an AI agent only the specific tools and permissions it needs for its job, and nothing else.</p>
+<p>REAL-WORLD EXAMPLE: An agent that summarises support tickets gets a <code>readTickets()</code> tool. It does <strong>not</strong> get a database connection, and it certainly does not get <code>deleteCustomer()</code>.</p>
+<p>WHY IT MATTERS: An LLM can be talked into anything by a hostile input (prompt injection). The only reliable defence is that the dangerous action does not exist in its toolbelt.</p>
+<p>WHY IT MATTERS TO ME: You are building agents on Node/Express. Every MCP server and tool definition you write is a permission grant. Google&#x27;s decision to gate Gemini Titanium behind vetted access is the same instinct at industry scale.</p>
+<p>WHAT I SHOULD DO: Adopt it as a rule immediately — one agent, one narrow toolset, read-only by default, writes behind an explicit confirmation step.</p>
+
+<hr>
+
+<h2>🧩 OPEN SOURCE</h2>
+
+<h3>1. <code>aquasecurity/trivy</code> — scan containers, code, cloud and IaC for vulnerabilities</h3>
+<p>WHAT IS IT? A single open-source scanner that finds vulnerabilities, misconfigurations, exposed secrets and generates an SBOM, across containers, Kubernetes, code repos and clouds. ~40k stars, Go.</p>
+<p>WHAT PROBLEM DOES IT SOLVE? &quot;Is anything I shipped known-vulnerable?&quot; — answered in one command, locally, free.</p>
+<p>WHY IS IT INTERESTING? It is the practical answer to both of today&#x27;s security stories at once: it will tell you your base image&#x27;s kernel/package CVEs and find secrets you accidentally committed.</p>
+<p>WHY DOES IT MATTER TO ME? You deploy Node apps in Docker. <code>trivy image your-app:latest</code> is a 30-second CI step that catches the boring 80%.</p>
+<p>WHAT CAN I LEARN BY READING THE CODE? How vulnerability databases are matched against package manifests — genuinely useful if you ever build a scanning or compliance tool.</p>
+<p>SHOULD I: <strong>Use it today, read it later.</strong> Run it on your own image this week; cloning it is not necessary.</p>
+
+<h3>2. <code>mattpocock/skills</code> — curated agent skills from a senior TypeScript educator</h3>
+<p>WHAT IS IT? Matt Pocock (Total TypeScript) published his <code>.agents</code> directory as &quot;Skills for Real Engineers&quot; — it is the #1 trending repo today by a wide margin.</p>
+<p>WHAT PROBLEM DOES IT SOLVE? AI coding agents produce mediocre code because nobody told them the team&#x27;s conventions. A &quot;skill&quot; is a markdown file that encodes how a task <em>should</em> be done, loaded only when relevant.</p>
+<p>WHY DOES IT MATTER TO ME? You already run a skills-based agent setup. Reading how an expert TypeScript engineer writes his instructions is the fastest way to improve your own — and it is pure prose, so it costs you no setup time.</p>
+<p>WHAT CAN I LEARN? How to write precise, testable instructions for an agent. That skill transfers directly to writing good prompts and good tool descriptions.</p>
+<p>SHOULD I: <strong>Read it.</strong> Skim 3–4 skill files, steal the structure. Do not clone and install everything.</p>
+
+<h3>3. <code>agusnicco/DirtyWrap</code> — the public PoC</h3>
+<p>Mentioned only for completeness. <strong>IGNORE</strong> for hands-on use. Read the write-up at <code>agus.red/DirtyWrap</code> if you want to understand page-cache attacks; do not run the exploit on anything you did not build to be destroyed.</p>
+
+<h3>Trending but not for you</h3>
+<p><code>horizon-rust/horizon</code> (Minecraft in Rust), <code>rusty-teams</code> (native Teams client), <code>Decepticon</code> (autonomous red-team agent — interesting threat-model reading, dangerous toy). ⚪ NOT IMPORTANT RIGHT NOW.</p>
+
+<hr>
+
+<h2>📈 SKILLS TO LEARN</h2>
+
+<h3>SKILLS I SHOULD LEARN NOW</h3>
+
+<p><strong>1. Skill: LLM cost &amp; context engineering (prompt caching, context budgets, token accounting)</strong></p>
+<p>Why: OpenRouter&#x27;s data shows input tokens are 99% of agent usage and 91% of them are now cache reads. The difference between a viable AI product and a money pit is this one skill, and it is pure backend work.</p>
+<p>What exactly to learn: how prompt prefix caching works per provider; why stable content goes first; how to summarise/evict old tool results; how to log tokens and cost per request in Express middleware.</p>
+
+<p><strong>2. Skill: Model routing &amp; LLM-as-a-judge (cascade / critique patterns)</strong></p>
+<p>Why: GitHub just shipped it as a flagship product with #1 benchmark results at 1/3 the cost. This is now a named, hireable pattern.</p>
+<p>What exactly to learn: cheap-model-first with a judge score threshold; parallel critique with a different model family; per-turn cost ceilings; graceful fallback when a provider 429s.</p>
+
+<p><strong>3. Skill: CI/CD and supply-chain security (GitHub Actions hardening)</strong></p>
+<p>Why: HashiCorp — a security company — was compromised through its own CI bots. If it can happen there, your repos with a long-lived PAT are not safe.</p>
+<p>What exactly to learn: <code>permissions:</code> blocks, fork-trigger rules, OIDC instead of static tokens, pinning actions to commit SHAs, CODEOWNERS on workflow files, lockfile pinning.</p>
+
+<p><strong>4. Skill: Cache key design (with measured hit rates)</strong></p>
+<p>Why: It is today&#x27;s system-design concept, it explains Next.js 16.5&#x27;s headline feature, it explains LLM prompt caching, and it is the cheapest performance win in any MERN app.</p>
+<p>What exactly to learn: content-addressed keys, logic versioning, stampede protection, and always instrumenting hit rate.</p>
+
+<h3>SKILLS I SHOULD WATCH</h3>
+<ul>
+<li><strong>Gaussian splatting in R3F</strong> — real, growing, but not yet a paying skill. Experiment, don&#x27;t specialise.</li>
+<li><strong>Post-quantum TLS</strong> — understand the vocabulary only; implementation is your hosting provider&#x27;s job.</li>
+<li><strong>WebGPU / TSL</strong> — still worth a watchful eye for creative dev, but nothing shipped today that changes the picture.</li>
+<li><strong>Go in the JS toolchain</strong> (Next.js Go routes, the Go <code>next start</code> rewrite) — a real direction, but experimental. Watch.</li>
+</ul>
+
+<h3>SKILLS I CAN IGNORE FOR NOW</h3>
+<ul>
+<li><strong>Kernel exploitation / vulnerability research.</strong> Fascinating, and a completely different career.</li>
+<li><strong>Running frontier models locally.</strong> &quot;Local LLM development is here?&quot; was trending today; for your work, hosted APIs with caching are cheaper and better.</li>
+<li><strong>AI policy and accords.</strong> Read the headline, learn nothing.</li>
+<li><strong>Next.js Go Route Handlers.</strong> Experimental; adding a second language to your stack buys you nothing this year.</li>
+</ul>
+
+<hr>
+
+<h2>🎓 FREE / CHEAP LEARNING</h2>
+
+<p><strong>NAME: OpenRouter — State of AI 2026</strong></p>
+<p>WHAT IS IT? A data report on 3.13 quadrillion tokens and 209 billion requests covering agent behaviour, pricing, caching and model churn.</p>
+<p>PROVIDER: OpenRouter | COST: Free | CERTIFICATE: No</p>
+<p>WHAT WILL I ACTUALLY LEARN? How production AI systems really behave — request sizes, turn counts, cache rates, cost structure. The best available substitute for having run an AI product yourself.</p>
+<p>DIFFICULTY: Beginner–Intermediate (it is charts and prose, no maths)</p>
+<p>WHY IS IT RELEVANT TO ME? It converts &quot;AI agents&quot; from a buzzword into numbers you can design against.</p>
+<p>LINK: <a href="https://openrouter.ai/state-of-ai/2026">https://openrouter.ai/state-of-ai/2026</a></p>
+
+<p><strong>NAME: Next.js 16.5 release notes + the <code>use cache</code> docs</strong></p>
+<p>WHAT IS IT? Official documentation for cache directives and cache keys.</p>
+<p>PROVIDER: Vercel | COST: Free | CERTIFICATE: No</p>
+<p>WHAT WILL I ACTUALLY LEARN? Exactly how a production framework builds cache keys, and what <code>&#x27;use cache&#x27;</code> vs <code>&#x27;use cache: remote&#x27;</code> mean.</p>
+<p>DIFFICULTY: Intermediate</p>
+<p>WHY IS IT RELEVANT TO ME? Next.js is your stack, and it doubles as your system-design lesson today.</p>
+<p>LINK: <a href="https://nextjs.org/blog/next-16-5">https://nextjs.org/blog/next-16-5</a> and <a href="https://nextjs.org/docs/app/api-reference/directives/use-cache">https://nextjs.org/docs/app/api-reference/directives/use-cache</a></p>
+
+<p><strong>NAME: GitHub Actions — &quot;Security hardening for GitHub Actions&quot;</strong></p>
+<p>WHAT IS IT? GitHub&#x27;s official hardening guide: trigger risks, secret scoping, OIDC, action pinning.</p>
+<p>PROVIDER: GitHub | COST: Free | CERTIFICATE: No</p>
+<p>WHAT WILL I ACTUALLY LEARN? How to stop your own repo from doing what HashiCorp&#x27;s did.</p>
+<p>DIFFICULTY: Beginner–Intermediate</p>
+<p>WHY IS IT RELEVANT TO ME? You push to GitHub daily and run automated workflows with real tokens in them.</p>
+<p>LINK: <a href="https://docs.github.com/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions">https://docs.github.com/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions</a></p>
+
+<p><strong>NAME: The Dirty Wrap technical write-up</strong></p>
+<p>WHAT IS IT? The researcher&#x27;s own explanation of the page-cache bug, plus AlmaLinux&#x27;s unusually clear plain-English summary.</p>
+<p>PROVIDER: Juan Agustin Niccolini / AlmaLinux | COST: Free | CERTIFICATE: No</p>
+<p>WHAT WILL I ACTUALLY LEARN? What the page cache is, why containers share the host kernel, and why &quot;it&#x27;s not on disk&quot; defeats file-integrity monitoring.</p>
+<p>DIFFICULTY: Advanced to read fully; the AlmaLinux summary is Intermediate.</p>
+<p>WHY IS IT RELEVANT TO ME? Read the <em>concepts</em>, skip the exploit. One hour of real OS education.</p>
+<p>LINK: <a href="https://agus.red/DirtyWrap">https://agus.red/DirtyWrap</a> and <a href="https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/">https://almalinux.org/blog/2026-12-17-dirtywrap-cve-2026-145930/</a></p>
+
+<p><strong>NAME: Trivy documentation</strong></p>
+<p>WHAT IS IT? Docs for the open-source scanner in Section 8.</p>
+<p>PROVIDER: Aqua Security | COST: Free (Apache-2.0) | CERTIFICATE: No</p>
+<p>WHAT WILL I ACTUALLY LEARN? How to add a real vulnerability gate to your Docker + CI pipeline in one step.</p>
+<p>DIFFICULTY: Beginner</p>
+<p>WHY IS IT RELEVANT TO ME? It turns today&#x27;s two security stories into a 30-second command you can keep forever.</p>
+<p>LINK: <a href="https://trivy.dev/">https://trivy.dev/</a></p>
+
+<hr>
+
+<h2>▶️ YOUTUBE</h2>
+
+<p>Not Wednesday. No YouTube recommendations today.</p>
+
+<hr>
+
+<h2>🧠 WHAT I SHOULD LEARN TODAY</h2>
+
+<h2>LEARN THIS — 1. Prompt caching and context budgets</h2>
+
+<p>WHAT IS IT?</p>
+<p>AI providers cache the beginning of your prompt. If the first N tokens of your request are byte-identical to last time, you are charged a small fraction for them. Agents re-send almost the same prompt on every step, so this is where nearly all the money is.</p>
+
+<p>WHY NOW?</p>
+<p>OpenRouter published today&#x27;s hard evidence: agents now read <strong>91%</strong> of their input from cache, up from 55% a year ago, and uncached input costs ~8× more. The whole industry re-architected around this in twelve months.</p>
+
+<p>WHY ME?</p>
+<p>You are building agents on Node. This is a <em>prompt assembly</em> problem — string ordering, budgets, truncation — not machine learning. It is 100% in your existing skill set.</p>
+
+<p>WHAT EXACTLY SHOULD I LEARN?</p>
+<ul>
+<li>Which parts of a prompt are cacheable (stable prefix) vs not</li>
+<li>Correct ordering: system prompt → tool schemas → static docs → conversation → newest user message</li>
+<li>How to summarise or drop old tool results when you blow a token budget</li>
+<li>How to log input/output/cached tokens and cost per request</li>
+</ul>
+
+<p>WHAT SHOULD I NOT WORRY ABOUT YET?</p>
+<p>Fine-tuning, embeddings, vector databases, or training anything. None of that is the bottleneck.</p>
+
+<p>TIME: 1 hour</p>
+
+<p>FREE RESOURCE: OpenRouter State of AI 2026, Part III (&quot;Agentic takeoff&quot;) — <a href="https://openrouter.ai/state-of-ai/2026">https://openrouter.ai/state-of-ai/2026</a></p>
+
+<p>PRACTICAL MINI PROJECT:</p>
+<p>Take any AI call in an existing project. Add middleware that logs <code>{promptTokens, cachedTokens, completionTokens, estimatedCostUSD}</code> to MongoDB for every call. Then reorder the prompt so the stable parts come first and watch the cached share move. You cannot optimise what you do not measure.</p>
+
+<hr>
+
+<h2>LEARN THIS — 2. Cache key design</h2>
+
+<p>WHAT IS IT?</p>
+<p>Naming a cached result after everything it depends on, and nothing else.</p>
+
+<p>WHY NOW?</p>
+<p>It is the headline feature of Next.js 16.5 (cross-deployment caching), the mechanism behind LLM prompt caching, and today&#x27;s system-design concept — three stories, one idea.</p>
+
+<p>WHY ME?</p>
+<p>You write Express endpoints that hit MongoDB. This is the single highest-return performance skill available to you, and it is interview gold.</p>
+
+<p>WHAT EXACTLY SHOULD I LEARN?</p>
+<p>Content-addressed keys, hashing sorted parameters, a manual <code>LOGIC_VERSION</code> for invalidation, and measuring hit rate.</p>
+
+<p>WHAT SHOULD I NOT WORRY ABOUT YET?</p>
+<p>Distributed cache invalidation, Redis clustering, or CDN edge-key tuning.</p>
+
+<p>TIME: 30 minutes</p>
+
+<p>FREE RESOURCE: The <code>use cache</code> cache-keys section — <a href="https://nextjs.org/docs/app/api-reference/directives/use-cache">https://nextjs.org/docs/app/api-reference/directives/use-cache</a></p>
+
+<p>PRACTICAL MINI PROJECT: The Redis snippet in Section 5, dropped into one real endpoint, with hit/miss logging.</p>
+
+<hr>
+
+<h2>🔮 WHERE TECHNOLOGY IS GOING</h2>
+
+<p><strong>TREND 1: AI agents are becoming a backend cost-engineering problem, not a model problem.</strong></p>
+<p>WHAT THAT MEANS: 79% of tokens come from agents, 99% of agent usage is input tokens, and 91% of those are cache reads. The winners are not the people with the best model — they are the people who assemble context well and route cheaply.</p>
+<p>WHY IT MATTERS: The skills in demand are caching, queues, retries, rate limits, cost accounting and observability. All of that is Node/Express work.</p>
+<p>WHAT I SHOULD LEARN: Prompt caching, context budgets, token/cost logging, model routing.</p>
+
+<p><strong>TREND 2: Orchestration is being productised — the &quot;which model&quot; question is dying.</strong></p>
+<p>WHAT THAT MEANS: Copilot Fusion ships a router that picks models per turn with judges and critics. OpenRouter&#x27;s data shows 84% of tokens going to models under three months old. Nobody can keep up by hand.</p>
+<p>WHY IT MATTERS: Applications will declare <em>intent and budget</em>, and infrastructure will choose the model. Hard-coding <code>model: &quot;gpt-x&quot;</code> is becoming a bug.</p>
+<p>WHAT I SHOULD LEARN: Provider abstraction behind one interface, evals so you can swap models safely, cascade/critique routing.</p>
+
+<p><strong>TREND 3: The software supply chain is the primary attack surface.</strong></p>
+<p>WHAT THAT MEANS: HashiCorp&#x27;s CI was compromised via its own long-lived bot accounts. Separately, AI-assisted attackers had working webshells on government servers within six hours of a Microsoft IIS patch. Attacker speed now exceeds patch deployment speed.</p>
+<p>WHY IT MATTERS: &quot;We&#x27;ll patch next sprint&quot; is no longer a strategy. Pinning, provenance, short-lived credentials and automated scanning move from nice-to-have to baseline.</p>
+<p>WHAT I SHOULD LEARN: GitHub Actions hardening, OIDC, SHA pinning, lockfiles, Trivy in CI.</p>
+
+<p><strong>TREND 4: Capability is being permissioned, not published.</strong></p>
+<p>WHAT THAT MEANS: Google built Gemini Titanium for vulnerability discovery and deliberately kept it off the public API. Anthropic and OpenAI restricted their cryptography findings and did not publish methods.</p>
+<p>WHY IT MATTERS: The &quot;release everything&quot; era of AI is ending for high-risk capabilities, and gated access is becoming a normal product decision.</p>
+<p>WHAT I SHOULD LEARN: Apply the same thinking downward — capability scoping for your own agents. Narrow toolsets, read-only defaults, explicit confirmation for writes.</p>
+
+<p><strong>TREND 5: The real world is becoming a data type.</strong></p>
+<p>WHAT THAT MEANS: Vega turns phone and drone footage into metric, searchable 3D in minutes, and locates a photo inside it to ~17 cm. Gaussian splats are rendering in browsers today.</p>
+<p>WHY IT MATTERS: 3D is shifting from &quot;handcrafted art asset&quot; to &quot;captured data&quot;, which makes photoreal 3D on the web economically normal.</p>
+<p>WHAT I SHOULD LEARN: Loading and rendering Gaussian splats in React Three Fiber — as an experiment, not a specialisation.</p>
+
+<hr>
+
+<h2>🚀 MY ACTION PLAN</h2>
+
+<h3>TODAY — 30 MINUTES</h3>
+<p><strong>Harden one repo&#x27;s GitHub Actions.</strong> Open your most important repo, add an explicit <code>permissions: contents: read</code> block at the top of every workflow, pin every third-party action to a full commit SHA, and delete any Personal Access Token or machine account you are not actively using. This is the HashiCorp lesson, applied, in half an hour.</p>
+
+<h3>TODAY — 1 HOUR</h3>
+<p><strong>Build a token/cost logger.</strong> Pick any existing AI call in your code. Wrap it so every call writes <code>{model, promptTokens, cachedTokens, completionTokens, estimatedCostUSD, latencyMs}</code> to MongoDB. Then reorder the prompt so stable content (system prompt, tool schemas, docs) comes first and the volatile user message comes last. Compare the cached share before and after.</p>
+
+<h3>THIS WEEK</h3>
+<p><strong>Model routing.</strong> Learn the cascade and critique patterns properly, then implement a cascade: cheap model answers → a judge model scores it 1–5 → anything under 3 is redone by a stronger model. Log cost per request and the escalation rate.</p>
+
+<h3>THIS WEEK&#x27;S PROJECT</h3>
+<p><strong>&quot;Smart Router API&quot; — a small Express service that is your whole week in one artifact.</strong></p>
+<ul>
+<li><code>POST /ask</code> accepts <code>{ prompt, maxCostUSD }</code></li>
+<li>A cheap model answers first; a judge model scores the answer 1–5; scores under 3 escalate to a stronger model (cascade)</li>
+<li>Prompt assembled stable-prefix-first with a hard token budget, so caching actually works</li>
+<li>Every call logged to MongoDB with tokens, cached share, cost and which models ran</li>
+<li>A tiny Next.js dashboard showing cost per request, cache hit rate and escalation rate over time</li>
+<li>Repo hardened with the 30-minute checklist above, plus <code>trivy image</code> in CI</li>
+<li>Model names in env vars only — never hard-coded</li>
+</ul>
+
+<p>This combines MERN (Express + MongoDB + Next.js), the system-design concept (cache keys and hit rates), the AI skill of the moment (routing + context engineering), and today&#x27;s security lesson. It is also a genuinely strong portfolio piece, because almost nobody building AI apps can show cost-per-request numbers.</p>
+
+<h3>IGNORE FOR NOW</h3>
+<p><strong>Kernel internals and exploit development.</strong> Patch your servers, understand <em>conceptually</em> what the page cache is, and move on. Dirty Wrap is a fascinating bug and a completely different career. Likewise: skip the lattice-cryptography maths and the AI-policy news entirely.</p>
+
+<hr>
+
+<h3>🎯 IF I ONLY HAVE 1 HOUR TODAY</h3>
+
+<p>Spend the full hour on <strong>one thing: instrument your AI token cost.</strong></p>
+
+<ul>
+<li><strong>(10 min)</strong> Patch and reboot any VPS you own. <code>uname -r</code>, compare to the fixed kernel list, upgrade. Non-negotiable, but it is background work — start it and let it run.</li>
+<li><strong>(50 min)</strong> Take one AI call in one of your projects. Add logging for prompt tokens, cached tokens, completion tokens and estimated cost. Reorder the prompt so stable content comes first. Run it five times and look at the numbers.</li>
+</ul>
+
+<p>Why this and nothing else: today&#x27;s biggest verified signal is that AI is now an input-token and caching business, and 91% of agent input is cached. You cannot design for cost until you can see cost. One hour of instrumentation today makes every AI decision you make for the next year better — and it is the foundation of this week&#x27;s project.</p>
+
+<hr>
+
+<p><em>Sources: oss-sec disclosure + kernel.org CNA + AlmaLinux + The Hacker News (Dirty Wrap); GitHub Blog (Copilot Fusion, 7 Dec); OpenRouter State of AI 2026; HashiCorp HCSEC-2026-64 + status.hashicorp.com + StepSecurity; nextjs.org/blog/next-16-5; Google DeepMind / Cloud docs + Android Authority (Nano Banana 3); nianticspatial.com + MIT Technology Review (Vega); NSA/CISA advisory + AP/NBC/CNBC (post-quantum); Hacker News, Lobsters, GitHub Trending (17 Dec 2026).</em></p>
+
+</body>
+</html>
