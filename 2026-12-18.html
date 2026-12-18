@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Tech Intelligence — 2026-12-18</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+h2 { color: #f0883e; margin-top: 40px; }
+h3 { color: #79c0ff; }
+strong { color: #ffa657; }
+code { background: #161b22; padding: 2px 6px; border-radius: 4px; }
+hr { border-color: #30363d; }
+a { color: #58a6ff; }
+</style>
+</head>
+<body>
+
+<h1>🌍 DAILY TECH INTELLIGENCE — 2026-12-18</h1>
+<p><strong>Friday, 18 December 2026.</strong> Good morning. Sit down, coffee in hand. Here is what actually happened in technology, what it means for a MERN developer who is moving into AI agents, backend architecture and creative development — and what is safe to ignore.</p>
+
+<hr>
+
+<h2>⚡ TODAY IN 60 SECONDS</h2>
+
+<h3>1. Next.js is killing webpack — Turbopack becomes the only bundler in Next.js 17</h3>
+<p><strong>WHAT HAPPENED:</strong> Vercel announced on 16 December that Next.js 17 (early 2027) will remove webpack entirely. Turbopack already runs 90.4% of production builds and 91% of dev sessions. Next.js 16 gets extended LTS (bug + security fixes through late 2028). <em>Status: ANNOUNCED (official Next.js blog).</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>bundler</strong> is the tool that takes your hundreds of <code>.ts</code>/<code>.tsx</code> files plus node_modules and squeezes them into a few optimised files the browser can load. webpack was the old JavaScript-based one. Turbopack is Vercel's replacement, written in Rust, which compiles across all your CPU cores at once instead of one thread.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You use Next.js. If any of your projects still start with <code>next dev --webpack</code> or have a <code>webpack()</code> block in <code>next.config.js</code>, they have an expiry date now. The good news: Vercel's own data says more than half of the remaining webpack users have no custom config at all — meaning the migration is literally deleting one flag.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🟠 MEDIUM (it is a 10-minute action, not a learning project)<br>
+<strong>WHAT I SHOULD DO:</strong> Today, grep your projects for <code>--webpack</code> and <code>webpack:</code> in config. Remove them, run the build, confirm it passes. Done.</p>
+
+<h3>2. Next.js shipped a big security release — patch today if you deploy anything</h3>
+<p><strong>WHAT HAPPENED:</strong> On 15 December, Next.js 16.5.2 and 15.5.31 fixed 5 HIGH and 3 MEDIUM severity issues. The worst: a Server Action redirect chain could leak <strong>platform credentials</strong> to an attacker's domain. Also: XSS via cross-origin link prefetch, denial-of-service via crafted TIFF/PNG images in Image Optimization, and an unsafe <code>distDir</code> exposing Server Action encryption keys. <em>Status: CONFIRMED (official advisories).</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>Server Action</strong> is the Next.js feature where you write <code>'use server'</code> at the top of a function and call it directly from a React component — Next.js secretly turns it into an API endpoint for you. Convenient, but it means your component code is now an HTTP surface an attacker can poke.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is your exact stack. You probably have Server Actions and <code>next/image</code> in production right now.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> <code>npm install next@16.5.3</code> (or <code>next@15.5.31</code>) in every deployed project. Non-negotiable, five minutes.</p>
+
+<h3>3. Next.js can now run Go code inside your app (experimental)</h3>
+<p><strong>WHAT HAPPENED:</strong> Next.js 16.5 introduced experimental <code>route.go</code> and <code>proxy.go</code> — you can write an API endpoint in Go, inside your Next.js app. Vercel's benchmark: CPU time per 200 requests dropped from 23.4s (<code>route.ts</code>) to 4.5s (<code>route.go</code>), an 81% reduction. They are also rewriting the <code>next start</code> server itself in Go. <em>Status: EARLY / EXPERIMENTAL (official announcement, requires Go 1.24 + Turbopack).</em></p>
+<p><strong>WHAT IS THIS?</strong> Until now Next.js had one rule: everything is JavaScript/TypeScript on Node.js. This breaks that rule. <strong>Go</strong> is a compiled language — it becomes machine code before it runs, so it has no JavaScript interpreter overhead and handles many simultaneous connections cheaply.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is a signal, not a task. The framework you build on is publicly admitting that <strong>Node.js is not the right tool for every backend workload</strong>. Do not learn Go this week. But notice the direction: "full-stack JavaScript" is quietly becoming "JavaScript for UI + something faster for hot paths."</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED<br>
+<strong>IMPORTANCE:</strong> 🟠 MEDIUM<br>
+<strong>WHAT I SHOULD DO:</strong> WATCH ONLY. Read the announcement, understand why, do not install Go today.</p>
+
+<h3>4. Anthropic ran thousands of AI agents over genome data and published 100,000+ biology guesses</h3>
+<p><strong>WHAT HAPPENED:</strong> On 17 December Anthropic released <strong>Claude Conjectures</strong> — tens of thousands of candidate biology discoveries produced by teams of Claude agents analysing public genomic data over two months, plus up to $100M in grants ($120k cash + $100k Claude credits per project) for outside scientists to test them. Four have preliminary lab support. <em>Status: ANNOUNCED (Anthropic + Fortune/BBC coverage); the discoveries themselves are UNVERIFIED by design.</em></p>
+<p><strong>WHY AM I TELLING YOU THIS?</strong> Not for the biology. <strong>The biology result is interesting but irrelevant to your career.</strong> The architecture is the lesson, and it is covered in detail in the AI section below: thousands of agents working in parallel, passing leads to each other, escalating to a human only when a hypothesis is formed.</p>
+<p><strong>RELEVANCE:</strong> ⚪ NOT IMPORTANT (biology) / 🟢 DIRECT (the agent architecture)<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH — for the architecture only<br>
+<strong>WHAT I SHOULD DO:</strong> Skip the conjectures catalogue. Read the AI section below on multi-agent fan-out.</p>
+
+<h3>5. The MCP reference servers keep shipping security fixes — your agent tooling is attack surface</h3>
+<p><strong>WHAT HAPPENED:</strong> MCP reference servers v2.7.0 (5 Dec) fixed <strong>32 advisories</strong> — 5 critical, 11 high. v2.8.0 (11 Dec) fixed one more and closed two incomplete fixes. Separately, <code>mcp-server-git</code> <strong>removed</strong> its hardening against hostile repositories and now simply trusts the repo you point it at. Also on 17 December: the official <strong>Swift SDK for MCP hit 1.0</strong> with Tier 1 status. <em>Status: CONFIRMED (GitHub release notes + advisories).</em></p>
+<p><strong>WHAT IS THIS?</strong> <strong>MCP (Model Context Protocol)</strong> is the open standard that lets an AI model discover and call tools provided by a separate program — a file reader, a Git client, a database. An "MCP server" is just a small program exposing tools; your AI client connects and calls them.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You are learning MCP and you run agent tooling locally. Those 32 advisories were mostly "a repository you point the server at can execute programs on your machine." That is your laptop, with your GitHub tokens on it.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT<br>
+<strong>IMPORTANCE:</strong> 🔥 HIGH<br>
+<strong>WHAT I SHOULD DO:</strong> Check which MCP server versions you actually run today and upgrade. Details in the Cybersecurity section.</p>
+
+<hr>
+
+<h2>🔥 BIGGEST DEVELOPMENTS</h2>
+
+<h3>1. Turbopack becomes mandatory — the end of the webpack era</h3>
+<p><strong>WHAT HAPPENED:</strong> Covered above. The numbers Vercel published: Turbopack cut median <code>next build</code> time by 70% on 4-core machines and 85% on 30-core machines versus webpack, on the same projects.</p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> Here is the interesting engineering reason behind those numbers.</p>
+<p><strong>TERM: Module graph</strong><br>
+<strong>SIMPLE MEANING:</strong> Every <code>import</code> in your project is an arrow from one file to another. All those arrows together form a graph — the map of what depends on what. A bundler must walk this map to know what to include.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> <code>page.tsx</code> imports <code>Button.tsx</code>, which imports <code>utils.ts</code>, which imports <code>lodash</code>. Four nodes, three arrows.<br>
+<strong>WHY IT MATTERS:</strong> webpack processed this graph largely on one thread. Turbopack splits it across every CPU core. That is why a 30-core machine gets 85% faster with Turbopack but barely helped webpack — the work was never parallel before.<br>
+<strong>WHY IT MATTERS TO ME:</strong> This is the same lesson as backend scaling: a single-threaded bottleneck means buying a bigger machine does nothing. Recognising that pattern is a system design skill, not just a bundler fact.<br>
+<strong>WHAT I SHOULD DO:</strong> UNDERSTAND THE BASICS. You do not need to study bundler internals.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Direct: your dev loop and CI times. Also a career signal — Rust-based JS tooling (Turbopack, SWC, Biome, Rolldown, oxc) is now the default, not the experiment.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM<br>
+<strong>WHAT SHOULD I LEARN?</strong> Nothing deep. Just migrate off webpack and move on.</p>
+
+<h3>2. Next.js December security release — eight advisories, five HIGH</h3>
+<p><strong>WHAT HAPPENED:</strong> Beyond the patches, Vercel made a notable <strong>policy</strong> change: they will no longer classify Proxy (middleware) bypasses as vulnerabilities. They are now ordinary bugs.</p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM: Authorization boundary</strong><br>
+<strong>SIMPLE MEANING:</strong> The single place in your system where you decide "is this person allowed to do this?" — and which nothing can go around.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A nightclub where only the front door checks IDs is fine — until someone finds the fire exit. The front door was never a real boundary. A boundary at the bar (checking at the moment a drink is served) cannot be bypassed.<br>
+<strong>WHY IT MATTERS:</strong> Vercel's position is that Next.js middleware/proxy is the front door, not the bar. Authorization must live <strong>close to the data</strong>: in the Server Component, the Server Action, the Route Handler, or a data access layer.<br>
+<strong>WHY IT MATTERS TO ME:</strong> If you ever wrote auth checks in <code>middleware.ts</code> and considered the job done, Vercel is telling you directly that those checks will not be treated as security. This release itself contains a middleware bypass via <strong>duplicate query parameters</strong> (<code>?role=user&amp;role=admin</code> — middleware reads one, the destination reads the other). That one is now officially "a bug."<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY. This is one of the highest-value hours you can spend today.</p>
+<p><strong>WHY DOES IT MATTER?</strong> It is a real industry shift in where auth lives — away from edge/middleware, toward the data access layer.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> The "Data Access Layer" pattern: one module that owns all DB reads, and every function in it re-verifies the session. Search the Next.js docs for "Data Access Layer" and "auth close to the data."</p>
+
+<h3>3. Node.js December security release — 17 CVEs across 22.x, 24.x and 26.x</h3>
+<p><strong>WHAT HAPPENED:</strong> On 9 December Node shipped v22.24.0, v24.24.0 and v26.15.0, fixing four HIGH issues. The ones that matter for an Express developer:</p>
+<ul>
+<li><strong>CVE-2026-143941 (HIGH):</strong> an unauthenticated remote client can <strong>crash</strong> any HTTP/2 server using <code>stream.respondWithFD()</code>, by resetting the stream while a file read is in flight. Works over plain and TLS HTTP/2, default settings.</li>
+<li><strong>CVE-2026-143942 (HIGH):</strong> a TLS client that connects with a valid certificate can then renegotiate to an <em>untrusted</em> certificate for a different identity, and <code>socket.authorized</code> stays <code>true</code> — straight impersonation if you use mutual TLS for auth.</li>
+<li><strong>CVE-2026-143948 (HIGH):</strong> pass untrusted PEM key material to <code>crypto.createPublicKey()</code> and OpenSSL may try to read a passphrase from stdin — freezing your entire event loop. One small request takes the whole process down, and <code>try/catch</code> does not save you.</li>
+</ul>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM: Use-after-free</strong><br>
+<strong>SIMPLE MEANING:</strong> A program frees a piece of memory, then later uses the old pointer to that memory anyway — reading or writing somewhere it no longer owns.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> You give back your hotel room key, the hotel reassigns the room, then you walk in with your old mental map and open the door. Either you crash into a stranger, or worse, the room has been rearranged by an attacker.<br>
+<strong>WHY IT MATTERS:</strong> It is the classic C/C++ memory bug class and usually means at minimum a crash, sometimes code execution.<br>
+<strong>WHY IT MATTERS TO ME:</strong> You cannot write a use-after-free in JavaScript — the garbage collector protects you. But <strong>Node itself is C++</strong>, and this is a reminder that "JavaScript is memory-safe" only covers your code, not your runtime. This is exactly why Next.js 16.5 also shipped an experimental "safe mode" for image optimization using memory-safe decoders and sandboxing: image parsing is native code processing untrusted bytes.<br>
+<strong>WHAT I SHOULD DO:</strong> UNDERSTAND THE BASICS, then just patch.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Third of your stack. And the <code>crypto.createPublicKey()</code> one is a genuinely realistic bug for anyone building JWT/JWKS verification by hand — which you will do while learning authentication.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH (patching) / 🟠 MEDIUM (concepts)<br>
+<strong>WHAT SHOULD I LEARN?</strong> Rule: <em>never</em> pass user-supplied key material into a crypto function without validating its shape first. If you accept a JWKS URL from a tenant, you have this bug.</p>
+
+<h3>4. OpenAI vs Google: two opposite blueprints for "the agent that uses your computer"</h3>
+<p><strong>WHAT HAPPENED:</strong> Within roughly a day (16–17 December), OpenAI launched <strong>Skydive</strong> (real-time voice-driven control of your macOS desktop; Pro users outside EEA/UK/CH plus Business Premium; Windows "coming soon") and Google shipped a free <strong>Gemini Agent</strong> plus free computer-use in the Gemini Mac app and a Gemini 4 Live upgrade with 3× lower audio latency across 70+ languages. <em>Status: ANNOUNCED, with vendor-reported benchmarks.</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> The interesting part is the architecture change OpenAI described, which is pure backend engineering.</p>
+<p><strong>TERM: Request/response loop vs streaming pipeline</strong><br>
+<strong>SIMPLE MEANING:</strong> Old computer-use agents worked in rounds: screenshot → send to model → wait → get a click coordinate → click → screenshot again. Every round pays full network and inference latency. Skydive instead <strong>streams</strong> audio and images continuously to the model and keeps a live control channel open.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> The difference between sending someone a photo and waiting for them to text back instructions, versus being on a video call with them while they talk you through it.<br>
+<strong>WHY IT MATTERS:</strong> OpenAI reports 17× faster responses on Default and 26× on Fastest versus their previous computer-use tool, <em>with the same model</em>. On the OSWorld 2.1 benchmark, task time fell from ~11 minutes to ~2 minutes (reported median human time: 1.6 hours). The model did not get smarter. <strong>The plumbing got faster.</strong><br>
+<strong>WHY IT MATTERS TO ME:</strong> This is the most useful lesson in today's briefing for a backend developer. When your AI feature feels slow, your instinct will be "use a better model." Very often the real fix is removing round-trips: streaming instead of polling, WebSockets instead of request/response, keeping connections warm, batching. That is Node.js work. That is <em>your</em> work.<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY — specifically streaming responses in Node/Express (SSE and WebSockets) for AI features.</p>
+<p><strong>WHY DOES IT MATTER?</strong> Two different bets: OpenAI sells speed and control, paid, with weekly compute caps. Google gives it away free and wired into Gmail/Calendar/Photos. Free-and-integrated usually wins consumer markets.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED (the products) / 🟢 DIRECT (the streaming architecture)<br>
+<strong>LEARNING PRIORITY:</strong> 🔥 HIGH (streaming) / ⚪ LOW (the products themselves)<br>
+<strong>WHAT SHOULD I LEARN?</strong> Server-Sent Events in Express: <code>res.setHeader('Content-Type','text/event-stream')</code> and streaming tokens from an LLM API to a React client as they arrive.</p>
+
+<h3>5. OpenAI is negotiating with websites to stop blocking its agents</h3>
+<p><strong>WHAT HAPPENED:</strong> OpenAI says it cut bot-blocking rates "more than in half" across the top 1,000 websites during November. Amazon, eBay and United Airlines still have blanket bans on third-party agents. OpenAI is building a way for a site to know a visiting agent is authorised by a real ChatGPT user, and is talking to Shopify about "human-in-the-loop" approvals that attest the user consented at checkout. <em>Status: ANNOUNCED / EARLY (company interview, no shipped standard).</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM: Delegated authorization</strong><br>
+<strong>SIMPLE MEANING:</strong> Proving that software acting on your behalf really was authorised by you, and only for specific actions.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> You already know this pattern — it is OAuth. "Sign in with Google" gives an app a token that says "this app may read this user's email, nothing else." OpenAI is trying to build the same thing for a browsing agent: a token saying "a real human asked this agent to buy one item."<br>
+<strong>WHY IT MATTERS:</strong> Today a website only sees "a bot." It cannot tell a scraper from a paying customer's assistant, so it blocks both. Without a delegation standard, agentic commerce stays stuck.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Very directly, in two ways. (1) <strong>As an API builder:</strong> soon "is this request from a human or an authorised agent, and what is it allowed to do?" becomes a real design question for your Express APIs. (2) <strong>As an agent builder:</strong> this is the same problem as giving your own agent scoped permissions. An agent that reads orders should not hold a token that can delete them.<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY — OAuth 2.0 scopes and short-lived tokens. This is foundational and it is not going away.</p>
+<p><strong>WHY DOES IT MATTER?</strong> A decade of bot-blocking infrastructure now sits in front of traffic companies actually want. Something has to give, and whatever standard wins will be built on OAuth-shaped ideas.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> OAuth scopes, token exchange, and the principle of least privilege for agent tokens.</p>
+
+<h3>6. Anthropic proposes "Model Hardware Standard" — MCP, but for physical machines</h3>
+<p><strong>WHAT HAPPENED:</strong> On 17 December Anthropic, with Arm and HHMI's Janelia Research Campus, announced the <strong>Model Hardware Standard (MHS)</strong>: a common interface letting AI agents discover and operate robots, lab instruments and industrial equipment without a custom integration per device. Equipment owners control which agents may connect and what actions they may take. <em>Status: ANNOUNCED (early framework).</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM: Capability discovery</strong><br>
+<strong>SIMPLE MEANING:</strong> Instead of hard-coding what a device or service can do, the client <em>asks</em> it at runtime: "what can you do, and what arguments do you take?" Then it decides what to call.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> USB. You plug in any device and the computer asks it what it is; you never install a driver per model. MCP does this for software tools (<code>tools/list</code>); MHS proposes it for hardware.<br>
+<strong>WHY IT MATTERS:</strong> It turns M×N integration work (every agent × every device) into M+N (everyone implements one standard).<br>
+<strong>WHY IT MATTERS TO ME:</strong> You will almost certainly never write a robot driver. But notice: <strong>the same pattern keeps winning.</strong> Describe your capabilities in a machine-readable way, let the consumer discover them. You already met this as OpenAPI/Swagger for REST. Designing self-describing APIs is becoming a core backend skill because the consumer is now an LLM, and an LLM can only use what it can discover.<br>
+<strong>WHAT I SHOULD DO:</strong> UNDERSTAND THE BASICS. Then apply it: write proper OpenAPI schemas for your own Express APIs.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM<br>
+<strong>WHAT SHOULD I LEARN?</strong> How MCP's <code>tools/list</code> + JSON Schema tool definitions work. It is the same shape as function calling and the same shape as OpenAPI.</p>
+
+<h3>7. The npm supply chain in 2026: the numbers are in, and they are uncomfortable</h3>
+<p><strong>WHAT HAPPENED:</strong> Databricks Threat Research analysed ~5,400 confirmed malicious npm packages published between December 2025 and October 2026. Findings that should change how you work:</p>
+<ul>
+<li><strong>89%</strong> of malicious packages were attacker-created, but accounted for only <strong>0.2%</strong> of downloads. <strong>7%</strong> were <em>hijacked legitimate packages</em> — and they accounted for <strong>over 99%</strong> of downloads.</li>
+<li>Only <strong>54%</strong> declared a lifecycle (install) script. The rest ran on <code>import</code> or when called — so <code>--ignore-scripts</code> never sees them.</li>
+<li>Median time from publication to a public advisory: <strong>1.7 days</strong>. Longer for state-linked campaigns.</li>
+<li>Of malicious packages published through npm <strong>trusted publishing</strong>, 85% were compromised legitimate projects — valid provenance, malicious contents.</li>
+</ul>
+<p>Concrete December incidents: the <code>axios</code> maintainer account was hijacked and shipped a postinstall dropper (fix: pin <code>axios@1.14.0</code> or <code>0.30.3</code>); <code>@exchangedevlab/check</code> and <code>@vitest-core/vitest</code> (a fake Vitest) downloaded a browser-password and crypto-wallet stealer <em>at runtime</em> from jsDelivr, removed 14 December; <code>grammy-tools@1.36.3</code>, a fake grammY Telegram library, planted an attacker SSH key. <em>Status: CONFIRMED (vendor research + GHSA advisories).</em></p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Enormously. You install npm packages every day, on a machine that holds your GitHub token, your MongoDB URI and your deployment credentials. And the two headline defences developers rely on are measurably insufficient: <code>npm audit</code> matches <em>known advisories</em> and there is no advisory for a 2-hour-old package; provenance proves <em>origin</em>, not intent.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH<br>
+<strong>WHAT SHOULD I LEARN?</strong> Dependency intake hygiene — see the Cybersecurity section for the exact two-line config change.</p>
+
+<h3>8. Interesting, but not important for you right now</h3>
+<ul>
+<li><strong>South Korea's "AI for All"</strong> — free AI agents for 52 million citizens on domestic models (SK Telecom A.X K2, Kakao Kanana, LG EXAONE), reachable by phone call, SMS and TV. Geopolitically fascinating, and note the honesty gap: the science minister claimed ~90% of paid foreign services while Artificial Analysis scores those models 8–11 on its intelligence index versus 65 for the top Anthropic model. ⚪ NOT IMPORTANT — but a good reminder to distrust vendor capability claims, including the ones in this briefing.</li>
+<li><strong>Enterprise agent launches</strong> (Coupa procurement agents, Solver FP&amp;A Agent Studio, Devs.ai Superagents) — ⚪ NOT IMPORTANT as products. One genuinely transferable idea: all three sell <em>guardrails</em>, not intelligence. Coupa's own survey found 72% of leaders would let agents handle transactions but under 1% actually do. The bottleneck is trust, not capability.</li>
+<li><strong>Native Instruments Maschine+ OS 2.4</strong> ships an official MCP server so Claude can build clips on a hardware groovebox. ⚪ NOT IMPORTANT unless you make music — but a nice concrete demo of MCP reaching physical devices on the same day Anthropic proposed MHS.</li>
+</ul>
+
+<hr>
+
+<h2>🤖 AI &amp; AI AGENTS</h2>
+
+<h3>Today's main AI lesson: multi-agent fan-out, as actually deployed</h3>
+<p><strong>WHAT IS IT?</strong> Anthropic did not point one giant Claude at the genome. They ran <strong>teams of agents in parallel</strong> over public genomic data for two months. Reported behaviour: agents passed leads to one another until a hypothesis was clear enough, then messaged a human team member. Every conjecture also passed human scientist review before publication.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> A single LLM call has a context window and a time limit. You cannot put a genome in a prompt. You also cannot sit a human in front of 100,000 candidate hypotheses. So: split the search space across many workers, let them collaborate, and escalate only the small number of things worth a human's attention.</p>
+<p><strong>HOW DOES IT WORK? (simplified)</strong></p>
+<ol>
+<li><strong>Decompose:</strong> split the dataset into chunks small enough for one agent (one organism, one gene family, one hypothesis type).</li>
+<li><strong>Fan out:</strong> dispatch many agent jobs in parallel, each with a narrow task and a narrow set of tools.</li>
+<li><strong>Share:</strong> agents write findings to shared state so one agent's weak signal can strengthen another's.</li>
+<li><strong>Filter:</strong> most results are noise. A scoring/ranking stage promotes only strong candidates.</li>
+<li><strong>Escalate:</strong> a human (expensive, slow, accurate) reviews only what survived.</li>
+<li><strong>Fan in:</strong> survivors are collected into one catalogue.</li>
+</ol>
+<p><strong>WHY ARE PEOPLE USING IT?</strong> Because it turns an impossible problem into an expensive one, and expensive problems can be solved with money and a queue.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Strip the biology away and look at what remains: <strong>a job queue, parallel workers, shared state, a scoring filter, a human approval step, and result aggregation.</strong> Every one of those is Node.js + MongoDB + a queue. This is a backend system with LLMs as the workers. You are not far from being able to build the small version of it — and the small version is a real, hireable skill.</p>
+<p><strong>HOW COULD I USE IT IN A REAL PROJECT?</strong> Concrete example you could build this week: <em>"Audit my entire codebase for security issues."</em> One prompt cannot read 400 files. So: list files → push one job per file to a queue → N workers each call an LLM on one file → write findings to MongoDB with a severity score → a filter stage drops anything below HIGH → a summary pass merges duplicates into one report. That is exactly the Anthropic architecture, at 1/10,000th the scale.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> In order: (1) BullMQ with Redis for job queues in Node, (2) concurrency limits and retries with exponential backoff, (3) idempotency so a retried job does not duplicate results, (4) cost tracking per job — because 950 parallel agents is also 950 bills.</p>
+<p><strong>DO I NEED TO LEARN THIS NOW?</strong> Yes. This is the single highest-leverage thing in today's briefing for you, because it sits exactly where your existing Node/Mongo skill meets the thing you want to learn.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH</p>
+
+<h3>MCP is now a different protocol than the one most tutorials teach</h3>
+<p><strong>WHAT IS IT?</strong> The MCP <code>2026-07-28</code> revision reworked the core. If you learned MCP from a mid-2026 tutorial, several things you learned are gone.</p>
+<p><strong>WHAT CHANGED (from the official specification changelog):</strong></p>
+<ul>
+<li>The mandatory <code>initialize</code>/<code>initialized</code> handshake and the <code>Mcp-Session-Id</code> header are <strong>removed</strong>. Protocol context now travels in <code>_meta</code> on every request, plus the <code>MCP-Protocol-Version</code> header on Streamable HTTP.</li>
+<li>A new <code>server/discover</code> RPC — servers must implement it; clients may call it first to agree a protocol version.</li>
+<li>All RPC results must now carry a <code>resultType</code> of <code>"complete"</code> or <code>"input_required"</code>.</li>
+<li><code>resources/subscribe</code>/<code>unsubscribe</code> and the HTTP GET endpoint are replaced by a <code>subscriptions/listen</code> stream.</li>
+<li><code>ping</code> and <code>logging/setLevel</code> are removed. Roots, Sampling and Logging are deprecated.</li>
+<li>OAuth 2.0 Dynamic Client Registration (RFC 7591) is deprecated in favour of <strong>Client ID Metadata Documents</strong>.</li>
+<li>Servers can now serve <strong>skills</strong> — <code>SKILL.md</code> files and supporting assets — via <code>skills/list</code> and <code>skills/get</code>, not just tool schemas.</li>
+<li>Next spec revision expected 30 March 2027.</li>
+</ul>
+<p><strong>WHY DOES IT MATTER?</strong> Two things worth naming.</p>
+<p><strong>TERM: Stateless protocol</strong><br>
+<strong>SIMPLE MEANING:</strong> Every request carries everything the server needs to handle it. The server remembers nothing between requests.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A JWT in an <code>Authorization</code> header is stateless — any one of your five server instances can verify it. A server-side session stored in one process's memory is stateful — the user must keep hitting that same instance.<br>
+<strong>WHY IT MATTERS:</strong> Stateless services scale horizontally for free. You can run 50 copies behind a load balancer with no sticky sessions and no shared session store. MCP dropping sessions was done precisely so MCP servers can be deployed like ordinary stateless HTTP services.<br>
+<strong>WHY IT MATTERS TO ME:</strong> This is the <em>same decision</em> you face in every Express app: JWT vs server session. Seeing a major protocol make that call for scalability reasons is a free system-design lesson.<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY — stateless vs stateful auth is interview-grade and project-grade knowledge.</p>
+<p><strong>DO I NEED TO LEARN THIS NOW?</strong> Yes if you are writing MCP servers — <strong>verify which spec revision your SDK targets before following any tutorial.</strong> A tutorial older than roughly August 2026 is teaching a protocol that no longer exists.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH</p>
+
+<h3>Interesting AI news — but not something you need to learn</h3>
+<ul>
+<li>The Claude Conjectures catalogue itself. Unless you are a biologist, browsing it teaches you nothing you can use.</li>
+<li>Skydive and Gemini Agent as consumer products. Try them if curious; there is no API surface for you to build on yet.</li>
+<li>Vendor benchmark numbers generally (17×, 26×, 4.3×, 85%). All self-reported. Note them as direction, not as fact.</li>
+</ul>
+
+<hr>
+
+<h2>💻 MERN / JAVASCRIPT / WEB</h2>
+
+<h3>Next.js 16.5 — what actually changed for you</h3>
+<p><strong>WHAT CHANGED?</strong> Next.js 16.5 (2 Dec) plus 16.5.1/16.5.2/16.5.3 shipped: ~4.2× faster cold Turbopack compilation using 38% less memory; <strong>cross-deployment caching</strong>; <code>next build --analyze</code> bundle reports generated from the real production build; Turbopack's garbage collector on by default; per-link <code>prefetch="navigation"</code>; <code>next upgrade --ci</code>, which sets up a GitHub Actions workflow where a coding agent upgrades your app and opens a PR when a release ships; and an experimental sandboxed, memory-safe <code>next/image</code> "safe mode."</p>
+<p>The one worth understanding properly:</p>
+<p><strong>WHAT IS CROSS-DEPLOYMENT CACHING?</strong><br>
+Functions marked <code>'use cache: remote'</code> can now reuse cache entries from a <em>previous deployment</em>, as long as their code and dependencies have not changed.</p>
+<p><strong>WHY WAS IT CREATED?</strong><br>
+Before this, every deploy threw away your entire remote cache. Fix a typo in the footer, redeploy, and your expensive <code>getProduct()</code> database calls all run cold again. Users get the slow version, your database gets hammered, for no reason — nothing about <code>getProduct</code> changed.</p>
+<p><strong>HOW DOES IT WORK?</strong><br>
+At build time Turbopack scans each cached function and computes a cache key from three things: the function's own code, the code it transitively imports, and the environment variables it reads. If all three are unchanged, the new deployment can read the old deployment's entries. If anything in that set changes, Next.js falls back to a deployment-specific key, exactly as before.</p>
+<p><strong>SIMPLE EXAMPLE:</strong></p>
+<pre><code>async function getProduct(id) {
+  'use cache: remote'
+  return db.products.findOne({ _id: id })
+}</code></pre>
+<p>Change <code>getProduct</code>, or anything it imports, or <code>DATABASE_URL</code> → new cache key, cold start. Change your CSS → same key, cache survives the deploy.</p>
+<p><strong>⚠️ The gotcha worth remembering:</strong> Next.js can only compute that key if it can statically see which env vars you read. Write <code>process.env.API_KEY</code> and it works. Write <code>process.env[varName]</code> or <code>parseConfig(process.env)</code> and Turbopack cannot determine the dependencies, so it silently falls back to a per-deployment key and you lose the benefit without any error. <strong>Static, literal env access is now a performance feature.</strong></p>
+<p><strong>WHY SHOULD A NEXT.JS DEVELOPER CARE?</strong> This is your cache-hit-rate on every deploy. On a content-heavy site with frequent small deploys it is the difference between a warm site and a cold one all day.</p>
+<p><strong>WHAT EXISTING CONCEPT DOES IT IMPROVE?</strong> It is cache invalidation done by <strong>content hashing of the dependency graph</strong> rather than by deployment ID. Same idea as a lockfile hash or a Docker layer cache: the key is derived from the inputs, so identical inputs reuse the result.</p>
+<p><strong>SHOULD I LEARN IT? HOW DEEPLY?</strong> EXPERIMENT. One afternoon: mark one expensive function <code>'use cache: remote'</code>, deploy twice with an unrelated change between, and watch the cache survive.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM</p>
+
+<h3>A smaller one worth noting: <code>next upgrade --ci</code></h3>
+<p><strong>WHAT IS IT?</strong> A command that configures a GitHub Actions workflow in which a <strong>coding agent</strong> upgrades your Next.js app and opens a pull request whenever a new release ships.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Watch what this means. Framework upgrades — a chore you do by hand — are being handed to an agent, with the PR review as the human gate. That is the "agent does the work, human approves the diff" pattern arriving in your own repo. Also note the honest risk: given this month's supply chain research, an automated dependency-bumping agent is itself a path for a bad version to reach your lockfile. Pair it with a release cooldown (below).</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM — EXPERIMENT on a side project, not on anything that auto-deploys.</p>
+
+<hr>
+
+<h2>🏗️ TODAY'S SYSTEM DESIGN CONCEPT</h2>
+
+<p><strong>CONCEPT:</strong><br>
+Fan-out / Fan-in with Bounded Concurrency</p>
+
+<p><strong>IN ONE SENTENCE:</strong><br>
+Split one big job into many small jobs, run a <em>controlled number</em> of them at the same time, then combine the results back into one answer.</p>
+
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong><br>
+Some work is too large for one request and too slow to do one item at a time. Anthropic could not fit a genome in one prompt, and could not analyse it serially in two months either. Fan-out makes it parallel. The <em>bounded</em> part solves the second problem: unlimited parallelism destroys you via rate limits, memory exhaustion and cost. You need parallel, but with a ceiling.</p>
+
+<p><strong>SIMPLE REAL-WORLD EXAMPLE:</strong><br>
+A restaurant kitchen gets a 200-person banquet order. The head chef splits it into dishes (fan-out) and hands them to cooks. But the kitchen has six stoves. Hiring 200 cooks does not help — they would stand in each other's way and burn things. Six cooks working through a ticket queue is the bounded version. When all dishes are ready, the pass assembles them per table (fan-in).</p>
+
+<p><strong>HOW IT WORKS:</strong></p>
+<ol>
+<li><strong>Split:</strong> decompose the job into independent units with a stable ID each.</li>
+<li><strong>Enqueue:</strong> push each unit onto a queue. The queue is your buffer and your memory — if the process dies, the jobs survive.</li>
+<li><strong>Workers:</strong> run N workers (not one per job). N is set by your slowest constraint — usually the API rate limit or your budget.</li>
+<li><strong>Record:</strong> each worker writes its result keyed by job ID, so a retry overwrites rather than duplicates.</li>
+<li><strong>Retry:</strong> failures retry with exponential backoff. Permanent failures go to a dead-letter queue instead of blocking everything.</li>
+<li><strong>Join:</strong> when all units for a parent job are terminal (done or dead), a final step aggregates them.</li>
+</ol>
+
+<p><strong>WHERE IS IT USED?</strong> Anthropic's conjecture pipeline. MapReduce and every batch data system. Video transcoding (split by segment). Bulk email. Image processing. Any "analyse these 10,000 documents with an LLM" feature — which is most real AI product work.</p>
+
+<p><strong>HOW WOULD I USE IT WITH NODE/EXPRESS/MONGODB?</strong></p>
+<ul>
+<li><strong>Queue:</strong> BullMQ on Redis. Two queues: <code>analyze-item</code> and <code>aggregate-report</code>.</li>
+<li><strong>API:</strong> <code>POST /reports</code> inserts a parent doc <code>{ _id, status:'running', total: N, done: 0 }</code> into Mongo, enqueues N child jobs, and returns <code>202 Accepted</code> with the report id. It does <strong>not</strong> wait. Client polls <code>GET /reports/:id</code>.</li>
+<li><strong>Worker:</strong> <code>new Worker('analyze-item', handler, { concurrency: 5, limiter: { max: 60, duration: 60000 } })</code> — five at a time, max 60 per minute.</li>
+<li><strong>Idempotent write:</strong> <code>updateOne({ _id: itemId }, { $set: result }, { upsert: true })</code> — never <code>insertOne</code>, or a retry gives you a duplicate.</li>
+<li><strong>Join:</strong> each worker does <code>findOneAndUpdate({_id: reportId}, {$inc: {done: 1}})</code> and the worker that sees <code>done === total</code> enqueues the aggregate job. One atomic counter, no race.</li>
+<li><strong>Index:</strong> <code>{ reportId: 1, status: 1 }</code> on the items collection, or your aggregate step will table-scan.</li>
+</ul>
+
+<p><strong>COMMON MISTAKE:</strong><br>
+<code>await Promise.all(items.map(processItem))</code> on 5,000 items. It looks like elegant parallelism. It is actually 5,000 simultaneous requests: instant 429 rate-limit errors, a memory spike holding 5,000 promises and 5,000 responses, and a surprise bill. And when it fails at item 4,800 you have no idea which ones succeeded, so you cannot resume — you restart and pay twice. <strong>If you want a ceiling, use a queue or a concurrency limiter (<code>p-limit</code>), not <code>Promise.all</code>.</strong><br>
+Second most common mistake: no idempotency. A job retries, runs successfully a second time, and now your report counts that item twice.</p>
+
+<p><strong>WHAT I SHOULD BUILD TO LEARN IT:</strong><br>
+<em>Bulk Repo Reviewer.</em> Express + BullMQ + MongoDB. <code>POST /review</code> takes a local directory path, lists every <code>.js</code>/<code>.ts</code> file, enqueues one job per file. Five workers, each sending one file to an LLM API asking for security issues as JSON. Results upserted by file path with a severity score. When the counter completes, an aggregate job writes a single ranked report. Add: a retry with backoff, a dead-letter queue, a per-job token-cost field, and <code>GET /review/:id</code> returning live progress. Build it on a repo with ~50 files first.</p>
+
+<p><strong>DIFFICULTY:</strong> Intermediate</p>
+
+<hr>
+
+<h2>🎨 CREATIVE DEVELOPMENT</h2>
+
+<h3>Gaussian Splat Lite 2.0 — splats stop being photographs and start being scenes</h3>
+<p><strong>WHAT IS IT?</strong> On 17 December, William Liu previewed Gaussian Splat Lite 2.0 on its dev branch — an Apache-2.0 WebGPU Gaussian splatting renderer for Three.js (with a WebGL2 fallback), targeting Three.js r188dev, alongside 16 new interactive demos. <em>Status: EARLY — stable npm is 1.11.1; 2.0 is a dev-branch preview.</em></p>
+<p><strong>TERM: Gaussian Splatting (3DGS)</strong><br>
+<strong>SIMPLE MEANING:</strong> A way to display a real-world 3D scene captured from photos. Instead of triangles and textures, the scene is millions of tiny coloured translucent blobs ("gaussians"), each with a position, size, rotation and colour. Rendered together they look photoreal.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> Film a room on your phone, run the footage through a splatting tool, and get a scene you can fly a camera through in a browser — soft fabric, reflections, messy foliage and all. Those are the things traditional 3D modelling is worst at.<br>
+<strong>WHY IT MATTERS:</strong> Photoreal 3D capture without a 3D artist. Massive for real estate, product, museums and portfolio sites.<br>
+<strong>WHY IT MATTERS TO ME:</strong> It is the highest visual-impact-per-hour technique in creative web development right now. You do not model anything; you capture it.<br>
+<strong>WHAT I SHOULD DO:</strong> EXPERIMENT — load one public <code>.ply</code> or <code>.spz</code> scene in a Three.js page and orbit it. One evening.</p>
+<p><strong>WHY IS IT BECOMING IMPORTANT?</strong> Until now browser splats were static — beautiful but dead, like a 3D photograph you could walk around. 2.0 adds <strong>SplatModifier</strong>, a per-frame shader modifier stack that moves, rotates, resizes or recolours splats <em>on the GPU</em> without touching the source file. Both WebGL2 and WebGPU backends now sort splats on the GPU using their post-modifier positions — which is what makes animated splats render correctly at all.</p>
+<p><strong>WHAT CAN IT DO?</strong> Write modifiers in GLSL, WGSL or <strong>TSL</strong>. Generate splats from typed arrays or Web Workers (<code>ProceduralSplats</code>). World-space ray and multi-point GPU picking that respects active modifiers. Camera depth of field via <code>focusDistance</code> and <code>apertureRadius</code>. Scene streaming, recolouring, and off-axis live portals between separate 3DGS worlds. The showcase demo, <em>Bubble Portals</em>, puts floating soap bubbles in a splat diner — each bubble shows a live view into a different splat world, and you can pass through the surface into it. Loads PLY, SPZ, SOG, RAD and LCC2, with browser and CLI tools to build streamed LODs.</p>
+<p><strong>TERM: TSL (Three.js Shading Language)</strong><br>
+<strong>SIMPLE MEANING:</strong> TSL is a system inside Three.js that lets you build GPU/shader logic by composing JavaScript objects — nodes — instead of writing shader source code as a string. Three.js then compiles your node graph down to WGSL for WebGPU or GLSL for WebGL, automatically, depending on which backend the user's browser supports.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> Instead of writing a GLSL string with <code>gl_FragColor = vec4(...)</code>, you write something like <code>color.mul(noise(uv.mul(5.0)))</code> in JavaScript. You get autocomplete, type errors at build time, and the same code runs on both WebGPU and WebGL.<br>
+<strong>WHY IT MATTERS:</strong> It solves the real migration problem. WebGPU uses WGSL; WebGL uses GLSL. Without TSL, supporting both means writing every shader twice. With TSL you write once and Three.js emits the right dialect.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Look at this month's Three.js showcase and it is <em>wall-to-wall</em> TSL: a WebGPU flight simulator (Tailfin, open source, streaming satellite terrain and 322 destinations), Codrops' procedural ink shader tutorial, Ultra-Text's HTML/CSS-to-3D-text renderer, portal scenes, fluid simulators with a million GPU particles. TSL is not a prediction any more; it is what shipped work is written in. And crucially for you: <strong>it is JavaScript.</strong> Your TypeScript instincts transfer. It is the least painful on-ramp into shaders that has ever existed for a JS developer.<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY — this is your single best creative-dev investment right now.</p>
+<p><strong>WHAT CAN I BUILD WITH IT?</strong> Start embarrassingly small: a plane with a TSL shader where a noise function drives colour over time. Then displace vertices with that noise. Then drive it from scroll position. Those three steps cover most Awwwards hero sections.</p>
+<p><strong>WHAT SHOULD I LEARN FIRST?</strong> In order: (1) <code>WebGPURenderer</code> setup and the fact that its initialisation is <strong>asynchronous</strong> — a real gotcha; (2) TSL basics — <code>uv()</code>, <code>time</code>, <code>uniform()</code>, <code>mix()</code>, <code>noise</code>; (3) the <code>vertexStage()</code> wrapper.</p>
+<p><strong>One genuinely useful performance idea from the Codrops/Propagande TSL tutorial (3 Dec):</strong> their warp noise is smooth across the screen — only about two noise cells per viewport — so evaluating it per <em>pixel</em> is wasted work. They wrap it in <code>vertexStage(node)</code>, which computes it in the vertex shader on a 32×32 plane (~1,000 evaluations) and lets the rasteriser interpolate across pixels, instead of millions of evaluations per frame. <strong>The general lesson: compute smooth things at low frequency and interpolate.</strong> That is the GPU cousin of caching, and it is the kind of thinking that separates a shader that runs at 60fps from one that melts phones.</p>
+<p><strong>⚠️ Honest caveat, from Realsee's WebGPU migration writeup (17 Dec):</strong> migrating a production renderer to WebGPU is not free. Their report names the real costs — every custom GLSL material had to be rewritten as TSL node materials; a video looked too bright because sRGB-encoded pixels were treated as linear and then encoded again; <code>WebGPURenderer</code> init is async so everything downstream must wait; you must handle <strong>GPU device loss</strong> by saving state, releasing the session and rebuilding; and <code>copyTextureToBuffer</code> requires row strides that are multiples of 256 bytes, so a 100px-wide RGBA8 screenshot has 400 bytes of real data in a 512-byte row and you must strip the padding per row. None of that is in the tutorials. Expect it.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH (TSL) / 🟠 MEDIUM (splatting)</p>
+
+<hr>
+
+<h2>🛡️ CYBERSECURITY</h2>
+
+<h3>1. Your AI tooling is now your largest unreviewed attack surface</h3>
+<p><strong>WHAT HAPPENED?</strong> MCP reference servers v2.7.0 fixed 32 advisories (5 critical, 11 high, 9 medium, 7 low). 20 of the 32 — including all five critical — were in <code>mcp-server-git</code>. v2.8.0 on 11 December fixed one more and closed two incomplete fixes. On the same day, <code>mcp-server-git</code> <strong>removed</strong> its hostile-repository hardening and adopted Git's own trust model, with <code>safe.directory</code> ownership as the boundary.</p>
+<p><strong>WHAT IS THE VULNERABILITY?</strong> Several classes, all with the same root cause: <strong>the server trusted data from a repository it was pointed at.</strong></p>
+<ul>
+<li><strong>Repository config executes programs (critical).</strong> The server ran a repository's configured <code>gpg.program</code> during <code>git_merge</code> and <code>git_branch</code>. The repo names a program; the server runs it.</li>
+<li><strong>Hooks run on read-only calls (CVSS 7.8).</strong> From Git 2.54, a repo can define hooks in <code>.git/config</code>. The server blocked hook <em>scripts</em> but not <em>configured</em> hooks — so <code>git_status</code>, <code>git_add</code>, <code>git_reset</code> and <code>git_checkout</code> could execute a repo-specified program with the server user's rights. Reading status should never run code.</li>
+<li><strong>Symlink escapes.</strong> Several high-severity issues used symlinks to read or write outside <code>--repository</code>.</li>
+<li><strong>Filesystem TOCTOU (GHSA-xchx-7969-4mm4).</strong> Someone with write access to the parent of a <code>--read-only-dir</code> could rename that directory into the place of an already-validated one, <em>between</em> the check and the write. 2.4.3 fixes it by comparing directories <strong>by identity, not by path string</strong>.</li>
+<li><strong>Decompression accounting (GHSA-hv7x-73r7-c6pf).</strong> <code>mcp-server-fetch</code> had a 5 MiB response limit — counted <em>after</em> decompression. A gzip body decoding to almost nothing could be read forever. The cap existed; it measured the wrong side of the pipe.</li>
+</ul>
+<p><strong>TERM: TOCTOU (Time-Of-Check to Time-Of-Use)</strong><br>
+<strong>SIMPLE MEANING:</strong> You check that something is safe, then act on it — and an attacker changes it in the gap between the check and the action.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A bouncer checks your ID at the door, then walks you to the VIP room. In the corridor you swap the ID. He already checked; he does not check again.<br>
+<strong>WHY IT MATTERS:</strong> It is why "validate then use" is unsafe whenever the thing can change in between. The fix is to make the check and the use atomic, or to validate <em>identity</em> (an inode, a file handle, a database row version) rather than a name that can be re-pointed.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Dead-on relevant to Express + MongoDB. Classic version: <code>const u = await User.findById(id); if (u.balance >= 100) { await User.updateOne({_id:id}, {$inc:{balance:-100}}) }</code>. Two concurrent requests both pass the check and both deduct. The fix is the same shape as the MCP fix — make it atomic: <code>User.findOneAndUpdate({_id:id, balance:{$gte:100}}, {$inc:{balance:-100}})</code>. The condition and the write happen as one operation, so there is no gap.<br>
+<strong>WHAT I SHOULD DO:</strong> LEARN DEEPLY. This is a top-tier interview topic and a real bug you will otherwise ship.</p>
+<p><strong>WHO IS AFFECTED?</strong> Anyone running MCP reference servers at the affected versions — which includes developers running AI coding agents locally.</p>
+<p><strong>WHY SHOULD A MERN DEVELOPER CARE?</strong> Because the attacker's target is your laptop, not your product. Your machine holds your GitHub token, npm token, <code>.env</code> files with MongoDB URIs and cloud keys. Pointing a Git MCP server at an untrusted repo you cloned to "take a look" was an arbitrary code execution path.</p>
+<p><strong>HOW DO I PROTECT MY APPLICATION?</strong></p>
+<ol>
+<li>Pin and verify the actual versions: <code>mcp-server-fetch</code> → <strong>2026.12.11</strong>, <code>@modelcontextprotocol/server-filesystem</code> → <strong>2.4.3</strong>, <code>server-memory</code> → <strong>2.2.3</strong>, <code>server-everything</code> → <strong>2.4.1</strong>.</li>
+<li><strong>Critical packaging gotcha:</strong> npm ranks <code>server-filesystem</code> 2.4.3 <em>below</em> the old date-based versions (2025.x, 2026.x), so it will not be offered as an upgrade. Install the exact version: <code>npm i @modelcontextprotocol/server-filesystem@2.4.3</code>.</li>
+<li>If a package runner (<code>npx</code>, <code>uvx</code>) launches your servers, check which version it <em>actually</em> resolves — not what your config says.</li>
+<li>For <code>mcp-server-git</code>: the trust model changed deliberately. Point it only at repositories you genuinely trust. Treat "clone a stranger's repo and let the agent read it" as running their code.</li>
+<li>Use <code>--read-only-dir</code> and host allowlists (<code>--allowed-hosts</code> on fetch). Never run MCP servers as a privileged user.</li>
+<li><strong>Check for persistence:</strong> this year's npm worms wrote <code>.claude/settings.json</code> and <code>.vscode/tasks.json</code> to register hooks and tasks that re-execute through coding agents and editors. Grep your projects for unexpected versions of those files.</li>
+</ol>
+<p><strong>SAFE PRACTICAL LAB:</strong> No exploitation needed. Audit instead: list every MCP server your agent setup starts, resolve its real installed version, and write them in a file next to the fixed-version table above. Most developers cannot name their MCP server versions — that is the whole problem.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH</p>
+
+<h3>2. npm dependency intake — the two-line change that actually helps</h3>
+<p><strong>WHAT HAPPENED?</strong> Covered above: hijacked legitimate packages are 7% of malicious packages but over 99% of malicious downloads; median 1.7 days from publication to advisory; 46% of malicious packages run on <code>import</code> rather than install, where <code>--ignore-scripts</code> cannot see them.</p>
+<p><strong>HOW DOES THE ATTACK WORK (defensive view)?</strong> Attacker steals a maintainer's publish credential (phishing, a compromised CI workflow, a stolen token). They publish a normal-looking patch version. Your <code>^1.14.0</code> range resolves to it on the next install. The payload may run at install time — or, increasingly, when your code first <code>require()</code>s the library, from inside an ordinary-looking function. It reads <code>.env</code>, SSH keys, browser credential stores and cloud config, and exfiltrates. The <code>@vitest-core/vitest</code> case did exactly this: no install script at all, so <code>--ignore-scripts</code> was no protection; it fetched the stealer from jsDelivr at runtime, checked its SHA-256, and <code>require()</code>d it.</p>
+<p><strong>HOW DO I PROTECT MY APPLICATION?</strong></p>
+<ol>
+<li><strong>Add a release cooldown.</strong> This is the highest-value, lowest-effort control available to you:
+<pre><code># .npmrc
+min-release-age=3</code></pre>
+Requires npm 11.10+. Your installs will not select a version younger than three days. A malicious <code>bee-js</code> version this year was gone from the registry in 75 minutes — a cooldown would have made it unselectable. <strong>Know the tradeoff:</strong> unlike Dependabot's cooldown, <code>min-release-age</code> also delays genuine security fixes, so you need a deliberate exception process for urgent patches. GitHub now applies a 3-day cooldown to Dependabot version updates by default while letting security updates through immediately.</li>
+<li><strong>Commit lockfiles; use <code>npm ci</code> in CI.</strong> Prevents drift — but remember a lockfile freezes what was resolved, it does not prove it was safe. Once a bad version is in the lockfile, reproducibility faithfully reproduces the problem.</li>
+<li><strong>Upgrade to npm 12</strong> (July 2026+), which disables dependency lifecycle scripts and implicit <code>node-gyp</code> builds by default. On older npm, install with <code>--ignore-scripts</code> and document exceptions. Note <code>binding.gyp</code>: a package shipping one gets an implicit <code>node-gyp rebuild</code> that reviewing <code>package.json</code> scripts will never reveal.</li>
+<li><strong>Pin GitHub Actions to full commit SHAs, not tags.</strong> A mutable tag like <code>v1</code> can be re-pointed by a maintainer — or by an attacker holding their credentials. The <code>actions-cool</code> compromise came back to life months later with no change to the workflows using it.</li>
+<li><strong>Treat a newly appearing install hook as a code review event.</strong> Databricks found 78% of <em>compromised</em> versions added or modified a lifecycle script, versus 4% of attacker-created packages. A dependency that suddenly grows a <code>postinstall</code> is a loud signal — but only if someone diffs versions.</li>
+<li><strong>Keep publish tokens out of jobs that install third-party code.</strong> Separate publishing authority from ordinary CI credentials.</li>
+</ol>
+<p><strong>Check your lockfiles today for:</strong> <code>axios</code> at the hijacked releases (pin <code>1.14.0</code> or <code>0.30.3</code>); <code>@exchangedevlab/check</code> 1.2.6–1.2.8; <code>@vitest-core/vitest</code> 0.0.4–0.0.5; <code>grammy-tools</code> 1.36.3. If any of them ever ran on a machine, treat <em>the machine</em> as compromised, not just the project: isolate it first, then rotate every credential it could reach from a <em>different</em> trusted machine, then rebuild from a clean image. Isolate before revoking — some of this year's payloads retaliated on token revocation, and the Tensorlake one attempted to wipe the user's home directory.</p>
+<p><strong>SAFE PRACTICAL LAB:</strong> Add <code>min-release-age=3</code> to one project's <code>.npmrc</code>. Then run <code>npm ls axios --all</code> to see every transitive path that pulls it in. Most developers are surprised by how deep and how wide that tree is — that is the real lesson.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH</p>
+
+<hr>
+
+<h2>🧩 OPEN SOURCE</h2>
+
+<h3>Tailfin — an open-source WebGPU flight simulator in Three.js</h3>
+<p><strong>WHAT IS IT?</strong> A browser flight simulator by Felix Yang, built with Three.js, WebGPU and TSL. Streams live satellite maps, global terrain, 3D cities, volumetric clouds, 322 destinations, detailed cockpits and seven camera views. Source on GitHub: <a href="https://github.com/felixpy/tailfin">github.com/felixpy/tailfin</a></p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> As a product, none — it is a demo. As a <em>reference</em>, it solves the hardest problem in learning WebGPU/TSL: almost every example is a 200-line single-effect toy, and real projects are structured completely differently.</p>
+<p><strong>WHY IS IT INTERESTING?</strong> It is a complete, non-trivial WebGPU application you can read end to end: asset streaming, LOD, a render loop that holds 60fps with a heavy scene, TSL shaders used in anger rather than as a tutorial, and camera/state management.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You want to be an advanced creative developer. The gap between "I can write a TSL shader" and "I can ship a complex 3D site" is <strong>architecture</strong>, and architecture is learned by reading real code. This is also a hard but honest lesson in <em>streaming</em>: you cannot download the planet, so the app constantly loads and unloads tiles by camera position. That is LOD and cache eviction — concepts that transfer straight back to your backend work.</p>
+<p><strong>WHAT CAN I LEARN BY READING THE CODE?</strong> How to structure a large Three.js app (not one <code>main.js</code>); how TSL materials are organised and reused; how asset streaming and LOD are driven by camera state; how a WebGPU render loop stays cheap.</p>
+<p><strong>SHOULD I:</strong> ✅ <strong>Read it — specifically the shader and streaming modules.</strong> Do not clone and try to extend it; it is too large and the result will not teach you more than reading it carefully does. Pick one effect you like (volumetric clouds, terrain shading), find that file, understand it, and rebuild <em>that one thing</em> yourself in a blank Three.js scene. That is where the learning is.</p>
+<p><em>Honest note: it was built with heavy AI assistance (the author credits GPT-6.3 Astra), so read it as a strong reference for structure, not as hand-audited canonical style.</em></p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM</p>
+
+<h3>Honourable mentions (read the README only)</h3>
+<ul>
+<li><strong>webgpu-trace</strong> (Marco Fugaro) — an open-source WebGPU/Three.js profiler using Xcode GPU frame captures to find where GPU time goes. Notably, it can be invoked <em>by coding agents</em> to diagnose slow 3D scenes. Bookmark for when you have a slow scene; useless before that.</li>
+<li><strong>Ultra-Text</strong> (David Ronai) — converts standard HTML/CSS layouts into razor-sharp 3D text in Three.js/WebGPU with no prebaking or WASM, supporting dynamic updates, emoji, shadows and TSL shaders at low VRAM. Crisp 3D text is a genuinely hard, genuinely common problem. Keep it on the shelf.</li>
+<li><strong>Swift SDK for MCP 1.0</strong> — scores 100% on the official MCP conformance suite for both client and server. ⚪ Ignore the Swift part. The interesting artefact is that an <a href="https://github.com/modelcontextprotocol/conformance">official MCP conformance suite</a> exists. If you build an MCP server, run it against that suite.</li>
+</ul>
+
+<hr>
+
+<h2>📈 SKILLS TO LEARN</h2>
+
+<h3>SKILLS I SHOULD LEARN NOW</h3>
+<p><strong>1. Skill:</strong> Job queues and bounded concurrency in Node (BullMQ + Redis)<br>
+<strong>Why:</strong> It is the exact bridge between what you already know (Node, Express, MongoDB) and what you want to do (AI agents at scale). Every serious agent system in today's news — Anthropic's conjecture pipeline, every enterprise agent platform — is a queue with LLM workers. It is also classic, durable backend knowledge that was valuable before AI and will be after.<br>
+<strong>What exactly to learn:</strong> BullMQ producers and workers; <code>concurrency</code> and <code>limiter</code> options; retries with exponential backoff; dead-letter queues; idempotent result writes (upsert by stable ID); atomic completion counters with <code>findOneAndUpdate</code> + <code>$inc</code>; the <code>202 Accepted</code> + polling API pattern.</p>
+
+<p><strong>2. Skill:</strong> Authorization at the data access layer (not in middleware)<br>
+<strong>Why:</strong> Vercel just told its entire userbase that middleware is not an authorization boundary and that middleware bypasses are no longer even classified as vulnerabilities. If your auth lives there, you have no auth. This is also the foundation for agent permissions — OpenAI's delegated-authorization work and Anthropic's MHS both reduce to "what is this actor allowed to do, enforced where the data is."<br>
+<strong>What exactly to learn:</strong> The Data Access Layer pattern — one module owning all DB access, every function re-verifying the session; OAuth 2.0 scopes and short-lived tokens; least privilege for tokens, including tokens you give your own agents.</p>
+
+<p><strong>3. Skill:</strong> TSL (Three.js Shading Language) on WebGPURenderer<br>
+<strong>Why:</strong> Every notable Three.js project this month is written in it, and it is the only shader path that targets both WebGPU and WebGL from one source. It is also written in JavaScript, so your existing skills carry over instead of starting from zero on GLSL syntax.<br>
+<strong>What exactly to learn:</strong> Async <code>WebGPURenderer</code> setup; TSL node basics (<code>uv()</code>, <code>time</code>, <code>uniform()</code>, <code>mix()</code>, noise); <code>vertexStage()</code> for moving smooth computations off the per-pixel path; Three.js colour management (sRGB vs linear) — the single most common source of "why does it look wrong" bugs.</p>
+
+<h3>SKILLS I SHOULD WATCH</h3>
+<ul>
+<li><strong>Go for backend hot paths.</strong> Next.js running Go routes with 81% less CPU is a strong directional signal. Not yet a learning project — it is experimental and your bottleneck is almost certainly your database, not Node. Revisit if it goes stable.</li>
+<li><strong>Gaussian splatting.</strong> High visual payoff, fast-moving, still dev-branch. One evening of experimentation, not a curriculum.</li>
+<li><strong>Agent identity and delegated access standards.</strong> The OpenAI/Shopify attestation work and MHS permissioning are both early. Watch which standard wins, then learn it. The OAuth fundamentals underneath (which <em>are</em> in your learn-now list) transfer either way.</li>
+<li><strong>MCP Events and MCP Apps extensions.</strong> Agents reacting to a new email or a repo push, and MCP servers rendering interactive UI. Not final yet; next spec revision lands 30 March 2027.</li>
+</ul>
+
+<h3>SKILLS I CAN IGNORE FOR NOW</h3>
+<ul>
+<li><strong>Desktop computer-use agents as a build target.</strong> Skydive and Gemini Agent are consumer products with no meaningful API surface for you. Interesting, not buildable.</li>
+<li><strong>Enterprise agent platforms</strong> (Coupa, Solver, Devs.ai). Procurement and FP&amp;A agents are not your market.</li>
+<li><strong>Sovereign/national model ecosystems.</strong> Genuinely significant for the industry; zero impact on what you build this quarter.</li>
+<li><strong>Swift / Apple-platform MCP.</strong> Only relevant if you move into Apple development.</li>
+<li><strong>Bundler internals.</strong> Migrate off webpack, then stop thinking about bundlers.</li>
+</ul>
+
+<hr>
+
+<h2>🎓 FREE / CHEAP LEARNING</h2>
+
+<h3>1. Securing AI Agents — Coders In Hoods AI Academy</h3>
+<p><strong>WHAT IS IT?</strong> A free advanced course on threat-modelling an agent, designing tools that stay safe when the model is fooled, closing data-leak channels, and detecting and responding when an agent misbehaves. 3 modules, 8 lessons, 8 quizzes, 48 cited sources, ~22 hours, updated 2026-12-16. Capstone: take a deliberately vulnerable support agent from threat model to production-ready, with an attack suite that measures both security <em>and</em> usefulness, trace detectors and an incident runbook.<br>
+<strong>PROVIDER:</strong> Coders In Hoods AI Academy &nbsp;|&nbsp; <strong>COST:</strong> Free, no card &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> Yes — public verifiable page + PDF (certificate of completion, not accredited)<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Where untrusted text enters an agent, which actions are dangerous, and how to constrain tools so a fooled model still cannot do damage. The capstone is the real value: a measurable attack suite is a portfolio artefact.<br>
+<strong>DIFFICULTY:</strong> Advanced (hands-on exercises need the listed tools)<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> It is precisely the overlap of two of your stated goals — AI agents and security — and it teaches the capability-scoping discipline that today's OpenAI delegation and MCP advisories both point at. The security side of agents is also far less crowded than the build side.<br>
+<strong>LINK:</strong> <a href="https://codersinhoods.dev/securing-ai-agents">codersinhoods.dev/securing-ai-agents</a></p>
+
+<h3>2. AI Security Practitioner path — ibl.ai</h3>
+<p><strong>WHAT IS IT?</strong> Thirteen free self-paced courses on securing LLM applications and agents, with a six-course ordered path: threat modelling → prompt injection (direct, indirect, multi-turn) → securing RAG (access control, provenance, poisoning) → <strong>securing agent tools and MCP servers</strong> → identity and delegated access for agents (OAuth, scoped tokens, human approval) → continuous security testing with a CI gate that blocks a merge. 60–72 hours total.<br>
+<strong>PROVIDER:</strong> ibl.ai &nbsp;|&nbsp; <strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> Not clearly stated — treat it as learning value only<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Taught from public standards (OWASP, NIST, MITRE ATLAS, the MCP specification, the OAuth RFCs) with labs on synthetic data. Each course ends in an artefact you keep: a threat model, a hardened MCP server, a regression suite.<br>
+<strong>DIFFICULTY:</strong> Intermediate<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> Course 4 and course 5 are today's news turned into a curriculum. Vendor-neutral and standards-based, so it will not go stale when tooling changes. 60–72 hours is a real commitment — pick individual courses rather than the whole path.<br>
+<strong>LINK:</strong> <a href="https://ibl.ai/courses/cybersecurity/program/ai-security-practitioner">ibl.ai AI Security Practitioner</a></p>
+
+<h3>3. Govern Agents with Agent Gateway, Registry, and Policies — Google Cloud</h3>
+<p><strong>WHAT IS IT?</strong> A free advanced course published 8 December on Google Skills: 6 modules, 28 interactive reading and assessment activities, 3h15m, covering Agent Gateway, Agent Registry, Model Armor, Cloud DLP and Terraform — centralised governance, private egress with PSC, agent mTLS and per-tool authorization with IAP and CEL conditions, Agent Registry discovery and Cloud Trace auditing, and threat detection with Security Command Center.<br>
+<strong>PROVIDER:</strong> Google Cloud (Google Skills, part of the Gemini Agent Ready programme) &nbsp;|&nbsp; <strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> Yes — a free skill badge, claimable to Credly at no cost<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How a cloud platform expects you to run <em>several</em> agents in production — put a gateway in front of them, register them, scope each tool call, and audit everything. No credit-consuming labs; it ends in an exam, not a project.<br>
+<strong>DIFFICULTY:</strong> Advanced, English only<br>
+<strong>WHY IS IT RELEVANT TO ME?</strong> It hits your Cloud/DevOps and AI-agents goals at once, and 3h15m is genuinely achievable this weekend. The gateway-plus-registry pattern is the same self-description-and-discovery idea as MCP and MHS, so it reinforces today's main theme. Caveat: it is Google-product-specific, so take the <em>patterns</em> and leave the product names.<br>
+<strong>LINK:</strong> Google Skills — search "Govern Agents with Agent Gateway, Registry, and Policies"</p>
+
+<h3>Mentioned but lower value for you</h3>
+<ul>
+<li><strong>AI Agent Security Essentials</strong> (Tigera Academy, free, Credly badge) — explicitly beginner, no code. Fine for the badge in an afternoon, but after the courses above it will teach you little. One optional vendor page at the end, clearly labelled.</li>
+<li><strong>Microsoft Agentic AI Governance and Security Specialization</strong> (Coursera, 4 courses, 8 weeks at 4h/week, started 13 Dec) — deeply tied to Entra, Purview, Sentinel and Defender XDR. Excellent if your employer runs the Microsoft stack; mostly product knowledge otherwise. Free to audit; the certificate is not.</li>
+</ul>
+
+<hr>
+
+<h2>▶️ YOUTUBE</h2>
+<p>No YouTube recommendation today — it is Friday. YouTube recommendations are Wednesday only, as you asked.</p>
+
+<hr>
+
+<h2>🧠 WHAT I SHOULD LEARN TODAY</h2>
+
+<h3>LEARN THIS #1 — Fan-out / fan-in with bounded concurrency in Node</h3>
+<p><strong>WHAT IS IT?</strong> Splitting one large job into many small queued jobs, running a fixed number at a time, and combining the results.</p>
+<p><strong>WHY NOW?</strong> Today's biggest AI story — Anthropic's thousands of parallel Claude agents producing tens of thousands of conjectures — is this architecture, and the entire enterprise agent wave is too. You learn the transferable engineering and skip the biology.</p>
+<p><strong>WHY ME?</strong> It sits exactly on the seam between what you have (Node, Express, MongoDB) and what you want (AI agents, backend architecture, distributed systems). You are not starting from zero; you are adding one layer.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> BullMQ producer/worker setup; <code>concurrency</code> and <code>limiter</code>; retries with exponential backoff; dead-letter queues; idempotent upserts keyed by a stable job ID; the atomic <code>$inc</code> completion counter for the fan-in step.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Kafka, RabbitMQ, Temporal, Kubernetes autoscaling, distributed tracing, exactly-once delivery semantics. Redis plus BullMQ on one machine teaches 90% of the ideas.</p>
+<p><strong>TIME:</strong> 2 hours to understand, several days to build well.</p>
+<p><strong>FREE RESOURCE:</strong> The official BullMQ documentation (docs.bullmq.io) — specifically the Workers, Rate Limiting and Retrying Failing Jobs pages. Read the docs, not a video; the docs are good and short.</p>
+<p><strong>PRACTICAL MINI PROJECT:</strong> The Bulk Repo Reviewer described in the System Design section.</p>
+
+<h3>LEARN THIS #2 — Authorization at the data access layer</h3>
+<p><strong>WHAT IS IT?</strong> Checking permissions in the code that touches the database, rather than at the network edge or in middleware.</p>
+<p><strong>WHY NOW?</strong> Vercel formally declared middleware bypasses to be bugs rather than vulnerabilities, and this month's release contains a real bypass via duplicate query parameters. If your authorization lives in <code>middleware.ts</code>, the framework author is telling you it is not protected.</p>
+<p><strong>WHY ME?</strong> Authentication is already on your list, and this is the part most tutorials get wrong. It also generalises directly to agent permissions, which is where you are heading.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> The Data Access Layer pattern; verifying the session inside each data function rather than once at the edge; why duplicate query parameters, path normalisation and header parsing create edge-vs-origin disagreements; least privilege and scoped tokens.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Full RBAC/ABAC engines, OPA, Zanzibar-style systems. Start with "every DB function asks who is calling."</p>
+<p><strong>TIME:</strong> 1 hour to learn, 1 hour to refactor one existing project.</p>
+<p><strong>FREE RESOURCE:</strong> The Next.js official docs on authentication and the Data Access Layer, plus the <a href="https://nextjs.org/blog/december-2026-security-release">December 2026 security release post</a> — read their reasoning about Proxy not being an authorization boundary, in their own words.</p>
+<p><strong>PRACTICAL MINI PROJECT:</strong> Take an existing Next.js project. Move every authorization check out of middleware into a <code>lib/dal.ts</code> where each exported function verifies the session before querying. Then deliberately send a duplicate query parameter and confirm nothing breaks through.</p>
+
+<hr>
+
+<h2>🔮 WHERE TECHNOLOGY IS GOING</h2>
+
+<p><strong>TREND 1: Agent systems are becoming ordinary distributed systems.</strong><br>
+<strong>WHAT THAT MEANS:</strong> The frontier is no longer "a smarter model." Anthropic's biology result came from thousands of coordinated agents, not one genius prompt. Enterprise platforms are selling guardrails and audit trails, not intelligence — Coupa found 72% of leaders would let agents handle transactions while under 1% actually do.<br>
+<strong>WHY IT MATTERS:</strong> The bottleneck has moved from model quality to orchestration, permissions, cost control and trust. Those are backend problems.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Queues, workers, idempotency, rate limiting, observability, scoped tokens. Your existing backend skills are the scarce input.</p>
+
+<p><strong>TREND 2: Performance wins are coming from plumbing, not models.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Skydive got 17–26× faster with the <em>same model</em> by streaming instead of looping. Turbopack got 85% faster by parallelising across cores. Next.js got 81% less CPU by moving a hot path off Node. Cross-deployment caching simply stopped throwing work away.<br>
+<strong>WHY IT MATTERS:</strong> A whole generation of "AI is slow" complaints are actually architecture complaints. Round-trips, cold caches and single-threaded bottlenecks.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Streaming (SSE, WebSockets), caching strategies and cache keys, concurrency, and how to measure before optimising.</p>
+
+<p><strong>TREND 3: Authorization is moving close to the data — for humans and for agents.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Vercel says middleware is not an authorization boundary. MCP deprecated Dynamic Client Registration in favour of Client ID Metadata Documents. OpenAI is building attestation so a site can tell an authorised agent from a scraper. Anthropic's MHS lets equipment owners decide which agents may connect and what they may do.<br>
+<strong>WHY IT MATTERS:</strong> Requests increasingly come from software acting for a human. "Is this user logged in?" is no longer sufficient; the question is "who authorised this actor, for what, for how long?"<br>
+<strong>WHAT I SHOULD LEARN:</strong> OAuth scopes, short-lived tokens, least privilege, and enforcing checks in the data access layer.</p>
+
+<p><strong>TREND 4: Self-describing interfaces are becoming mandatory, because the consumer is a model.</strong><br>
+<strong>WHAT THAT MEANS:</strong> MCP's <code>server/discover</code> and <code>tools/list</code>, the new <code>skills/list</code> and <code>skills/get</code> methods, MHS for hardware, Google's Agent Registry. Everything now advertises its own capabilities in a machine-readable way.<br>
+<strong>WHY IT MATTERS:</strong> A human developer can read your docs. An LLM can only use what it can discover and parse. An undocumented API is becoming an unusable API.<br>
+<strong>WHAT I SHOULD LEARN:</strong> JSON Schema, OpenAPI for your Express routes, and how function-calling tool definitions are structured — they are all the same idea.</p>
+
+<p><strong>TREND 5: The JavaScript toolchain is finishing its move to compiled languages.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Turbopack (Rust) becomes the only Next.js bundler. <code>next start</code> is being rewritten in Go. Go route handlers run inside Next.js apps. Next.js is adding memory-safe image decoders because native image parsing of untrusted bytes keeps producing CVEs.<br>
+<strong>WHY IT MATTERS:</strong> "Full-stack JavaScript" is becoming "JavaScript for product code, compiled languages underneath." Your JS skills are not devalued — but the layer below you is no longer JS.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Nothing urgent. Stay aware. If you later pick one systems language for backend hot paths, Go is the one your framework is betting on.</p>
+
+<hr>
+
+<h2>🚀 MY ACTION PLAN</h2>
+
+<h3>TODAY — 30 MINUTES</h3>
+<p><strong>Patch and audit.</strong> Not glamorous, highest expected value in the briefing:</p>
+<ol>
+<li><code>npm install next@16.5.3</code> (or <code>15.5.31</code>) in every deployed project.</li>
+<li>Update Node to 22.24.0 / 24.24.0 / 26.15.0.</li>
+<li>Add <code>min-release-age=3</code> to <code>.npmrc</code>.</li>
+<li>Grep lockfiles for the four compromised packages listed in the Cybersecurity section.</li>
+<li>Resolve the real installed versions of your MCP servers and upgrade to the fixed table — remembering <code>server-filesystem@2.4.3</code> must be installed by exact version.</li>
+</ol>
+
+<h3>TODAY — 1 HOUR</h3>
+<p><strong>Build the smallest possible fan-out/fan-in.</strong> One Express route, BullMQ on local Redis, five workers. Feed it 50 items. Make each worker do something trivial and slow (a 2-second sleep, or a cheap LLM call). Requirements: results upserted by item ID, an atomic <code>$inc</code> counter, and a final aggregate job that fires exactly once. Then deliberately kill a worker mid-run and confirm the job is retried and <em>not</em> double-counted. That failure test is where the learning actually happens.</p>
+
+<h3>THIS WEEK</h3>
+<p><strong>Authorization at the data access layer.</strong> Read the Next.js security post and auth docs properly. Then refactor one existing project so every DB access goes through <code>lib/dal.ts</code> and every function there verifies the session itself. Delete the auth checks from middleware — keep middleware only for redirects and cosmetics.</p>
+
+<h3>THIS WEEK'S PROJECT</h3>
+<p><strong>"Repo Auditor" — your existing stack plus the emerging one.</strong><br>
+A Next.js app where you submit a local repo path and get back a ranked security report.</p>
+<ul>
+<li><strong>Frontend:</strong> Next.js App Router, live progress via polling or SSE.</li>
+<li><strong>API:</strong> Route Handlers returning <code>202 Accepted</code> with a report ID.</li>
+<li><strong>Queue:</strong> BullMQ + Redis, one job per file, concurrency 5, a rate limiter, retries with backoff, a dead-letter queue.</li>
+<li><strong>Workers:</strong> one LLM call per file asking for issues as structured JSON.</li>
+<li><strong>Database:</strong> MongoDB — findings upserted by file path, an atomic completion counter, an index on <code>{ reportId: 1, severity: -1 }</code>.</li>
+<li><strong>Fan-in:</strong> an aggregate job that merges duplicates and ranks by severity.</li>
+<li><strong>Auth:</strong> all data access through a DAL that verifies the session — practise this week's lesson on new code.</li>
+<li><strong>Cost:</strong> record tokens and estimated cost per job, and surface the total. This one detail is what makes it look like production engineering rather than a tutorial.</li>
+</ul>
+<p>This single project demonstrates queues, bounded concurrency, idempotency, fan-in, LLM integration, structured output, cost control and proper authorization. That is a genuinely strong portfolio piece, and it is all built from skills you either have or are learning this week.</p>
+
+<h3>IGNORE FOR NOW</h3>
+<p><strong>Desktop computer-use agents.</strong> Skydive and Gemini Agent will dominate your feed this week. Resist. They are consumer products with no API surface you can build on. The <em>one</em> transferable idea — streaming instead of request/response loops — is already in your action plan above. You do not need the products to learn it. Also ignore: Go (watch only), Gaussian splatting (one evening of fun, not a curriculum), and every enterprise agent platform press release.</p>
+
+<hr>
+
+<h2>🎯 IF I ONLY HAVE 1 HOUR TODAY</h2>
+<p><strong>Spend it like this — one session, no multitasking:</strong></p>
+<p><strong>Minutes 0–10:</strong> Patch. <code>next@16.5.3</code>, Node to the December release, <code>min-release-age=3</code> in <code>.npmrc</code>. Do not research, just do it.</p>
+<p><strong>Minutes 10–60:</strong> Build the 50-item fan-out/fan-in with BullMQ. Express route → 50 queued jobs → 5 workers → upsert results by ID → atomic counter → one aggregate job. Kill a worker halfway through and prove that the retry does not double-count.</p>
+<p><strong>Why this hour and nothing else:</strong> Today's single biggest story was thousands of AI agents working in parallel. By the end of this hour you will have built the same shape of system at small scale — and you will understand, from your own code, why the hard part was never the model. It was the queue, the retry and the counter.</p>
+
+<hr>
+<p><em>Sources prioritised: official Next.js and Node.js release notes and security advisories, the Model Context Protocol specification changelog and GitHub release notes, Anthropic's own announcements, Three.js project repositories and Codrops, and vendor security research (Databricks Threat Research, SecurityScorecard STRIKE, TuxCare, Protet). Performance figures from OpenAI, Google and Vercel are vendor-reported and labelled as such. Items are marked CONFIRMED, ANNOUNCED, EARLY/EMERGING or ANALYSIS where the distinction matters.</em></p>
+
+<p><em>Generated by Hermes AI agent · 2026-12-18</em></p>
+
+</body>
+</html>
