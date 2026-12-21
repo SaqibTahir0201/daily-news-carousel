@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Tech Intelligence — 2026-12-21</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+h2 { color: #f0883e; margin-top: 40px; }
+h3 { color: #79c0ff; }
+strong { color: #ffa657; }
+code { background: #161b22; padding: 2px 6px; border-radius: 4px; }
+hr { border-color: #30363d; }
+a { color: #58a6ff; }
+</style>
+</head>
+<body>
+
+<h1>🌍 DAILY TECH INTELLIGENCE — 2026-12-21</h1>
+<p>Monday. Good morning. Sit down, I'll explain what actually happened and what you should do about it.</p>
+
+<h2>⚡ TODAY IN 60 SECONDS</h2>
+
+<h3>1. Next.js is killing webpack</h3>
+<p><strong>WHAT HAPPENED:</strong> On 16 Dec the Next.js team announced that Next.js 17 (early 2027) will remove webpack completely. Turbopack becomes the only bundler. Next.js 16 gets extended LTS support until late 2028. <em>(CONFIRMED — official Next.js blog.)</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>bundler</strong> is the tool that takes your hundreds of small JS/TS/CSS files and packs them into a few optimized files the browser can load fast. webpack was the old one (JavaScript, slow). Turbopack is the new one (written in Rust, much faster). 90.4% of Next.js 16 production builds already use Turbopack.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You use Next.js. If any project of yours still runs <code>next dev --webpack</code> or has a custom <code>webpack</code> config, it has an expiry date now.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH</p>
+<p><strong>WHAT I SHOULD DO:</strong> Open your Next.js projects today, remove <code>--webpack</code> from scripts, run the build. If it works you are already done — 10 minutes of work.</p>
+
+<h3>2. Next.js shipped 8 security fixes — patch now</h3>
+<p><strong>WHAT HAPPENED:</strong> 15 Dec security release: <code>16.5.2</code> and <code>15.5.31</code>. Five High severity issues, including credential leakage through Server Action redirect chains and several image-optimization denial-of-service bugs. <em>(CONFIRMED — official advisory.)</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>denial of service (DoS)</strong> bug means an attacker sends one cheap, weird request and your server eats all its memory and dies. Here, a crafted TIFF image or a PNG with a crazy aspect ratio (like 1 × 100000 pixels) sent through <code>next/image</code> could kill the server.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You deploy Next.js apps. Any app letting users upload or link images is exposed.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH</p>
+<p><strong>WHAT I SHOULD DO:</strong> <code>npm install next@16.5.2</code> (or <code>next@15.5.31</code>) on every live project. This is a 5-minute job, do it first.</p>
+
+<h3>3. Node.js patched 16 CVEs including a remote crash</h3>
+<p><strong>WHAT HAPPENED:</strong> 9 Dec security release for Node 22 / 24 / 26. Highest severity HIGH. One bug (CVE-2026-143941) lets an unauthenticated remote client crash any HTTP/2 server using <code>stream.respondWithFD()</code>. Another (CVE-2026-143942) lets a TLS client keep <code>socket.authorized === true</code> after switching to an untrusted certificate — i.e. identity impersonation. <em>(CONFIRMED — nodejs.org.)</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>use-after-free</strong> is when code keeps using a piece of memory that was already given back to the system. The data there is now garbage, and the program crashes or behaves unpredictably. In C/C++ (Node's core) this is a classic bug class; you never see it in plain JavaScript, which is why it feels alien.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You are a Node developer. "My code is fine" is not enough — the runtime under your code was vulnerable.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH</p>
+<p><strong>WHAT I SHOULD DO:</strong> Upgrade to Node 22.24.0 / 24.24.0 / 26.15.0. Check your Dockerfile base image too — that is the one people forget.</p>
+
+<h3>4. AI agent tooling is quietly growing a real security layer</h3>
+<p><strong>WHAT HAPPENED:</strong> On 17–18 Dec three agent toolkits shipped in one day: MCP Python SDK 2.4 added a real OAuth client; MCP TypeScript SDK 2.6 added Events and pollable Tasks; the OpenAI Agents SDK 0.28 now re-checks approvals when a paused run resumes; Claude Code 2.1.353 outright refuses a <code>find -prune -delete</code> command that could wipe a folder you told it to skip. <em>(CONFIRMED — GitHub release notes.)</em></p>
+<p><strong>WHAT IS THIS?</strong> <strong>MCP (Model Context Protocol)</strong> is a standard way to plug tools (databases, APIs, your filesystem) into an AI model, so the model can call them. Think of it as "REST for AI tools" — one protocol, many tools, any client.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is your target skill area, and the direction is unmistakable: agents are becoming backend systems, with auth, permissions, retries and background jobs. That is exactly the stuff you already know from Express.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH</p>
+<p><strong>WHAT I SHOULD DO:</strong> Build one MCP server in TypeScript this week. Details in Section 3.</p>
+
+<h3>5. npm is being flooded with malicious packages — daily</h3>
+<p><strong>WHAT HAPPENED:</strong> GitHub's advisory database published dozens of new npm malware advisories on 17–20 Dec alone. Two patterns dominate: typosquats (<code>faster-axios</code> copies real axios, adds a postinstall hook that downloads an info-stealer on Windows) and poisoned forks of popular libraries (many fake <code>baileys</code> WhatsApp packages). <em>(CONFIRMED — GitHub Advisory Database / OpenSSF.)</em></p>
+<p><strong>WHAT IS THIS?</strong> A <strong>typosquat</strong> is a malicious package with a name that looks almost like a real one. A <strong>postinstall hook</strong> is a script npm runs automatically right after installing a package — no import needed, just <code>npm install</code> and the attacker's code runs on your machine with your permissions.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You install npm packages every day, on Windows, with your GitHub token and browser cookies on the same machine. <code>faster-axios</code> specifically steals browser credentials, cookies and crypto wallets on Windows.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH</p>
+<p><strong>WHAT I SHOULD DO:</strong> Add <code>npm config set ignore-scripts true</code> as a default habit, and read every package name character-by-character before installing. Full lab in Section 7.</p>
+
+<hr>
+
+<h2>🔥 BIGGEST DEVELOPMENTS</h2>
+
+<h3>A. Next.js 16.5 introduces Go inside Next.js</h3>
+<p><strong>WHAT HAPPENED:</strong> Next.js 16.5 (2 Dec) added <em>experimental</em> support for writing route handlers in Go — <code>route.go</code> and <code>proxy.go</code> files living next to your React code. Vercel is also rewriting the <code>next start</code> production server itself in Go. <em>(ANNOUNCED / EXPERIMENTAL.)</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> Go is a compiled language from Google, built for servers. "Compiled" means it is translated to machine code before running, so there is no interpreter overhead at request time, and it handles thousands of concurrent connections cheaply. Node.js is interpreted + single-threaded-with-an-event-loop, which is great for I/O but weaker for CPU work.</p>
+<p><strong>WHY DOES IT MATTER?</strong> Vercel's own benchmark: a Go route served directly by the Go server did 25,818 req/sec vs 5,956 req/sec through Node — 4.3× throughput, 59% lower p99 latency. These are vendor numbers, not independent, so treat them as a direction, not a guarantee.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> This is the first time "one language, one runtime" broke inside the framework you use. It is a signal, not an emergency: the industry is accepting that JavaScript is not the right tool for every server path. You do not need to learn Go today. You DO need to understand <em>why</em> they reached for it — that reasoning is system design.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM — UNDERSTAND THE BASICS</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Not Go. Learn <em>when CPU-bound work hurts a Node event loop</em>. That single concept explains this whole announcement.</p>
+
+<h3>B. TERM: p99 latency</h3>
+<p><strong>SIMPLE MEANING:</strong> Sort all your request response times from fastest to slowest. The p99 is the time below which 99% of requests finished. It is your "worst realistic experience" number.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> Average response time 80ms sounds great. But p99 = 4 seconds means 1 in every 100 users waits 4 seconds. On 100,000 daily requests that is 1,000 angry people a day.</p>
+<p><strong>WHY IT MATTERS:</strong> Averages hide pain. Serious engineering teams track p50, p95 and p99, never the average alone.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> When you interview for backend roles and say "I measured p95 and found the slow query", you sound like a senior. When you say "the average was fine", you don't.</p>
+<p><strong>WHAT I SHOULD DO:</strong> Learn it today — it costs 10 minutes and you will use it forever.</p>
+
+<h3>C. Google releases Gemini Helium — the "cheap agent engine" trend</h3>
+<p><strong>WHAT HAPPENED:</strong> 18 Dec. Google released Gemini Helium at $1.50 per million input tokens / $7.50 per million output, 1M-token context window. Google claims it matches its previous top model's intelligence while using over 40% fewer output tokens, and specifically markets it for "parallel subagents". <em>(ANNOUNCED — vendor figures, independently scored 55 on Artificial Analysis Intelligence Index v5.1.)</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> A <strong>token</strong> is roughly ¾ of a word — the unit AI models are billed in. "40% fewer output tokens for the same quality" means the model thinks more concisely, so the same task costs you ~40% less. <strong>Context window</strong> is how much text the model can hold in its head at once; 1M tokens is roughly an entire medium codebase.</p>
+<p><strong>WHY DOES IT MATTER?</strong> The frontier race has shifted from "smartest model" to "cheapest model that is smart enough to run 50 copies of itself in parallel". Cost per task, not benchmark score, is now the product.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> If you build an AI feature, your biggest architectural constraint is cost. Cheap-and-fast models make "agentic" designs (many small AI calls instead of one big one) economically viable for a solo developer in Pakistan, not just a funded startup.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM — WATCH ONLY</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Do not chase model names; they change monthly. Learn <strong>model routing</strong>: send easy tasks to a cheap model, hard tasks to an expensive one. That skill survives every model release.</p>
+
+<h3>D. JetBrains puts databases behind an agent permission layer</h3>
+<p><strong>WHAT HAPPENED:</strong> 8 Dec — DataGrip for VS Code (early access): MCP tools that let a coding agent query PostgreSQL, MongoDB, MySQL and 40+ engines, wrapped in an allow / ask / deny permission layer. <em>(CONFIRMED — JetBrains EAP.)</em></p>
+<p><strong>WHY DOES IT MATTER?</strong> Notice the shape: the interesting part is not "AI can query your DB", it is the <em>permission layer in the middle</em>. Every serious agent product is converging on this.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You are a MongoDB developer learning agents. This is literally the product category you could build in: a safe gateway between an AI and a data store.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM — EXPERIMENT</p>
+
+<h3>E. Agent Plugins 1.1 — agents get a portable plugin format</h3>
+<p><strong>WHAT HAPPENED:</strong> 16 Dec, Vercel with OpenAI, Microsoft, AWS and GitHub released Agent Plugins 1.1, adding a <code>hooks.json</code> file so you can write one guardrail script and have it run across ~14 different AI coding tools. <em>(ANNOUNCED — agent-plugins.org.)</em></p>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong> A <strong>hook</strong> is a function that runs automatically at a defined moment. Here the moments are agent lifecycle events: <code>SessionStart</code>, <code>PreToolUse</code>, <code>PostToolUse</code>, <code>Stop</code>. So you can write a hook that says "before the agent modifies any file, run the linter" or "before any shell command, block anything containing <code>rm -rf</code>".</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You already know this pattern from Git hooks and Express middleware. It is the same idea in a new place. That is the comforting truth about agent engineering: it is mostly backend patterns you already own, pointed at a model.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM</p>
+
+<h3>F. Interesting, but not important for you right now</h3>
+<ul>
+<li><strong>OpenAI GPT-Live-1.2 and four other real-time voice/video models</strong> (16–18 Dec). Voice AI had a huge week. Genuinely impressive, but unless you are building a voice product, this changes nothing in your learning plan. ⚪ NOT IMPORTANT RIGHT NOW.</li>
+<li><strong>Anthropic Claude Conjectures</strong> — AI agents generated biology hypotheses from public genome data; Anthropic is offering up to $100M in grants for scientists to test them. The biology is not your field. See Section 3 for the one transferable lesson. ⚪ NOT IMPORTANT (biology) / 🟡 RELATED (architecture).</li>
+<li><strong>Azure HorizonDB GA, Debezium 3.8 beta, PostgreSQL 19 support</strong> — real infrastructure news, but you have no Azure workload and no change-data-capture problem today. ⚪ NOT IMPORTANT RIGHT NOW.</li>
+</ul>
+
+<hr>
+
+<h2>🤖 AI &amp; AI AGENTS</h2>
+
+<h3>Main item: MCP SDKs grew up this week</h3>
+<p><strong>WHAT IS IT?</strong> MCP is a protocol. An <strong>MCP server</strong> is a small program you write that exposes tools (functions) and resources (data) over a standard interface. An <strong>MCP client</strong> is the AI app (Claude Code, Codex, Cursor, your own Node app) that connects and calls those tools. You write the server once; every client can use it.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Before MCP, every AI app had its own private way to define tools. If you wrote a "query my MongoDB" tool for one app, it did not work in another. MCP is the USB-C of AI tooling: one plug, many devices.</p>
+<p><strong>HOW DOES IT WORK (simplified)?</strong> Your server publishes a list of tools, each with a name, a description and a JSON schema for its arguments. The client sends that list to the model. The model replies "call <code>searchOrders</code> with <code>{customerId: 'abc'}</code>". The client calls your server, your server runs real code, returns JSON, and that JSON goes back into the model's context. It is an RPC loop with the model as the caller.</p>
+<p><strong>WHAT CHANGED ON 17–18 DEC:</strong></p>
+<ul>
+<li><strong>OAuth client in the Python SDK 2.4.</strong> Until now, most MCP servers were authenticated with a pasted API key in a config file. Now there is a proper token flow with refresh and encrypted storage.</li>
+<li><strong>Tasks in the TypeScript SDK 2.6 (experimental).</strong> A tool can now return a <em>task</em> that the client polls, instead of blocking. This is the async job pattern arriving in the protocol.</li>
+<li><strong>Events (SEP-3415, experimental).</strong> Clients can subscribe to server events via polling, push or webhook.</li>
+<li><strong>Agents SDK 0.28 re-checks approvals on resume.</strong> If a run pauses and resumes, previously granted shell/patch approvals are verified again — closing a window where a stale approval authorised a new action.</li>
+</ul>
+<p><strong>WHY ARE PEOPLE USING IT?</strong> Because the alternative is rewriting integrations for every AI client that appears.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Look at that list again: OAuth, async jobs with polling, webhooks, permission re-validation. Every single one is a thing you already do in Express. <strong>Your MERN backend knowledge is the prerequisite for agent engineering, not a detour from it.</strong> That is the single most important sentence in today's briefing.</p>
+<p><strong>HOW COULD I USE IT IN A REAL PROJECT?</strong> Build an MCP server over your own MongoDB. Expose exactly three read-only tools: <code>findUser(email)</code>, <code>listOrders(userId, limit)</code>, <code>getStats()</code>. No write tools. Then connect it to Claude Code and ask questions about your data in English. You will learn more in two hours than from ten videos.</p>
+<p><strong>DO I NEED TO LEARN THIS NOW?</strong> Yes.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — LEARN DEEPLY</p>
+
+<h3>The Anthropic biology story — the only part you should take</h3>
+<p><strong>BIOLOGY RESULT:</strong> Not relevant to your career. Skip it entirely.</p>
+<p><strong>TECHNOLOGY LESSON:</strong> The interesting structure is that agents generated a large <em>catalog</em> of candidate hypotheses, and humans (funded by grants) verify them afterwards.</p>
+<p><strong>WHAT THIS MEANS:</strong> The agent is a <em>generator</em>, not a decider. It produces many cheap candidates; a slower, trustworthy process filters them. This is called the <strong>generate-and-verify</strong> pattern.</p>
+<p><strong>WHY YOU CARE:</strong> This is the correct mental model for every AI feature you will ever ship. AI generates; deterministic code verifies. AI drafts the MongoDB query; your code validates it against a whitelist before executing. AI writes the email; a human clicks send. If you ever design a system where the AI's output goes straight into production with no verifier, you have designed it wrong.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED (architecture only) &nbsp;|&nbsp; <strong>PRIORITY:</strong> 🟠 MEDIUM</p>
+
+<hr>
+
+<h2>💻 MERN / JAVASCRIPT / WEB</h2>
+
+<h3>Next.js 16.5 — the features that actually affect your code</h3>
+
+<p><strong>1. Cross-deployment caching (<code>'use cache: remote'</code>)</strong></p>
+<p><strong>WHAT CHANGED?</strong> Previously, every time you deployed, your remote cache was thrown away and your app re-fetched everything from scratch. In 16.5, if a cached function's code and its dependencies have not changed, the new deployment can reuse the old deployment's cache entries.</p>
+<p><strong>WHAT IS IT?</strong> A <strong>cache key</strong> is the unique fingerprint used to look something up in a cache. The upgrade here is <em>what goes into that fingerprint</em>. Turbopack now scans the function body, everything it imports, and which environment variables it reads, and builds the key from all of that — instead of just stamping it with the deployment ID.</p>
+<p><strong>SIMPLE EXAMPLE:</strong> You have <code>getProduct(id)</code> marked <code>'use cache: remote'</code>. You fix a typo in your footer and redeploy. Old behaviour: cache cold, every product page hits your database again, slow first minutes after deploy. New behaviour: <code>getProduct</code> did not change, so its cached entries carry over, database stays calm.</p>
+<p><strong>THE CATCH YOU MUST KNOW:</strong> This breaks if you read env vars dynamically — <code>process.env[someVariable]</code> or <code>parseConfig(process.env)</code>. Turbopack cannot see what you read, so it falls back to a per-deployment key. Write <code>process.env.API_URL</code> literally.</p>
+<p><strong>WHY SHOULD A NEXT.JS DEVELOPER CARE?</strong> "Cold cache after deploy" is a real production problem and you probably blamed it on something else.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> Cache keys, cache invalidation, and the difference between <code>'use cache'</code> and <code>'use cache: remote'</code>. 🟢 DIRECT / 🔥 HIGH.</p>
+
+<p><strong>2. <code>prefetch="navigation"</code> on individual Links</strong></p>
+<p><strong>WHAT CHANGED?</strong> You can now set prefetching per-<code>&lt;Link&gt;</code> instead of globally. <strong>Prefetching</strong> means the browser quietly downloads the next page's data <em>before</em> the user clicks, so the click feels instant.</p>
+<p><strong>WHY IT MATTERS:</strong> Prefetch everything and you waste bandwidth and hammer your server. Prefetch nothing and navigation feels slow. Per-link control lets you prefetch only the two links users actually click.</p>
+<p>🟢 DIRECT / 🟠 MEDIUM — EXPERIMENT.</p>
+
+<p><strong>3. <code>next build --analyze</code></strong></p>
+<p><strong>WHAT CHANGED?</strong> Bundle reports now generate from the real production build, no separate plugin. A <strong>bundle report</strong> shows which libraries are making your JavaScript file big.</p>
+<p><strong>WHY A MERN DEV CARES:</strong> It is the fastest way to discover you shipped a 300KB date library to users who needed one function. Run it on your portfolio today. 🟢 DIRECT / 🟠 MEDIUM.</p>
+
+<p><strong>4. Safe mode for image optimization (experimental)</strong></p>
+<p>A new <code>next/image</code> implementation using sandboxing and memory-safe decoders. Directly connected to the TIFF/PNG DoS advisories above — Vercel is fixing the bug class, not just the bugs. <strong>Sandboxing</strong> means running risky code in an isolated box so that if it crashes or gets exploited, it cannot touch the rest of your server. 🟢 DIRECT / 🟠 MEDIUM.</p>
+
+<p><strong>5. Important policy change: Proxy/middleware is NOT an auth boundary</strong></p>
+<p>Next.js announced they will no longer classify middleware (Proxy) bypasses as security vulnerabilities — they are now ordinary bugs. Their position: authorization must be checked close to the data, in Server Components, Server Actions, Route Handlers or a data access layer.</p>
+<p><strong>WHY THIS MATTERS TO YOU, SPECIFICALLY:</strong> A very common tutorial pattern is "protect routes in <code>middleware.ts</code>". Vercel has now officially said that is not a security boundary. If your app's only auth check is in middleware, you are relying on something the framework authors refuse to guarantee. Move the check next to the data. 🟢 DIRECT / 🔥 HIGH — LEARN DEEPLY.</p>
+
+<hr>
+
+<h2>🏗️ TODAY'S SYSTEM DESIGN CONCEPT</h2>
+
+<p><strong>CONCEPT:</strong> Cache Key Design (and cache invalidation)</p>
+<p><strong>IN ONE SENTENCE:</strong> A cache key is the label you store a cached value under, and getting that label right is the whole game.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Caching saves a result so you do not recompute it. But you must answer two questions: "is this request the same as a previous one?" (the key) and "is the saved answer still true?" (invalidation). Two failure modes: a key that is too specific (cache almost never hits — useless) or too loose (users see other users' data — a security incident).</p>
+<p><strong>SIMPLE REAL-WORLD EXAMPLE:</strong> You cache your dashboard API under the key <code>"dashboard"</code>. User A loads it. User B loads it and sees User A's orders. You just built a data leak with a cache. The correct key was <code>"dashboard:user:{userId}"</code>.</p>
+<p><strong>HOW IT WORKS:</strong> A good key includes every input that can change the output: the resource name, the identity it belongs to, the query parameters, the data version, and the code version. That last one is exactly what Next.js 16.5 just added — including the function's own code and dependencies in the key, so deploying new code does not serve stale results.</p>
+<p><strong>WHERE IS IT USED?</strong> Redis, HTTP caching (ETags), CDNs, React Query, Next.js data cache — every caching layer on earth.</p>
+<p><strong>HOW WOULD I USE IT WITH NODE / EXPRESS / MONGODB?</strong></p>
+<pre><code>// Express + Redis, a correct cache key
+const key = `orders:v2:user:${req.user.id}:page:${page}:limit:${limit}`;
+
+const cached = await redis.get(key);
+if (cached) return res.json(JSON.parse(cached));
+
+const orders = await Order.find({ userId: req.user.id })
+                          .skip((page - 1) * limit)
+                          .limit(limit);
+
+await redis.set(key, JSON.stringify(orders), 'EX', 60); // 60s TTL
+res.json(orders);</code></pre>
+<p>Read that key left to right: resource, schema version, owner, and every query parameter. The <code>v2</code> is your escape hatch — when you change the shape of the response, bump it to <code>v3</code> and every old entry is instantly orphaned. That is the cheapest invalidation strategy in existence.</p>
+<p><strong>COMMON MISTAKE:</strong> Forgetting the user identity in the key (data leak), and forgetting a <strong>TTL</strong> (time-to-live — the expiry timer). Without a TTL, a wrong value stays wrong forever.</p>
+<p><strong>WHAT I SHOULD BUILD TO LEARN IT:</strong> Take any existing Express + MongoDB route you already have. Add Redis caching with a versioned, user-scoped key and a 60-second TTL. Then deliberately break it: remove the user ID from the key, log in as two users, and watch the leak happen. Seeing the bug yourself is the lesson.</p>
+<p><strong>DIFFICULTY:</strong> Intermediate</p>
+
+<hr>
+
+<h2>🎨 CREATIVE DEVELOPMENT</h2>
+
+<h3>Three.js r188 is landing, and it is a big one</h3>
+<p><strong>WHAT HAPPENED:</strong> The r187 → r188 migration guide was updated on 20 Dec and the list is long. The clearest signal: <strong>a large batch of old WebGL post-processing passes was deleted outright</strong> — <code>GTAOPass</code>, <code>SSAOPass</code>, <code>SAOPass</code>, <code>TAARenderPass</code>, <code>SSRPass</code>, <code>GammaCorrectionShader</code>, <code>Water2</code>, <code>Refractor</code> and more. The replacements are all node-based and WebGPU-oriented (<code>GTAONode</code>, <code>SSAONode</code>). <em>(CONFIRMED — official migration guide; r188 not yet tagged as a release.)</em></p>
+<p><strong>WHAT IS IT?</strong> <strong>Post-processing</strong> means effects applied to the finished rendered image, like filters on a photo — bloom, depth of field, ambient occlusion. A <strong>pass</strong> is one such effect in a chain. Three.js is replacing the old chain-of-passes system with a node system.</p>
+<p><strong>TERM: TSL (Three.js Shading Language)</strong></p>
+<p><strong>SIMPLE MEANING:</strong> Normally, to control the GPU you write <strong>GLSL</strong> — a C-like language that lives inside strings in your JavaScript, with no autocomplete, no type checking, and errors that only appear at runtime. TSL lets you build the same GPU logic by composing JavaScript functions instead, and Three.js compiles that into the right shader code for either WebGL or WebGPU.</p>
+<p><strong>REAL-WORLD EXAMPLE:</strong> Instead of a 40-line GLSL string for a wave effect, you write something like <code>positionLocal.y.add(sin(time.add(positionLocal.x)))</code> — real JavaScript, with real autocomplete.</p>
+<p><strong>WHY IT MATTERS:</strong> <strong>WebGPU</strong> is the successor to WebGL, giving browsers lower-level GPU access and, crucially, <strong>compute shaders</strong> (running general calculations on the GPU — particle physics for a million particles, for instance). WebGPU does not use GLSL; it uses WGSL. Without TSL you would have to write your shaders twice. With TSL you write once and target both.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Here are the numbers that should settle your learning plan: across r185–r187, <strong>79–82% of all changed lines in the Three.js core were on the WebGPU + TSL side</strong>. The TSL export list grew from 638 to 819 names. Meanwhile the classic <code>three</code> entry point's export count barely moved (441 → 443). The library's entire development energy is in one place. New features — meshlet rendering, light baking, voxel global illumination, Gaussian splatting shadows — are shipping on the WebGPU side <em>only</em>.</p>
+<p><strong>WHAT CAN I BUILD WITH IT?</strong> GPU particle systems with hundreds of thousands of particles, custom material effects (iridescence, dissolve, holograms), displacement and wave geometry, scroll-driven shader transitions — the Awwwards vocabulary.</p>
+<p><strong>WHAT SHOULD I LEARN FIRST?</strong> Not TSL yet. Learn the fundamentals in this order: (1) what a vertex shader and a fragment shader actually do, (2) UV coordinates, (3) time-based animation in a shader. Then TSL becomes easy because you will know <em>what</em> you are expressing. Starting with TSL before understanding shaders means copying code you cannot debug.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH (but as a parallel track to AI, not instead of it) — LEARN DEEPLY over months.</p>
+<p><strong>PRACTICAL WARNING:</strong> If you upgrade an existing Three.js project past r187, expect visual changes. Ambient and hemisphere lights now add specular reflections, ambient occlusion is weaker on bright/metallic surfaces, and <code>LightProbe</code> is deprecated. Pin your version in <code>package.json</code>; do not float on <code>^</code>.</p>
+
+<hr>
+
+<h2>🛡️ CYBERSECURITY</h2>
+
+<h3>The npm malware wave — your highest personal risk today</h3>
+<p><strong>WHAT HAPPENED?</strong> Dozens of malicious npm packages were flagged on 17–20 December. The clearest case study is <code>faster-axios</code> (8 Dec advisory): it copies real axios code so it works normally, then adds a postinstall hook that fetches JavaScript from a Cloudflare tunnel, <code>eval()</code>s it, downloads a Windows executable to <code>%TEMP%\hello.exe</code> and runs it. The payload (Epsilon Stealer) takes browser credentials, cookies, crypto wallets and Discord tokens, then installs itself for persistence via a registry Run key and opens a WebSocket remote shell.</p>
+<p><strong>WHAT IS THE VULNERABILITY?</strong> It is not a bug in your code. It is <strong>supply chain attack</strong> — attacking you through something you trust and install, rather than through your application's front door.</p>
+<p><strong>HOW DOES THE ATTACK WORK (defensive view)?</strong> Three steps, all boring: (1) publish a package whose name resembles a popular one, or fork a popular library and add a few lines, (2) rely on npm's <code>postinstall</code> lifecycle script to execute code automatically at install time, (3) the code runs as <em>your</em> user, with <em>your</em> files, tokens and browser profile. There is no exploit, no clever trick. It is social engineering plus a feature npm has always had.</p>
+<p><strong>WHO IS AFFECTED?</strong> Anyone who runs <code>npm install</code>. The stealer payload specifically targets Windows.</p>
+<p><strong>WHY SHOULD A MERN DEVELOPER CARE?</strong> You are the exact target. You install packages constantly, you are on Windows, and your machine holds a GitHub token, cloud credentials and logged-in browser sessions. One careless install costs you all of them at once.</p>
+<p><strong>HOW DO I PROTECT MY APPLICATION:</strong></p>
+<ul>
+<li><strong>Disable install scripts by default:</strong> <code>npm config set ignore-scripts true</code>. Most packages do not need them. When one genuinely does, run <code>npm rebuild &lt;package&gt;</code> deliberately. This one setting defeats the entire postinstall attack class.</li>
+<li><strong>Use <code>npm ci</code> in CI/CD, never <code>npm install</code></strong> — it installs exactly what the lockfile says, with no surprise version drift.</li>
+<li><strong>Read the package name out loud</strong> before installing. <code>faster-axios</code>, <code>axios-http</code>, <code>axlos</code> — all fake. Check weekly download count and GitHub link.</li>
+<li><strong>Pin exact versions</strong> for anything touching auth, payments or crypto. Drop the <code>^</code>.</li>
+<li><strong>Turn on Dependabot alerts</strong> on your GitHub repos. Free, takes 30 seconds.</li>
+<li><strong>Never store long-lived tokens in plain text on your dev machine</strong> if you can avoid it.</li>
+</ul>
+<p><strong>WHAT SHOULD I LEARN?</strong> The npm lifecycle scripts (<code>preinstall</code>, <code>install</code>, <code>postinstall</code>, <code>prepare</code>) and how lockfiles work. Half a day, permanent payoff.</p>
+<p><strong>SAFE PRACTICAL LAB (do this, it is harmless):</strong></p>
+<ol>
+<li>Create an empty folder, <code>npm init -y</code>.</li>
+<li>Add to <code>package.json</code>: <code>"scripts": { "postinstall": "node -e \"console.log('I just ran automatically as you')\"" }</code></li>
+<li>Run <code>npm install</code>. Watch your message print — nobody imported anything.</li>
+<li>Now run <code>npm config set ignore-scripts true</code> and <code>npm install</code> again. Silence.</li>
+</ol>
+<p>Four minutes, and you will never forget how this attack works.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>PRIORITY:</strong> 🔥 HIGH</p>
+
+<h3>Secondary: the Node.js TLS authorization bug is worth understanding</h3>
+<p>CVE-2026-143942: a server that checks <code>socket.authorized</code> to decide who a user is could be fooled. A client connects with a legitimate certificate, then <strong>renegotiates</strong> (restarts the TLS handshake mid-connection) with a certificate for a different identity signed by an untrusted authority — and <code>authorized</code> stays <code>true</code> from the first handshake. Result: impersonation.</p>
+<p><strong>THE TRANSFERABLE LESSON, which matters more than the CVE:</strong> the bug exists because a security flag was set to <code>true</code> once and never reset to <code>false</code> on re-evaluation. This is the same class of mistake as caching an auth decision and never re-checking it, or trusting a JWT's claims after the user's role changed. <strong>Authorization is a verb, not a stored noun.</strong> Re-check at the point of use. Notice that the OpenAI Agents SDK 0.28 fix this week was literally the same lesson: re-check approvals when a run resumes.</p>
+
+<hr>
+
+<h2>🧩 OPEN SOURCE</h2>
+
+<h3>MCP Console (Posit) — open source, Rust, genuinely instructive</h3>
+<p><strong>WHAT IS IT?</strong> A standalone binary that gives an AI agent a persistent, sandboxed session for working with data in R, Python and SQL. It works with any MCP client (Claude Code, Codex). SQL runs on an in-memory DuckDB by default.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Most agent "code execution" tools are stateless: each call starts from nothing, so the agent writes temp files to pass data between steps. MCP Console gives the agent long-lived sessions it can start, monitor, interrupt and restart — and it can run several in parallel, so one long computation does not block another line of work.</p>
+<p><strong>WHY IS IT INTERESTING?</strong> It is a clean, real implementation of <em>agent session management</em>: lifecycle, sandboxing, parallelism, cancellation, recording. Those are the hard parts of agent infrastructure, and they are usually hidden inside closed products.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You are learning to build AI backends. The questions it answers — how do I give an agent a stateful workspace without letting it wreck the host? how do I let it cancel its own runaway job? — are exactly the questions you will face.</p>
+<p><strong>WHAT CAN I LEARN BY READING THE CODE?</strong> Session lifecycle design and sandboxing boundaries. The Rust will be unfamiliar; read the docs and the tool definitions rather than the internals.</p>
+<p><strong>SHOULD I:</strong> <strong>Read it, don't clone it.</strong> Spend 20 minutes on its docs to steal the architecture, not the code. ⚪ LOW priority as a codebase, 🟠 MEDIUM as a design reference.</p>
+
+<h3>Chrome DevTools for agents — more immediately useful to you</h3>
+<p>Google's Chrome DevTools MCP server + CLI (updated 11 Dec) lets a coding agent inspect the DOM, CSS, network, memory and performance in a real running browser. Official plugins for Claude Code, Cursor, Codex. <strong>Why you care:</strong> this closes the loop where an agent writes frontend code but cannot see whether it actually renders. For your React/Next.js work this is the most directly useful agent tool on this list. <strong>Should I: install and try it.</strong> 🟢 DIRECT / 🟠 MEDIUM.</p>
+
+<hr>
+
+<h2>📈 SKILLS TO LEARN</h2>
+
+<h3>SKILLS I SHOULD LEARN NOW</h3>
+<p><strong>1. Skill: Building MCP servers in TypeScript</strong><br>
+<strong>Why:</strong> It is the standard interface between AI models and real systems, it is backed by OpenAI, Google, Microsoft, AWS and Anthropic simultaneously, and it is built almost entirely out of backend skills you already have.<br>
+<strong>What exactly to learn:</strong> the TypeScript SDK; defining a tool with a name, description and JSON schema; stdio vs HTTP transport; and the new Tasks extension for long-running work.</p>
+
+<p><strong>2. Skill: Caching and cache key design</strong><br>
+<strong>Why:</strong> It appeared in today's news twice (Next.js 16.5 cross-deployment caching) and it is the most commonly asked intermediate system-design topic in interviews. It is also the fastest way to make an app you already built feel 10× faster.<br>
+<strong>What exactly to learn:</strong> cache keys, TTL, cache-aside pattern, stale-while-revalidate, and the two failure modes (thundering herd and stale data).</p>
+
+<p><strong>3. Skill: Supply chain hygiene for npm</strong><br>
+<strong>Why:</strong> It is your largest personal security exposure, it takes under a day to learn, and it protects your own credentials — not a hypothetical employer's.<br>
+<strong>What exactly to learn:</strong> lifecycle scripts, <code>ignore-scripts</code>, <code>npm ci</code>, lockfile behaviour, <code>npm audit</code> and Dependabot.</p>
+
+<p><strong>4. Skill: Shader fundamentals (vertex / fragment / UV)</strong><br>
+<strong>Why:</strong> This is the gatekeeper skill for everything you want in creative development. Three.js is moving decisively to WebGPU and TSL, and both assume you know what a shader does. Without this you will forever be copy-pasting other people's effects.<br>
+<strong>What exactly to learn:</strong> what runs per-vertex vs per-pixel, UV coordinates, passing a time uniform, and one procedural pattern. Slow track — weeks, not days.</p>
+
+<h3>SKILLS I SHOULD WATCH</h3>
+<ul>
+<li><strong>Go for backend services.</strong> Next.js introducing <code>route.go</code> is a signal worth noticing, not acting on. Revisit if it leaves experimental.</li>
+<li><strong>Agent Plugins / portable hooks.</strong> A standard worth tracking; too early to invest study time.</li>
+<li><strong>WebGPU compute shaders.</strong> Powerful, but learn rendering shaders first.</li>
+<li><strong>Model routing and LLM cost engineering.</strong> Becoming a real discipline; relevant once you have a live AI feature with a bill attached.</li>
+</ul>
+
+<h3>SKILLS I CAN IGNORE FOR NOW</h3>
+<ul>
+<li><strong>Real-time voice/video AI models.</strong> Five shipped this week. Fascinating, irrelevant to you until you have a voice product.</li>
+<li><strong>Chasing individual model releases.</strong> 39 models shipped in 19 days this month. Learning "which model is best" is learning something that expires in three weeks. Learn the patterns around models instead.</li>
+<li><strong>Gaussian splatting / 3DGS.</strong> Genuinely exciting in the Three.js world, but it is a specialism. Not before you can write a shader.</li>
+<li><strong>Change data capture (Debezium), Azure HorizonDB, Oracle anything.</strong> Enterprise infrastructure with no connection to your path.</li>
+</ul>
+
+<hr>
+
+<h2>🎓 FREE / CHEAP LEARNING</h2>
+
+<p><strong>NAME:</strong> Model Context Protocol — official documentation and TypeScript SDK<br>
+<strong>WHAT IS IT?</strong> The spec, quickstarts and reference implementations for MCP, from the people who defined it.<br>
+<strong>PROVIDER:</strong> Anthropic / MCP working group &nbsp;|&nbsp; <strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How to define tools and resources, how transports work, and how a client/server session is negotiated. The quickstart gets a working server running in under an hour.<br>
+<strong>DIFFICULTY:</strong> Intermediate (easy if you know Express)<br>
+<strong>WHY RELEVANT:</strong> It is your #1 learning priority and this is the primary source, not a secondhand tutorial.<br>
+<strong>LINK:</strong> <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a> and <a href="https://github.com/modelcontextprotocol/typescript-sdk">github.com/modelcontextprotocol/typescript-sdk</a></p>
+
+<p><strong>NAME:</strong> Three.js Journey — free chapters + official Three.js manual<br>
+<strong>WHAT IS IT?</strong> Bruno Simon's course is paid (~€95, lifetime, frequently discounted), but several chapters are free, and the official Three.js manual now has dedicated WebGPURenderer and TSL pages.<br>
+<strong>PROVIDER:</strong> Bruno Simon / three.js &nbsp;|&nbsp; <strong>COST:</strong> Free (partial) &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Scene, camera, renderer, geometry, materials, then shaders done properly.<br>
+<strong>DIFFICULTY:</strong> Beginner → Advanced<br>
+<strong>WHY RELEVANT:</strong> It is the standard path into creative development, and the shader chapters are the gatekeeper skill named above.<br>
+<strong>LINK:</strong> <a href="https://threejs-journey.com/">https://threejs-journey.com/</a> · <a href="https://threejs.org/manual/">https://threejs.org/manual/</a></p>
+
+<p><strong>NAME:</strong> The Book of Shaders<br>
+<strong>WHAT IS IT?</strong> A free, interactive, browser-based introduction to fragment shaders with editable code on every page.<br>
+<strong>PROVIDER:</strong> Patricio Gonzalez Vivo &amp; Jen Lowe &nbsp;|&nbsp; <strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> UV coordinates, shaping functions, noise, patterns — the actual mental model of GPU programming.<br>
+<strong>DIFFICULTY:</strong> Beginner<br>
+<strong>WHY RELEVANT:</strong> Cheapest possible entry into the one skill blocking your creative-dev goal. Chapters 1–5 are enough to change how you see Three.js.<br>
+<strong>LINK:</strong> <a href="https://thebookofshaders.com/">https://thebookofshaders.com/</a></p>
+
+<p><strong>NAME:</strong> OWASP Cheat Sheet Series — Node.js Security &amp; Dependency Management<br>
+<strong>WHAT IS IT?</strong> Short, practical, checklist-style security guidance maintained by the OWASP community.<br>
+<strong>PROVIDER:</strong> OWASP &nbsp;|&nbsp; <strong>COST:</strong> Free &nbsp;|&nbsp; <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Concrete defensive practices you can apply to an existing Express app in an afternoon.<br>
+<strong>DIFFICULTY:</strong> Beginner → Intermediate<br>
+<strong>WHY RELEVANT:</strong> Directly answers the npm threat in Section 7.<br>
+<strong>LINK:</strong> <a href="https://cheatsheetseries.owasp.org/">https://cheatsheetseries.owasp.org/</a></p>
+
+<hr>
+
+<h2>▶️ YOUTUBE</h2>
+<p>No YouTube section today — it is Monday. YouTube recommendations come on Wednesday.</p>
+
+<hr>
+
+<h2>🧠 WHAT I SHOULD LEARN TODAY</h2>
+
+<h3>LEARN THIS #1 — Build your first MCP server</h3>
+<p><strong>WHAT IS IT?</strong> A small Node/TypeScript program that exposes a few functions as tools an AI client can call.</p>
+<p><strong>WHY NOW?</strong> Four major SDK releases shipped this week and every big vendor is standardising on it. You are early, but not too early — the API is stable enough to learn.</p>
+<p><strong>WHY ME?</strong> You list "AI agents, MCP, agentic AI" as goals, and this is the shortest route from MERN to those goals. It is Express with a different wire format.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> Server setup, the <code>tools/list</code> and <code>tools/call</code> flow, defining argument schemas with Zod, and stdio transport.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> OAuth, the experimental Events and Tasks extensions, remote HTTP transport, and multi-user auth. Local stdio server, three read-only tools. That is the whole scope.</p>
+<p><strong>TIME:</strong> 2 hours<br>
+<strong>FREE RESOURCE:</strong> modelcontextprotocol.io quickstart<br>
+<strong>PRACTICAL MINI PROJECT:</strong> An MCP server over one of your existing MongoDB databases, exposing <code>findUser</code>, <code>listOrders</code> and <code>getStats</code> — read-only. Connect it to Claude Code and query your own data in English.</p>
+
+<h3>LEARN THIS #2 — Cache keys, properly</h3>
+<p><strong>WHAT IS IT?</strong> The discipline of choosing what identifies a cached value and when it expires.</p>
+<p><strong>WHY NOW?</strong> Next.js 16.5's headline feature is literally a better cache key. Understanding the concept turns that release note from noise into insight.</p>
+<p><strong>WHY ME?</strong> It makes your existing apps faster, it is an interview staple, and it is a prerequisite for every distributed-systems topic you want next.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> Cache-aside pattern, TTL, key versioning, and user-scoping.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Distributed cache invalidation, Redis clustering, cache coherence protocols.</p>
+<p><strong>TIME:</strong> 1 hour<br>
+<strong>PRACTICAL MINI PROJECT:</strong> The Redis caching exercise in Section 5, including deliberately causing the user-leak bug and then fixing it.</p>
+
+<h3>LEARN THIS #3 — npm install hygiene (the 15-minute one)</h3>
+<p><strong>WHAT IS IT?</strong> Knowing that <code>npm install</code> executes arbitrary code on your machine, and turning that off.</p>
+<p><strong>WHY NOW?</strong> Dozens of malicious packages were flagged in the last four days.</p>
+<p><strong>WHY ME?</strong> Your own GitHub token, LinkedIn token and browser sessions are on this machine.</p>
+<p><strong>TIME:</strong> 15 minutes<br>
+<strong>PRACTICAL MINI PROJECT:</strong> The four-step postinstall lab in Section 7, then <code>npm config set ignore-scripts true</code> globally.</p>
+
+<hr>
+
+<h2>🔮 WHERE TECHNOLOGY IS GOING</h2>
+
+<p><strong>TREND 1: AI agent tooling is turning into ordinary backend engineering.</strong><br>
+<strong>WHAT THAT MEANS:</strong> This week alone, agent SDKs added OAuth, background tasks with polling, webhooks, and permission re-validation on resume. These are not AI ideas; they are 2015 web-backend ideas arriving in a new domain.<br>
+<strong>WHY IT MATTERS:</strong> The "AI engineer" role is drifting toward "backend engineer who understands models". The scarce skill is not prompting — it is building reliable systems around something unreliable.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Tool calling, MCP, queues, idempotency, authorization scoping. Your Express knowledge is the foundation, not a legacy skill.</p>
+
+<p><strong>TREND 2: The frontier race moved from "smartest" to "cheapest per completed task".</strong><br>
+<strong>WHAT THAT MEANS:</strong> Gemini Helium's pitch was 40% fewer output tokens at the same intelligence, explicitly for running parallel subagents. 39 models shipped in 19 days; the differentiator is efficiency, not raw capability.<br>
+<strong>WHY IT MATTERS:</strong> Architectures that were too expensive 12 months ago — run 50 agents in parallel and vote on the answer — are becoming affordable. Cost is now an architectural input.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Token cost estimation and model routing. Ignore individual model names.</p>
+
+<p><strong>TREND 3: Frameworks are quietly leaving JavaScript for the hot path.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Turbopack is Rust. The new <code>next start</code> server is Go. Next.js route handlers can now be Go. The JavaScript ecosystem's performance-critical layer is being rewritten in compiled languages.<br>
+<strong>WHY IT MATTERS:</strong> JavaScript remains the language you write <em>in</em>, but increasingly not the language your tools are <em>made of</em>. Expect faster tooling and fewer places where you can patch internals yourself.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Where Node's event loop is strong (I/O) and where it is weak (CPU). Not Go — yet.</p>
+
+<p><strong>TREND 4: Three.js has effectively bet the library on WebGPU.</strong><br>
+<strong>WHAT THAT MEANS:</strong> ~80% of core development is WebGPU/TSL, new features ship WebGPU-only, and r188 is deleting old WebGL post-processing passes rather than maintaining them.<br>
+<strong>WHY IT MATTERS:</strong> Today's WebGL tutorials are teaching a maintenance-mode path. Someone learning creative development in 2027 should learn TSL as the default, not as the advanced option.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Shader fundamentals now; TSL as soon as they click. Skip deep investment in the old pass-based post-processing chain.</p>
+
+<p><strong>TREND 5: The software supply chain is the soft target, and it is being hit continuously.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Not a single breach event — a steady daily stream. Dozens of advisories in four days, mostly typosquats and poisoned forks of popular libraries.<br>
+<strong>WHY IT MATTERS:</strong> Attacking a developer's laptop is cheaper than attacking a production server, and the laptop holds the keys to the server anyway.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Lockfiles, install scripts, provenance, and the habit of treating every <code>npm install</code> as running a stranger's code — because it is.</p>
+
+<hr>
+
+<h2>🚀 MY ACTION PLAN</h2>
+
+<p><strong>TODAY — 30 MINUTES</strong><br>
+Patch everything. <code>npm install next@16.5.2</code> on your Next.js projects, upgrade Node to 24.24.0 (or 22.24.0 / 26.15.0), and run <code>npm config set ignore-scripts true</code>. Then do the four-step postinstall lab so you understand what you just defended against.</p>
+
+<p><strong>TODAY — 1 HOUR</strong><br>
+Add Redis caching with a versioned, user-scoped key and a 60-second TTL to one existing Express + MongoDB route. Measure the response time before and after.</p>
+
+<p><strong>THIS WEEK</strong><br>
+MCP. Read the spec, build a local stdio server, understand the <code>tools/list</code> → <code>tools/call</code> loop properly.</p>
+
+<p><strong>THIS WEEK'S PROJECT</strong><br>
+<em>"Ask My Database"</em> — an MCP server in TypeScript over one of your existing MongoDB projects. Three read-only tools (<code>findUser</code>, <code>listOrders</code>, <code>getStats</code>), Zod schemas, and a hard whitelist so no tool can ever write or delete. Connect it to Claude Code and query your data in plain English. This combines MERN (what you have) with agent engineering (what you want) and gives you something concrete to show. If you want to push further, add a Redis cache to <code>getStats</code> — then both of today's lessons live in one repo.</p>
+
+<p><strong>IGNORE FOR NOW</strong><br>
+Real-time voice and video AI models. Five shipped this week and they will dominate your feed. They teach you nothing you can apply, and they cost learning time you need for MCP.</p>
+
+<hr>
+
+<h2>🎯 IF I ONLY HAVE 1 HOUR TODAY</h2>
+<p>Spend it like this, in one sitting:</p>
+<p><strong>Minutes 0–10:</strong> Patch. <code>next@16.5.2</code>, Node 24.24.0, <code>npm config set ignore-scripts true</code>. No thinking required, highest return per minute of anything on this page.</p>
+<p><strong>Minutes 10–60:</strong> Build the smallest possible MCP server. One file, one tool — make it <code>getStats()</code> returning a hardcoded object. Get it connecting to Claude Code and get that tool called successfully. Do not add MongoDB yet. Do not add a second tool.</p>
+<p>The goal of the hour is not a useful server. It is to make the MCP loop stop being abstract — to see a model decide to call your function, see your function run, and see the result come back. Once that clicks, the real version is just plumbing you already know how to write.</p>
+
+<hr>
+<p><em>Sources: Next.js blog (16.5 release, December security release, webpack deprecation, Native Languages), nodejs.org December 2026 security releases, GitHub Advisory Database / OpenSSF malicious-packages, modelcontextprotocol GitHub releases, openai/openai-agents-python releases, anthropics/claude-code releases, mrdoob/three.js migration guide, Google blog (Gemini Helium), JetBrains, Posit, developer.chrome.com. Vendor performance and benchmark claims are labelled as such and are not independently verified.</em></p>
+
+</body>
+</html>
