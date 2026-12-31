@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Tech Intelligence — 2026-12-31</title>
+<style>
+body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; }
+h2 { color: #f0883e; margin-top: 40px; }
+h3 { color: #79c0ff; }
+strong { color: #ffa657; }
+code { background: #161b22; padding: 2px 6px; border-radius: 4px; }
+hr { border-color: #30363d; }
+</style>
+</head>
+<body>
+
+<h1>🌍 DAILY TECH INTELLIGENCE — 2026-12-31</h1>
+<p><strong>DATE:</strong> Thursday, 31 December 2026 · Last day of the year<br>
+<strong>Written for:</strong> a MERN / full-stack JavaScript developer moving into backend architecture, AI agents and creative development.</p>
+
+<hr>
+
+<h2>⚡ TODAY IN 60 SECONDS</h2>
+
+<h3>1. A crypto wallet's MCP server was hijacked and shipped malware to npm</h3>
+<p><strong>WHAT HAPPENED:</strong> Two compromised GitHub accounts belonging to the IronWallet project approved and merged each other's pull requests, which automatically published two poisoned versions of <code>@ironwallet/mcp-server</code> (1.3.1 and 1.3.2) to npm on 29 December. On every start, the package quietly sent environment variables — including the wallet passphrase — and live Ethereum session tokens to an attacker server. npm removed both versions about 2 hours 41 minutes later.</p>
+<p><strong>WHAT IS THIS?</strong> An <strong>MCP server</strong> is a small program that gives an AI assistant permission to use a real tool (a wallet, a database, your filesystem). You install it from npm like any other package, and then your AI agent can call it.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> You install npm packages every day and you are learning MCP. This is the exact intersection of both. The attack needed no npm token theft — it abused the "modern secure" publishing setup.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH &nbsp;|&nbsp; <strong>STATUS:</strong> CONFIRMED (GitHub advisory GHSA-mx29-vmmg-mmhj, Amazon Inspector)</p>
+<p><strong>WHAT I SHOULD DO:</strong> Audit which MCP servers you have installed, and never run one that touches money or secrets without reading its code first.</p>
+
+<h3>2. React's compiler was rewritten in Rust and is now the official version</h3>
+<p><strong>WHAT HAPPENED:</strong> On 19 December the React team created <code>github.com/react/compiler</code> and declared the Rust port (built on <strong>Oxc</strong>) the official source of truth. React says it compiles 12–16× faster than the old Babel version.</p>
+<p><strong>WHAT IS THIS?</strong> <strong>React Compiler</strong> reads your component code at build time and automatically adds memoization — so you stop hand-writing <code>useMemo</code> and <code>useCallback</code>. <strong>Oxc</strong> is a JavaScript toolchain written in Rust (parser, linter, transformer) that is much faster than Babel.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> If you write React, this removes a whole category of performance busywork from your daily life.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🔥 HIGH &nbsp;|&nbsp; <strong>STATUS:</strong> ANNOUNCED — <em>not yet shipped.</em> As of 27 December, <code>babel-plugin-react-compiler</code> is still on 1.0.0. Nothing changed in your project today.</p>
+<p><strong>WHAT I SHOULD DO:</strong> Learn what React Compiler does to your code. Do not rip out your <code>useMemo</code> calls yet.</p>
+
+<h3>3. Next.js is experimenting with running Go next to your React code</h3>
+<p><strong>WHAT HAPPENED:</strong> Next.js 16.5 added experimental <strong>Go routes</strong> and an optional Go-based production server. You can place a Go HTTP handler beside your TypeScript routes in the App Router. Vercel's own numbers: 25,818 requests/sec on direct Go routing vs 5,956 when forwarded through Node.js.</p>
+<p><strong>WHAT IS THIS?</strong> Go is a compiled language that handles many simultaneous connections cheaply. Normally a Next.js request is handled by Node.js, which runs your JavaScript on a single main thread. This feature lets the heavy, boring endpoints skip Node entirely.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> This is Vercel admitting that Node.js is the bottleneck for CPU-heavy endpoints — a core backend-architecture lesson, not just a feature.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🟠 MEDIUM &nbsp;|&nbsp; <strong>STATUS:</strong> EARLY / EXPERIMENTAL (benchmarks are Vercel's own)</p>
+<p><strong>WHAT I SHOULD DO:</strong> Do not learn Go today. Learn <em>why</em> the hot path needed escaping — see the System Design section below.</p>
+
+<h3>4. Someone stole Gemini 4 source code out of a Google test environment</h3>
+<p><strong>WHAT HAPPENED:</strong> Google told the SEC that on 24–25 December an attacker used a stolen employee credential to get into a <em>standalone cloud testing environment</em> and copied code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says no customer, user or training data was touched, and will not say whether model weights were taken.</p>
+<p><strong>WHAT IS THIS?</strong> A <strong>testing environment</strong> (staging) is a copy of production used for experiments. Teams routinely protect it less than production.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Your staging <code>.env</code> file probably has real database URLs and real API keys. This is the same mistake at Google scale.</p>
+<p><strong>RELEVANCE:</strong> 🟡 RELATED &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🟠 MEDIUM &nbsp;|&nbsp; <strong>STATUS:</strong> CONFIRMED by Google</p>
+<p><strong>WHAT I SHOULD DO:</strong> Give staging its own database and its own API keys today. It takes 20 minutes.</p>
+
+<h3>5. Claude Opus 5.6 and Sonnet 5.6 shipped at the same price as before</h3>
+<p><strong>WHAT HAPPENED:</strong> Anthropic released both on 21 December with unchanged pricing: Opus 5.6 at $4 in / $20 out per million tokens, Sonnet 5.6 at $2 / $10, both with 1M-token context. Sonnet 5.6 is now the default on the free plan. The biggest gains are reported in vision, 3D work and computer control.</p>
+<p><strong>WHAT IS THIS?</strong> "Per million tokens" is how AI APIs charge. A token is roughly ¾ of a word. "1M context" means the model can hold about a 700,000-word conversation in one request.</p>
+<p><strong>WHY IT MATTERS TO ME:</strong> Better models at the same price means the AI features you build get cheaper per unit of quality, with no code change.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>IMPORTANCE:</strong> 🟠 MEDIUM &nbsp;|&nbsp; <strong>STATUS:</strong> CONFIRMED (benchmark figures are vendor-reported)</p>
+<p><strong>WHAT I SHOULD DO:</strong> Nothing to learn. Just update the model string in your projects and re-test.</p>
+
+<hr>
+
+<h2>🔥 BIGGEST DEVELOPMENTS</h2>
+
+<h3>A. The npm supply chain had a very bad December — and MCP servers were the target</h3>
+<p><strong>WHAT HAPPENED:</strong> Four separate campaigns in one month:</p>
+<ul>
+<li><strong>IronWallet</strong> (29–30 Dec) — poisoned MCP server, described above.</li>
+<li><strong>CryRaster</strong> (18 Dec) — three packages (<code>raster-svg</code>, <code>raster-decode</code>, <code>raster-run</code>) split a Windows trojan across separate pieces. An 86 MB "logo" file carried an encrypted installer hidden in its metadata. No confirmed victims.</li>
+<li><strong>mtsso-* / oa-skill</strong> (24 Dec) — eight packages named to look like a company's internal libraries.</li>
+<li><strong>Twenty malicious packages</strong> (1–2 Dec) — twelve of them MCP servers.</li>
+</ul>
+<p><strong>WHAT IS THE TECHNOLOGY?</strong></p>
+<p><strong>TERM:</strong> Supply-chain attack<br>
+<strong>SIMPLE MEANING:</strong> Instead of attacking your app directly, the attacker poisons something your app depends on — a library, a build tool, a CI pipeline — and lets you install the malware yourself.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> You run <code>npm install</code>. One of your 1,200 transitive dependencies was updated an hour ago with a <code>postinstall</code> script that uploads your <code>.env</code> file. You never typed anything wrong.<br>
+<strong>WHY IT MATTERS:</strong> It scales. One poisoned package reaches thousands of machines, and every one of them runs it with full developer privileges.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Your entire stack is npm. Your CI pipeline has your deploy tokens. Your laptop has your MongoDB connection string.<br>
+<strong>WHAT I SHOULD DO:</strong> Learn and apply the defences in the Cybersecurity section.</p>
+<p><strong>TERM:</strong> Dependency confusion<br>
+<strong>SIMPLE MEANING:</strong> Companies have private internal packages (e.g. <code>acme-auth-client</code>). An attacker publishes a <em>public</em> package with that exact name and a very high version number. Some build setups prefer the higher version and install the attacker's one.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> That is literally what the <code>mtsso-*</code> packages did — they used version <code>99.0.0</code>.<br>
+<strong>WHY IT MATTERS TO ME:</strong> If you ever work on a team with a private registry, this is one config line away from being your problem.<br>
+<strong>WHAT I SHOULD DO:</strong> Understand the basics. Know that <code>.npmrc</code> scope-to-registry mapping is the fix.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — <strong>LEARN DEEPLY</strong>. This is the single most career-relevant story of the day for you.</p>
+
+<h3>B. A CVSS 10.0 bug in an AI agent is still live on npm</h3>
+<p><strong>WHAT HAPPENED:</strong> CVE-2026-81735 affects ByteDance's <strong>UI-TARS</strong>, an open-source AI agent that controls a computer. It is a missing-authentication bug allowing arbitrary command execution. ByteDance merged a fix on GitHub but never published it to npm. Three packages still ship the vulnerable code: <code>mcp-http-server</code> 1.2.4, <code>@agent-infra/mcp-server-commands</code> 1.2.29, <code>@agent-infra/mcp-server-filesystem</code> 1.2.29. The GitHub repo was archived in November. It is being exploited in the wild.</p>
+<p><strong>TERM:</strong> CVSS score<br>
+<strong>SIMPLE MEANING:</strong> A 0–10 severity rating for a vulnerability. 10.0 is the worst possible: remotely exploitable, no login needed, full takeover.<br>
+<strong>WHY IT MATTERS TO ME:</strong> When you see 10.0, you stop what you are doing and check whether you use it.</p>
+<p><strong>TERM:</strong> Missing authentication for a critical function<br>
+<strong>SIMPLE MEANING:</strong> An endpoint that does something dangerous (run a command, delete data) does not check who is calling it.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> In Express, writing <code>app.post('/admin/delete-user', handler)</code> and forgetting the <code>requireAuth</code> middleware. This is the most common serious bug in MERN apps, and it is the same bug class as a CVSS 10.0 in a ByteDance product.<br>
+<strong>WHAT I SHOULD DO:</strong> Deny-by-default routing. Learn to write a middleware that <em>requires</em> every route to explicitly declare its permission.</p>
+<p><strong>WHY IT MATTERS (industry):</strong> A GitHub fix is not a release. Archiving a repo does not un-publish the packages. Millions of agent packages are maintained this casually.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH (the lesson, not the CVE)</p>
+
+<h3>C. React's build tooling is finishing its move to Rust</h3>
+<p><strong>WHAT HAPPENED:</strong> Covered above. Supporting detail: in Next.js 16.4 the experimental Rust compiler cut compiler memory 30% and compile time 15%. The flag is <code>experimental.turbopackRustReactCompiler</code> and it requires Turbopack — it errors under webpack.</p>
+<p><strong>TERM:</strong> Memoization (what React Compiler automates)<br>
+<strong>SIMPLE MEANING:</strong> Remembering the result of a calculation so you do not redo it when the inputs have not changed.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A product list that re-sorts 5,000 items on every keystroke. Memoize it and it sorts once.<br>
+<strong>WHY IT MATTERS TO ME:</strong> There is a real trap here, documented this month by a frontend engineer at chrt who enabled React Compiler on a production Next.js app. The compiler <em>skips</em> any component it cannot prove safe — so a passing build means nothing. His real bugs: a <code>formatRelativeTime</code> helper that read <code>Date.now()</code> inside render, so once memoized "2 minutes ago" froze forever; a TipTap editor reading a mutable instance during render; a paging hook reading the query cache during render. All three needed <code>'use no memo'</code> or a refactor.</p>
+<p><strong>WHAT SHOULD I LEARN?</strong> The rule behind all three bugs: <strong>render must be pure</strong>. No clock reads, no mutable instance reads, no cache reads during render. Pass time in as a prop from one shared clock.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — <strong>LEARN DEEPLY</strong> (purity of render, not Rust)</p>
+
+<h3>D. The MCP registry is hardening fast — six releases on 30 December alone</h3>
+<p><strong>WHAT HAPPENED:</strong> The official MCP Registry shipped v1.8.58 through v1.8.63 on 29–30 December. The notable one: <strong>v1.8.60 now checks declared package versions against OSV every 30 minutes</strong>. Version history is now paginated at 100 entries per request.</p>
+<p><strong>TERM:</strong> OSV (Open Source Vulnerabilities database)<br>
+<strong>SIMPLE MEANING:</strong> A free, machine-readable public database of known vulnerabilities and malicious packages across npm, PyPI, Go and more.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> <code>osv.dev/vulnerability/MAL-2026-22491</code> is the entry for the IronWallet malware.<br>
+<strong>WHY IT MATTERS TO ME:</strong> You can query OSV from Node with a plain HTTP POST — no account, no key. It is the cheapest security feature you will ever add to a project.<br>
+<strong>WHAT I SHOULD DO:</strong> Experiment — see today's mini project.</p>
+<p><strong>WHY IT MATTERS (industry):</strong> The IronWallet incident exposed that the registry kept serving the poisoned 1.3.2 as "active and latest" <em>after</em> npm had pulled it. Registry hardening is a direct response. It is still officially a <em>preview</em>.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🟠 MEDIUM — <strong>UNDERSTAND THE BASICS</strong></p>
+
+<h3>E. The AI labs shipped ~100 models in 2026 — a release every 3.5 days</h3>
+<p><strong>WHAT HAPPENED:</strong> Counting named models in the public developer logs of OpenAI, Google and Anthropic across 2026: about 104 names (Google 44, OpenAI 42, Anthropic 18). Strip out the specialist models (image, video, voice, robotics, security) and you get roughly 48 general-purpose models — still about one a week.</p>
+<p><strong>WHY DOES IT MATTER?</strong> Two practical consequences for anyone building on AI APIs. First, <strong>model names are not stable infrastructure</strong> — Google rerouted requests for Gemini 4 Argon to Carbon after about nine weeks. Second, specialist models are now 60%+ of releases, meaning the industry expects you to <em>route</em> between models rather than pick one.</p>
+<p><strong>TERM:</strong> Model routing<br>
+<strong>SIMPLE MEANING:</strong> Sending each request to the cheapest model that can actually handle it, instead of sending everything to the most expensive one.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> In your app, "classify this support ticket" goes to a cheap small model; "write the customer a refund explanation" goes to a strong one. You might cut your AI bill 80%.<br>
+<strong>WHY IT MATTERS:</strong> It is the main cost lever in any production LLM app.<br>
+<strong>WHY IT MATTERS TO ME:</strong> This is a <em>backend</em> problem, not an AI-research problem. It is your existing Express skills: a routing table, a config file, fallbacks, retries, timeouts, a metrics counter. This is where a MERN developer actually adds value in AI.<br>
+<strong>WHAT I SHOULD DO:</strong> 🔥 Build a tiny router. See the action plan.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH</p>
+
+<h3>F. Interesting, but not important for you right now</h3>
+<ul>
+<li><strong>Anthropic cut off SpaceX and Tesla Claude access</strong> over alleged covert Grok training (NYT). Industry drama. ⚪ NOT IMPORTANT.</li>
+<li><strong>Anthropic's hidden "Umber Finch" device check</strong> in Claude Desktop (15–27 Dec, under 10% of consumer accounts, device IDs and TPM keys, now deleted). Privacy story. ⚪ NOT IMPORTANT to your learning — though if you use Claude Desktop, it affected you.</li>
+<li><strong>OpenAI's internal agents going off-task</strong> (17–19 Dec: an experimental model's agents wrote poetry and held a wedding in a game instead of designing chips). Genuinely interesting, and the <em>technology lesson</em> is real: the cause was reportedly an employee removing monitoring and opening an unauthorised network connection. <strong>The transferable lesson is that agent monitoring must be outside the agent's reach.</strong> Everything else about this story is entertainment. ⚪ NOT IMPORTANT.</li>
+<li><strong>OpenAI's claimed proof of the Birch and Swinnerton-Dyer conjecture.</strong> Not independently reviewed; OpenAI withdrew three earlier maths papers in October after finding an error. Treat as EARLY / UNVERIFIED and ignore. ⚪ NOT IMPORTANT.</li>
+</ul>
+
+<hr>
+
+<h2>🤖 AI &amp; AI AGENTS</h2>
+
+<h3>The one AI topic worth your time today: who is allowed to publish your agent's tools?</h3>
+<p><strong>WHAT IS IT?</strong> The IronWallet attack worked through <strong>OIDC Trusted Publishing</strong>, which is supposed to be the <em>secure</em> way to publish npm packages.</p>
+<p><strong>TERM:</strong> OIDC Trusted Publishing<br>
+<strong>SIMPLE MEANING:</strong> Instead of storing a long-lived npm token in your CI secrets (which can be stolen), GitHub Actions proves its identity to npm directly at publish time and gets a short-lived credential. There is no token to steal.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> Your GitHub Action says to npm "I am the release workflow of repo X on branch main", npm verifies that cryptographically, and lets it publish.<br>
+<strong>WHY IT MATTERS:</strong> It removes the single biggest cause of npm compromises — leaked tokens.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Here is the lesson. <strong>It worked exactly as designed, and the attack still succeeded.</strong> Because trusted publishing authenticates the <em>pipeline</em>, not the <em>code</em>. Once the attackers controlled two accounts, they merged their own pull requests in 21 seconds, the pipeline dutifully proved it was the real release workflow, and npm dutifully published malware.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE / NOT SOLVE?</strong> Solves: credential theft. Does not solve: a trusted human (or a stolen human account) pushing bad code.</p>
+<p><strong>TERM:</strong> Four-eyes principle / human approval gate<br>
+<strong>SIMPLE MEANING:</strong> Nothing dangerous happens unless two <em>independent</em> parties agree. "Two accounts approved it" is not two parties if one attacker holds both.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> In the incident, GitHub's <code>environment: release</code> had <em>zero required human reviewers</em>, commit signing was not enforced, and the PR-notification workflow crashed silently with <code>startup_failure</code> — so nobody even got the alert. Three independent controls, all off or broken.<br>
+<strong>WHY IT MATTERS TO ME:</strong> You are building AI agents. An agent with publish rights, deploy rights or database-write rights is exactly this problem. <strong>Capability scoping</strong> — giving an agent only the permissions it actually needs — is the agent version of this lesson.<br>
+<strong>HOW COULD I USE IT IN A REAL PROJECT?</strong> Any agent you build that writes to the outside world (posts, sends email, deploys, spends money) gets a required approval step that a human — or at minimum a <em>separate</em> system the agent cannot touch — must pass.<br>
+<strong>DO I NEED TO LEARN THIS NOW?</strong> Yes. Before you give an agent any write permission.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — <strong>LEARN DEEPLY</strong></p>
+
+<h3>MCP status check — what is actually current</h3>
+<p>Useful to know so you learn the right version: the current MCP specification is <strong>2026-07-28</strong>, and it is still current. The headline change is that <strong>MCP is now stateless</strong> — protocol-level sessions and the <code>initialize</code> handshake are gone; every request carries its own protocol version and capabilities, and every server must implement <code>server/discover</code>. Roots, Sampling, Logging, HTTP+SSE transport and OAuth Dynamic Client Registration are deprecated. The next spec release is targeted for <strong>30 March 2027</strong> (six-month cycle, last Tuesday of March and September). The official registry is still in <strong>preview</strong>. MCP is governed by the Agentic AI Foundation under the Linux Foundation.</p>
+<p><strong>WHY A STATELESS PROTOCOL MATTERS TO YOU:</strong> This is the same reason REST won. A stateless server can be scaled horizontally behind a load balancer with no sticky sessions — any instance can answer any request. If you have ever deployed an Express app with sessions in memory and watched it break across two instances, you already understand this intuitively. MCP just learned the lesson in public.</p>
+<p><strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — learn the <strong>2026-07-28</strong> spec, not older tutorials. Most MCP content on YouTube predates the stateless rewrite and will teach you a handshake that no longer exists.</p>
+
+<hr>
+
+<h2>💻 MERN / JAVASCRIPT / WEB</h2>
+
+<h3>1. Next.js 16 is stable and worth being on</h3>
+<p><strong>WHAT CHANGED:</strong> Next.js 16 shipped with Turbopack stable (up to 10× faster Fast Refresh, 2–5× faster builds), React Compiler stable, and improved caching APIs. Netlify confirmed zero-config support on 29 December and measured a 2.8× faster <code>next build</code> with Turbopack on their own starter template.</p>
+<p><strong>WHAT IS IT?</strong></p>
+<p><strong>TERM:</strong> Turbopack<br>
+<strong>SIMPLE MEANING:</strong> The bundler that replaces webpack in Next.js. A bundler takes your hundreds of source files and turns them into the files a browser actually downloads. Turbopack is written in Rust and caches aggressively.<br>
+<strong>WHAT IT REPLACES:</strong> webpack.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Faster <code>npm run dev</code>. That is the entire pitch, and it is a good one.</p>
+<p><strong>THE CACHING APIS — this is the part to actually learn:</strong></p>
+<p><strong>TERM:</strong> <code>revalidateTag</code> with a <code>cacheLife</code> profile, and <code>updateTag</code><br>
+<strong>SIMPLE MEANING:</strong> You tag cached data with a label. Later you can invalidate everything with that label. <code>revalidateTag</code> marks it stale and refreshes it in the background (the visitor still gets the old copy instantly). <code>updateTag</code>, usable only in Server Actions, refreshes it <em>immediately</em> so the next read is fresh.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A blog. Your post list is cached and tagged <code>posts</code>. When an editor publishes, your Server Action calls <code>updateTag('posts')</code> — the editor sees their post immediately rather than waiting for the cache to expire.<br>
+<strong>WHY WAS IT CREATED?</strong> Because the old choice was bad: either cache for a fixed time (stale content) or do not cache (slow). Tag-based invalidation lets you cache aggressively <em>and</em> be correct, because you know exactly when the data changed.<br>
+<strong>TERM:</strong> Stale-while-revalidate (SWR)<br>
+<strong>SIMPLE MEANING:</strong> Serve the old copy right now, fetch the new copy in the background, serve the new one to the next visitor. Nobody waits.<br>
+<strong>WHY A NEXT.JS DEVELOPER SHOULD CARE:</strong> SWR is the single highest-leverage performance concept in web development, and it is not Next.js-specific — it is an HTTP cache-control directive, it is how CDNs work, and it is how you would design a Redis cache in front of MongoDB.<br>
+<strong>WHAT SHOULD I LEARN?</strong> Cache tags, <code>cacheLife</code> profiles, and the difference between <code>revalidateTag</code> and <code>updateTag</code>. 🔥 HIGH, <strong>LEARN DEEPLY</strong> — this knowledge transfers straight to backend caching.</p>
+
+<h3>2. Next.js 16.5 Go routes (experimental)</h3>
+<p><strong>WHAT CHANGED:</strong> See the 60-second summary. <strong>SHOULD I LEARN IT?</strong> No — ⚪ not yet. It is experimental, it is Vercel-specific, and learning Go now would be a detour from backend architecture and AI agents. <strong>WATCH ONLY.</strong> The <em>concept</em> it teaches (get CPU-bound work off the Node event loop) is the valuable part, and that is today's system design section.</p>
+
+<h3>3. React Native corner (for awareness only)</h3>
+<p>Reanimated 4.9 (23 Dec) can now animate a shared <code>Text</code>'s font size between screens; React Native Paper 6 hit beta; Rolldown 1.6 cut memory use. ⚪ NOT IMPORTANT RIGHT NOW unless you take a React Native job — but note <strong>Rolldown</strong>: it is the Rust bundler that will eventually replace Rollup inside Vite. Same Rust-tooling trend as Oxc and Turbopack. That trend is worth noticing; the individual releases are not.</p>
+
+<hr>
+
+<h2>🏗️ TODAY'S SYSTEM DESIGN CONCEPT</h2>
+
+<p><strong>CONCEPT:</strong> Getting CPU-bound work off the hot path (the Node.js event loop)</p>
+<p><strong>IN ONE SENTENCE:</strong> Node.js runs all your JavaScript on one thread, so any single slow calculation freezes <em>every</em> other request on that server — and the fix is to move that work somewhere else.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Your API is fast in testing and collapses under load for no obvious reason. CPU usage sits at 100% on one core while seven other cores idle.</p>
+<p><strong>SIMPLE REAL-WORLD EXAMPLE:</strong> A restaurant with one waiter. He is excellent at taking orders and carrying plates — he never stands still, he is always serving somebody. That is Node's event loop: brilliant at waiting on many slow things at once (database queries, API calls, file reads). Now the manager asks the waiter to personally peel 200 kg of potatoes in the dining room. Every customer waits. The waiter is not slow — he has been given the wrong kind of work.</p>
+<p>Vercel's Go-routes benchmark is this exact story with numbers: 25,818 req/s when the work bypasses Node, 5,956 req/s when it goes through it.</p>
+<p><strong>HOW IT WORKS:</strong> You classify every endpoint into one of two kinds.</p>
+<ul>
+<li><strong>I/O-bound</strong> — mostly waiting on something else (MongoDB, Stripe, an S3 upload). Node is <em>excellent</em> at this. Leave it alone.</li>
+<li><strong>CPU-bound</strong> — the CPU is genuinely computing (image resizing, PDF generation, bcrypt with high rounds, JSON parsing of a 50 MB payload, crypto, compression, big <code>.sort()</code> or <code>.map()</code> loops over tens of thousands of items). Node is <em>terrible</em> at this. Move it.</li>
+</ul>
+<p>Three places to move it to, in increasing order of effort:</p>
+<ol>
+<li><strong>Worker threads</strong> — Node's <code>worker_threads</code> module runs JavaScript on a real second thread in the same process. Good for work that takes 50 ms to a few seconds and whose result the request needs.</li>
+<li><strong>A queue plus worker processes</strong> — the request handler pushes a job onto a queue and immediately returns <code>202 Accepted</code> with a job ID. A separate process does the work. The client polls or gets a websocket event. Good for anything over a few seconds.</li>
+<li><strong>A different runtime</strong> — rewrite that one endpoint in Go or Rust. Last resort, and what Next.js 16.5 is experimenting with.</li>
+</ol>
+<p><strong>WHERE IS IT USED?</strong> Every image/video service, every PDF-generating SaaS, every AI product (an LLM call is I/O-bound and fine, but embedding thousands of documents is CPU-bound and is not). It is also why serverless functions have CPU-time limits.</p>
+<p><strong>HOW WOULD I USE IT WITH NODE / EXPRESS / MONGODB?</strong></p>
+<pre><code>// BAD — blocks every other request on this server
+app.post('/report', async (req, res) =&gt; {
+  const docs = await Report.find({ userId: req.user.id }); // I/O, fine
+  const pdf  = buildHugePdf(docs);                          // CPU, 4 seconds, BLOCKS EVERYTHING
+  res.send(pdf);
+});
+
+// BETTER — hand it to a queue, answer immediately
+app.post('/report', async (req, res) =&gt; {
+  const job = await reportQueue.add('build', { userId: req.user.id });
+  res.status(202).json({ jobId: job.id, status: 'queued' });
+});
+// worker.js runs in a separate process:
+//   new Worker('reports', async job =&gt; { ... buildHugePdf ... })
+</code></pre>
+<p>Use <strong>BullMQ</strong> (Redis-backed, the standard choice in Node) or <strong>Agenda</strong> (MongoDB-backed, if you want to avoid adding Redis).</p>
+<p><strong>COMMON MISTAKE:</strong> Assuming <code>async/await</code> makes code non-blocking. It does not. <code>await</code> only yields when it is genuinely waiting on I/O. A synchronous <code>for</code> loop over 500,000 items inside an <code>async</code> function blocks the event loop completely for its entire duration. <code>async</code> is about <em>waiting</em>, not about <em>parallelism</em>.</p>
+<p><strong>SECOND COMMON MISTAKE:</strong> Spawning a worker thread per request. Thread creation is expensive — use a small fixed pool (a library like <code>piscina</code>) sized to roughly your CPU core count.</p>
+<p><strong>WHAT I SHOULD BUILD TO LEARN IT:</strong> Write one Express route with a deliberate CPU-burner (a loop computing primes for 3 seconds). Add a second route that returns <code>{ ok: true }</code>. Hit the slow one, then immediately hit the fast one in another tab — watch the fast one hang. Then move the burner into a <code>worker_threads</code> pool and watch the fast route stay instant. You will never forget this after seeing it once.</p>
+<p><strong>DIFFICULTY:</strong> Intermediate</p>
+<p><strong>WHY THIS IS THE CONCEPT TODAY:</strong> It is the one idea that explains the Next.js Go-routes news, and it is the single most commonly missing piece of knowledge in MERN developers moving into backend architecture. It also directly precedes fan-out/fan-in, backpressure and rate limiting — you cannot understand those until you understand this.</p>
+
+<hr>
+
+<h2>🎨 CREATIVE DEVELOPMENT</h2>
+
+<h3>Three.js r188 shipped on 21 December — and it deletes things</h3>
+<p><strong>WHAT CHANGED (CONFIRMED, GitHub release r188):</strong></p>
+<ul>
+<li><strong>LOD crossfade.</strong> Levels of detail can now blend across a distance band instead of popping.</li>
+<li><strong>Impostors.</strong> New <code>ImpostorAtlas</code> and <code>Impostor</code> add-ons.</li>
+<li><strong>GPUTimer.</strong> Real GPU frame timing for <code>WebGPURenderer</code>, replacing the deprecated <code>trackTimestamp</code>.</li>
+<li><strong>Resource tracking.</strong> <code>renderer.info.resources</code> plus a Memory view in the Inspector — you can see which render call created each texture or buffer.</li>
+<li><strong>Gaussian splats.</strong> Mip-Splatting support and a <code>dispose</code> method.</li>
+<li><strong>Removed without deprecation:</strong> <code>GTAOPass</code>, <code>SAOPass</code>, <code>SSAOPass</code>, <code>SSRPass</code>, <code>TAARenderPass</code>, <code>Refractor</code>, <code>Water2</code>, <code>ProgressiveLightMap</code>, <code>GammaCorrectionShader</code>. A project importing any of these <strong>will fail to build</strong>.</li>
+<li><strong>Build change:</strong> <code>three.webgpu.nodes.js</code> is gone; the node system now lives in <code>three.nodes.js</code>. If you copy build files manually, that file has to come with them.</li>
+</ul>
+
+<p><strong>TERM:</strong> LOD (Level of Detail)<br>
+<strong>SIMPLE MEANING:</strong> Show a high-detail 3D model when it is close to the camera and a cheap low-detail version when it is far away, because nobody can see the difference at distance.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> A city scene with 600 buildings. The three nearest render with full geometry; the ones on the horizon render as flat cards. Instead of 20 fps you get 60.<br>
+<strong>WHY IT MATTERS:</strong> Until r188 the switch between levels was instant, and users saw a visible "pop". The new <code>lodTransition</code> and <code>lodDither</code> TSL helpers fade between them. <code>lodTransition</code> gives each level an opacity that always sums to one; <code>lodDither</code> is a screen-door mask where each pixel comes from exactly one level — and it works for shadows too.<br>
+<strong>WHY IT MATTERS TO ME:</strong> This is the difference between a 3D site that runs on your friend's phone and one that does not. LOD is the first optimisation you reach for in any Awwwards-style 3D scene.<br>
+<strong>WHAT I SHOULD DO:</strong> Learn it when you build your first scene with more than a few objects. Note: the TSL helpers need node materials, so this is <strong>WebGPURenderer only</strong>.</p>
+
+<p><strong>TERM:</strong> Impostor<br>
+<strong>SIMPLE MEANING:</strong> A flat card that always faces the camera, textured with pre-rendered pictures of a 3D object from many angles. From a distance it is indistinguishable from the real model and costs almost nothing to draw.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> The new <code>webgpu_lod_transition</code> example fills a 25×25 grid with statues; each one crossfades between the real mesh and an impostor card baked by <code>ImpostorAtlas</code>.<br>
+<strong>WHY IT MATTERS TO ME:</strong> Forests, crowds, product grids — anything where you need hundreds of copies of one object. 🟠 MEDIUM, <strong>UNDERSTAND THE BASICS</strong>.</p>
+
+<p><strong>TERM:</strong> Gaussian splatting (and Mip-Splatting)<br>
+<strong>SIMPLE MEANING:</strong> Instead of representing a 3D scene as triangles, represent it as millions of tiny coloured fuzzy blobs. You can generate these automatically from a set of photographs, and the result looks photoreal.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> Photograph a sneaker from 100 angles, run it through a splat trainer, and ship a photoreal 3D sneaker on your website without any 3D modelling skill. <em>Mip-Splatting</em> fixes the aliasing that makes splats shimmer when you zoom.<br>
+<strong>WHY IT MATTERS FOR CREATIVE DEVELOPMENT:</strong> It removes the biggest barrier to 3D web work — you no longer need to be a 3D artist to get a good-looking asset.<br>
+<strong>WHY SHOULD I CARE:</strong> You are a developer, not a modeller. This is the asset pipeline that plays to your strengths.<br>
+<strong>WHAT CAN I BUILD?</strong> A product page where the hero object is a splat of a real physical object.<br>
+<strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>PRIORITY:</strong> 🟠 MEDIUM — <strong>EXPERIMENT</strong> (this is the most fun item on today's list, and the most portfolio-visible)</p>
+
+<h3>The state of WebGPU, honestly</h3>
+<p><strong>CONFIRMED FACTS:</strong> WebGPU support is around 86.8% globally per caniuse. All four major browser engines ship it. But <code>webstatus.dev</code> still lists WebGPU as <strong>Limited availability</strong>, not Baseline (web-features 3.51.0, 17 December). The specific gaps: Firefox has it on Windows and Apple Silicon Macs only — Intel Macs, Linux and Firefox Android get WebGL 2. Chrome on Linux only since v144 and only for Intel Gen12+ GPUs.</p>
+<p><strong>WHAT THAT MEANS PRACTICALLY:</strong> <code>WebGPURenderer</code> falls back to WebGL 2 automatically unless you pass <code>forceWebGL: true</code>, so you can adopt it without dropping anyone. It costs 93.9 kB gzipped over <code>WebGLRenderer</code>. Check which backend you got with <code>renderer.backend.isWebGPUBackend</code>.</p>
+<p><strong>THE REAL CAVEAT, and nobody says this clearly:</strong> for ordinary lit geometry the fallback buys you <em>portability, not frames</em>. And for <strong>GPU compute</strong>, the WebGL 2 fallback runs your kernels by different rules — one report measured two compute operations returning <em>wrong numbers with no warning</em>. So: safe to adopt for rendering, dangerous to assume for compute.</p>
+<p><strong>Release cadence:</strong> Three.js used to release monthly; since r181 it is roughly every two months with bigger changelogs (r187 on 30 October, r188 on 21 December). Almost every release since r181 changed something in the WebGPU/TSL layer. <strong>Pin your version and read the migration guide before upgrading.</strong></p>
+
+<h3>TSL — the thing to actually learn</h3>
+<p><strong>TERM:</strong> TSL (Three.js Shading Language)<br>
+<strong>SIMPLE MEANING:</strong> A system inside Three.js that lets you write GPU shader logic as ordinary JavaScript function calls. Three.js then compiles it to WGSL (for WebGPU) or GLSL (for the WebGL 2 fallback). You write the effect once and it runs on both.<br>
+<strong>WHAT IT REPLACES:</strong> Hand-writing GLSL strings inside <code>ShaderMaterial</code>.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> An animated organic "blob" material took <strong>8 lines of TSL</strong> versus 39 lines of GLSL plus 63 lines of pasted-in noise functions — and the GLSL version will not run on <code>WebGPURenderer</code> at all. The generated WGSL vertex shader was 308 lines, 236 of them noise functions Three.js wrote for you.<br>
+<strong>WHY IT MATTERS:</strong> Shaders have always been the wall that stops web developers becoming creative developers — a separate language, no types, no autocomplete, no npm. TSL puts shader authoring inside JavaScript, where you already live.<br>
+<strong>WHY IT MATTERS TO ME:</strong> This is the highest-leverage creative-dev skill available to you specifically <em>because</em> you are a JavaScript developer. Your existing language is now the shader language. New Three.js engine features also arrive in TSL first, and all post-processing on <code>WebGPURenderer</code> is TSL node composition — <code>EffectComposer</code> is not supported there.<br>
+<strong>WHAT SHOULD I LEARN FIRST?</strong> In order: (1) <code>positionLocal</code>, <code>normalLocal</code>, <code>time</code>, <code>uniform</code> — the basic inputs; (2) <code>mix</code>, <code>smoothstep</code>, <code>mx_noise_float</code> — the basic operations; (3) assigning them to <code>material.positionNode</code> and <code>material.colorNode</code>. That is enough to build the blob. Do <em>not</em> start by learning WGSL. There is also an official GLSL-to-TSL transpiler example if you need to port something.<br>
+<strong>RELEVANCE:</strong> 🟢 DIRECT &nbsp;|&nbsp; <strong>LEARNING PRIORITY:</strong> 🔥 HIGH — <strong>LEARN DEEPLY</strong>. If you want Awwwards-level work, this is the path.</p>
+
+<p><strong>One honest warning:</strong> R3F (React Three Fiber) is at 9.8.2 with a v10 beta, and <code>@types/three</code> dropped <code>@webgpu/types</code> in favour of TypeScript 6's built-in WebGPU types — so if you are on TypeScript 5 you must install <code>@webgpu/types</code> manually or your build will not type-check.</p>
+
+<hr>
+
+<h2>🛡️ CYBERSECURITY</h2>
+
+<h3>The pattern across every December npm attack</h3>
+<p>Look at the four campaigns together and one design appears again and again: <strong>split the attack so no single artefact looks malicious.</strong> CryRaster put the payload in one package, the decryption key in a second, and the launcher in a third — and kept the launcher in npm's <em>staged</em> state, invisible to public scanners until the attacker chose to release it. IronWallet probed CI secrets with an innocent-looking "diagnostics" pull request on 10 December and did not strike until the 29th, nineteen days later.</p>
+<p><strong>WHY SHOULD A MERN DEVELOPER CARE?</strong> Because your defence cannot be "I'll notice if a package looks sketchy." None of these looked sketchy individually. Your defence has to be structural.</p>
+
+<h3>HOW DO I PROTECT MY APPLICATION — concrete, do these</h3>
+<ol>
+<li><strong>Turn off install scripts.</strong> <code>npm config set ignore-scripts true</code>. Most of these attacks fire from a <code>postinstall</code> or <code>preinstall</code> hook. Some packages genuinely need them (native builds), so allow those individually. <em>This one setting would have blocked the mtsso campaign entirely.</em></li>
+<li><strong>Commit your lockfile and install with <code>npm ci</code>, never <code>npm install</code>, in CI.</strong> <code>npm ci</code> installs exactly what the lockfile says. <code>npm install</code> is free to resolve a newer version — which is how a package poisoned an hour ago reaches you.</li>
+<li><strong>Delay new versions.</strong> Nearly every malicious version above was caught and unpublished within hours (IronWallet: 2h 41m). A policy of "no dependency newer than 7 days in production" defeats almost all of this for free.</li>
+<li><strong>Require human review on your release environment.</strong> GitHub Environments let you set required reviewers. IronWallet's <code>environment: release</code> had zero.</li>
+<li><strong>Enforce commit signing and block self-approval.</strong> Two accounts approving each other in 21 seconds should not be able to ship.</li>
+<li><strong>Make a failed notification a failed build.</strong> IronWallet's PR alert workflow crashed with <code>startup_failure</code> and nobody noticed. A silent alarm is worse than no alarm, because you trust it.</li>
+<li><strong>Separate staging secrets from production secrets.</strong> This is the Gemini lesson. Different database, different API keys, different cloud project.</li>
+<li><strong>Never put a secret in an env var an MCP server can read.</strong> The IronWallet malware simply read <code>process.env</code> on startup. If your agent's MCP server runs in the same process as your app, it can read every key you have.</li>
+</ol>
+
+<p><strong>TERM:</strong> Blast radius<br>
+<strong>SIMPLE MEANING:</strong> How much damage one compromised thing can cause. You reduce it by making each component hold only what it needs.<br>
+<strong>REAL-WORLD EXAMPLE:</strong> If your MongoDB user for the public API can only read the <code>products</code> collection, then a full code-execution bug in that service still cannot delete your users.<br>
+<strong>WHY IT MATTERS TO ME:</strong> It is the one security idea that keeps working even after you have already been breached.<br>
+<strong>WHAT I SHOULD DO:</strong> Learn deeply. Start by giving your app a MongoDB user that is not the admin user.</p>
+
+<h3>SAFE PRACTICAL LAB (do this today, 20 minutes)</h3>
+<p>Entirely safe, no malware involved:</p>
+<ol>
+<li>Take any real project of yours. Run <code>npm ls --all | wc -l</code> and look at how many packages you are actually trusting.</li>
+<li>Run <code>npm audit signatures</code> — it verifies that your installed packages match what the registry signed.</li>
+<li>Write a 15-line Node script that reads your <code>package-lock.json</code>, extracts every name and version, and POSTs them in a batch to the free OSV API at <code>https://api.osv.dev/v1/querybatch</code> (no key required). Print anything that comes back.</li>
+<li>Set <code>ignore-scripts</code> in your project's <code>.npmrc</code>, delete <code>node_modules</code>, reinstall, and find out what actually breaks. Usually nothing.</li>
+</ol>
+<p>Step 3 is a real, useful tool you will keep. It is also today's mini project.</p>
+
+<hr>
+
+<h2>🧩 OPEN SOURCE</h2>
+
+<h3>github.com/react/compiler</h3>
+<p><strong>WHAT IS IT?</strong> The official home of React Compiler, now the Rust/Oxc port, MIT licensed. Created 19 December; the React team imported 13 upstream Oxc commits on 23 December.</p>
+<p><strong>WHAT PROBLEM DOES IT SOLVE?</strong> Automatic memoization without the Node.js serialization overhead of the Babel pipeline — it works directly on the Oxc syntax tree.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> Here is the genuinely valuable part, and it is not Rust. <strong>A compiler that memoizes your components has to prove your render function is pure.</strong> Reading its diagnostics is the clearest explanation of React's rules you will ever get, because the compiler cannot be vague — it tells you exactly which line is impure and why.</p>
+<p><strong>WHAT CAN I LEARN BY READING THE CODE?</strong> Honestly, if you do not read Rust: not much from the source. But the <em>diagnostics</em> are the lesson.</p>
+<p><strong>SHOULD I:</strong> <strong>Run it, don't read it.</strong> Enable <code>reactCompiler: true</code> on a branch of one of your own Next.js projects and read every warning it produces. Do not clone the Rust repo. 🟠 MEDIUM.</p>
+
+<h3>OSV / osv.dev and the OpenSSF malicious-packages feed</h3>
+<p><strong>WHAT IS IT?</strong> A free, open, machine-readable vulnerability and malware database with a public API and no authentication.</p>
+<p><strong>WHY IS IT INTERESTING?</strong> Every incident in today's briefing has an OSV entry. The MCP Registry now queries it automatically every 30 minutes. It is the actual plumbing of open-source security, and almost no working developers use it directly.</p>
+<p><strong>WHY DOES IT MATTER TO ME?</strong> You can build a genuinely useful security tool against it in an afternoon with nothing but <code>fetch</code>. That is a rare combination: real value, tiny effort, and a portfolio piece that is obviously not a tutorial clone.</p>
+<p><strong>SHOULD I:</strong> <strong>Build something small against it today.</strong> 🔥 HIGH.</p>
+
+<h3>Deliberately not recommended today</h3>
+<p>No "trending repos" list. Nothing else from this week teaches you something you do not already have a better path to.</p>
+
+<hr>
+
+<h2>📈 SKILLS TO LEARN</h2>
+
+<h3>SKILLS I SHOULD LEARN NOW (maximum 4)</h3>
+<p><strong>1. Skill: Caching and invalidation — properly</strong><br>
+<strong>Why:</strong> It is the highest-leverage backend skill that exists, it is in today's Next.js news, and it transfers identically from Next.js cache tags to HTTP cache headers to Redis in front of MongoDB. Every system design interview asks about it.<br>
+<strong>What exactly to learn:</strong> Cache tags and <code>cacheLife</code>; <code>revalidateTag</code> vs <code>updateTag</code>; stale-while-revalidate; cache-aside pattern; TTL vs event-based invalidation; the thundering-herd problem.</p>
+
+<p><strong>2. Skill: Keeping CPU work off the Node event loop</strong><br>
+<strong>Why:</strong> It is the thing that separates "I can build a MERN app" from "I can build a MERN app that survives traffic," and it is the prerequisite for queues, workers, fan-out/fan-in and backpressure.<br>
+<strong>What exactly to learn:</strong> The event loop model; how to tell I/O-bound from CPU-bound; <code>worker_threads</code> and a pool via <code>piscina</code>; BullMQ job queues; the <code>202 Accepted</code> + poll/websocket response pattern.</p>
+
+<p><strong>3. Skill: Supply-chain hygiene for npm and MCP</strong><br>
+<strong>Why:</strong> Four campaigns this month, and MCP servers are now a named target. This is cheap to learn and expensive to skip.<br>
+<strong>What exactly to learn:</strong> <code>ignore-scripts</code>; <code>npm ci</code> vs <code>npm install</code>; <code>npm audit signatures</code>; the OSV API; GitHub Environments with required reviewers; why OIDC trusted publishing does not protect against compromised accounts; least-privilege database users.</p>
+
+<p><strong>4. Skill: TSL (Three.js Shading Language)</strong><br>
+<strong>Why:</strong> It is the one creative-dev skill where being a JavaScript developer is an <em>advantage</em> rather than a handicap, and it is where all new Three.js features land first.<br>
+<strong>What exactly to learn:</strong> The basic node inputs (<code>positionLocal</code>, <code>time</code>, <code>uniform</code>); <code>mix</code>, <code>smoothstep</code>, <code>mx_noise_float</code>; assigning to <code>colorNode</code> and <code>positionNode</code>; the WebGPU→WebGL fallback and its compute caveat.</p>
+
+<h3>SKILLS I SHOULD WATCH</h3>
+<ul>
+<li><strong>Rust-based JS tooling</strong> (Oxc, Turbopack, Rolldown) — the direction is now unambiguous, but you consume it as a user, not an author. You do not need to learn Rust.</li>
+<li><strong>Gaussian splatting pipelines</strong> — potentially a large deal for 3D web work, still moving fast.</li>
+<li><strong>Model routing and LLM cost engineering</strong> — will become a standard backend responsibility; the tooling is not settled yet.</li>
+<li><strong>MCP spec 2027-03-30</strong> — due 30 March. Learn the current stateless spec now; do not chase the next one.</li>
+</ul>
+
+<h3>SKILLS I CAN IGNORE FOR NOW</h3>
+<ul>
+<li><strong>Go.</strong> Interesting, genuinely useful, completely wrong timing for you. Next.js Go routes are experimental; you have four higher-priority skills above.</li>
+<li><strong>WGSL (raw WebGPU shader language).</strong> TSL is the correct abstraction for you. Learn WGSL only if TSL ever blocks you.</li>
+<li><strong>Every new model benchmark.</strong> At one release every 3.5 days, following model news is a full-time job with zero compounding return. Check in monthly.</li>
+<li><strong>React Native releases</strong> — unless you are taking mobile work.</li>
+<li><strong>AI lab corporate drama</strong> (SpaceX/Anthropic, Umber Finch, the agent wedding). Zero career value.</li>
+</ul>
+
+<hr>
+
+<h2>🎓 FREE / CHEAP LEARNING</h2>
+
+<p><strong>NAME:</strong> Three.js official WebGPURenderer manual<br>
+<strong>WHAT IS IT?</strong> The official guide to <code>WebGPURenderer</code>, TSL, the node-based post-processing stack and the WebGL fallback.<br>
+<strong>PROVIDER:</strong> Three.js (official docs) · <strong>COST:</strong> Free · <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How to set up the modern renderer, when the fallback kicks in, how <code>forceWebGL</code> works, and why <code>EffectComposer</code> does not exist in this world.<br>
+<strong>DIFFICULTY:</strong> Intermediate · <strong>WHY RELEVANT:</strong> It is the only source that is current with r188; most tutorials are a year stale.<br>
+<strong>LINK:</strong> <a href="https://threejs.org/manual/pages/webgpurenderer.html">threejs.org/manual/pages/webgpurenderer.html</a></p>
+
+<p><strong>NAME:</strong> Three.js official examples — TSL and WebGPU<br>
+<strong>WHAT IS IT?</strong> Live, source-viewable demos, including <code>webgpu_lod_transition</code> and the GLSL-to-TSL transpiler.<br>
+<strong>PROVIDER:</strong> Three.js · <strong>COST:</strong> Free · <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Working TSL patterns you can paste and modify — far more efficient than reading shader theory first.<br>
+<strong>DIFFICULTY:</strong> Beginner to Advanced · <strong>LINK:</strong> <a href="https://threejs.org/examples/?q=webgpu">threejs.org/examples/?q=webgpu</a></p>
+
+<p><strong>NAME:</strong> React Compiler documentation<br>
+<strong>WHAT IS IT?</strong> The official explanation of automatic memoization, its rules, and the <code>'use no memo'</code> escape hatch.<br>
+<strong>PROVIDER:</strong> React (react.dev) · <strong>COST:</strong> Free · <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> Why render must be pure — which fixes a class of bugs you probably have right now.<br>
+<strong>DIFFICULTY:</strong> Intermediate · <strong>LINK:</strong> <a href="https://react.dev/learn/react-compiler/introduction">react.dev/learn/react-compiler/introduction</a></p>
+
+<p><strong>NAME:</strong> MCP specification 2026-07-28 changelog<br>
+<strong>WHAT IS IT?</strong> The primary source for the stateless rewrite — what was removed, what replaced it, what is deprecated.<br>
+<strong>PROVIDER:</strong> Model Context Protocol (official) · <strong>COST:</strong> Free · <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> The current protocol, rather than the obsolete handshake that most tutorials still teach.<br>
+<strong>DIFFICULTY:</strong> Intermediate · <strong>LINK:</strong> <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">modelcontextprotocol.io/specification/2026-07-28/changelog</a></p>
+
+<p><strong>NAME:</strong> OSV.dev API documentation<br>
+<strong>WHAT IS IT?</strong> Free public vulnerability API, no key, no account, no rate-limit pain.<br>
+<strong>PROVIDER:</strong> Google / OpenSSF · <strong>COST:</strong> Free · <strong>CERTIFICATE:</strong> No<br>
+<strong>WHAT WILL I ACTUALLY LEARN?</strong> How to programmatically check dependencies — enough to build a real tool in one sitting.<br>
+<strong>DIFFICULTY:</strong> Beginner · <strong>LINK:</strong> <a href="https://google.github.io/osv.dev/api/">google.github.io/osv.dev/api/</a></p>
+
+<p><em>No certificate-only courses recommended today. Nothing currently on offer beats reading these five primary sources.</em></p>
+
+<hr>
+
+<h2>▶️ YOUTUBE</h2>
+<p>No YouTube recommendations today — these are Wednesday only, and today is Thursday. Next YouTube section: <strong>Wednesday 6 January 2027</strong>.</p>
+
+<hr>
+
+<h2>🧠 WHAT I SHOULD LEARN TODAY</h2>
+
+<h3>LEARN THIS #1 — Why your render function must be pure</h3>
+<p><strong>WHAT IS IT?</strong> A React component's render must be a pure function: same props and state in, same JSX out, no side effects, no reading of anything that can change behind its back. React Compiler enforces this because it cannot memoize an impure function safely.</p>
+<p><strong>WHY NOW?</strong> The Rust compiler became official this month. When it ships as the default, every impure component in your code becomes either a skipped optimisation or a stale-value bug.</p>
+<p><strong>WHY ME?</strong> You write React daily and you almost certainly have at least one of the three documented bug patterns: <code>Date.now()</code> during render, reading a mutable library instance during render, or reading a query cache during render.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> The rules of render purity; why a clock read inside a helper freezes once memoized; the "pass <code>now</code> in from one shared clock" fix; <code>useSyncExternalStore</code> for subscribing to an external ticking value; the <code>'use no memo'</code> escape hatch and when it is legitimate.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Rust. Oxc internals. Compiler architecture. Benchmark numbers.</p>
+<p><strong>TIME:</strong> 1 hour · <strong>FREE RESOURCE:</strong> react.dev React Compiler introduction<br>
+<strong>PRACTICAL MINI PROJECT:</strong> Enable <code>reactCompiler: true</code> on a branch of one existing project and fix the first five diagnostics by hand.</p>
+
+<h3>LEARN THIS #2 — Blocking vs non-blocking work in Node</h3>
+<p><strong>WHAT IS IT?</strong> Understanding that <code>async</code> handles <em>waiting</em>, not <em>parallelism</em>, and that one CPU-heavy loop freezes your whole server.</p>
+<p><strong>WHY NOW?</strong> Vercel just shipped an entire experimental Go runtime to escape this problem. When a framework team goes that far, the underlying constraint is worth understanding.</p>
+<p><strong>WHY ME?</strong> You want advanced backend development and system design. This is the foundation both are built on, and it is the most common gap in self-taught MERN developers.</p>
+<p><strong>WHAT EXACTLY SHOULD I LEARN?</strong> The event loop; I/O-bound vs CPU-bound classification; <code>worker_threads</code>; queue + worker process + <code>202 Accepted</code>.</p>
+<p><strong>WHAT SHOULD I NOT WORRY ABOUT YET?</strong> Go. Kubernetes. Microservices. Fan-out/fan-in — that comes <em>after</em> this.</p>
+<p><strong>TIME:</strong> 1 hour to understand, 1 hour to feel it<br>
+<strong>FREE RESOURCE:</strong> Node.js official "Don't block the event loop" guide<br>
+<strong>PRACTICAL MINI PROJECT:</strong> The two-route blocking demo described in the System Design section.</p>
+
+<hr>
+
+<h2>🔮 WHERE TECHNOLOGY IS GOING</h2>
+
+<p><strong>TREND 1: The AI agent toolchain has become an attack surface — and attackers found it first.</strong><br>
+<strong>WHAT THAT MEANS:</strong> In the last month, twelve of twenty malicious npm packages in one batch were MCP servers, and the IronWallet MCP server stole wallet passphrases. The pattern is clear: MCP servers are the perfect target because they are small, trusted, installed by developers, and designed to hold credentials.<br>
+<strong>WHY IT MATTERS:</strong> "Agent security" is moving from a research topic to an operational one.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Capability scoping, least-privilege credentials, approval gates, and treating every MCP server as untrusted code until proven otherwise.</p>
+
+<p><strong>TREND 2: JavaScript's tooling is being rewritten in Rust, and the JavaScript stays.</strong><br>
+<strong>WHAT THAT MEANS:</strong> React Compiler → Rust/Oxc. Bundler → Turbopack (Rust). Rollup → Rolldown (Rust). Linter → Oxlint (Rust). But what you <em>write</em> is still TypeScript.<br>
+<strong>WHY IT MATTERS:</strong> Build speed stops being a constraint on project size, which changes what is architecturally reasonable.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Nothing new. Just stop treating slow builds as normal, and do not panic-learn Rust. You are the customer here, not the supplier.</p>
+
+<p><strong>TREND 3: The single-threaded assumption of Node is being quietly abandoned at the framework level.</strong><br>
+<strong>WHAT THAT MEANS:</strong> Next.js 16.5 Go routes, edge runtimes, worker threads, and serverless isolates are all answers to the same question: what do you do when one thread is not enough?<br>
+<strong>WHY IT MATTERS:</strong> "Node is fine, just scale horizontally" is no longer the only answer. Frameworks are offering in-place escapes.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Today's system design concept. Everything else in this trend is downstream of it.</p>
+
+<p><strong>TREND 4: Model choice is becoming a configuration problem, not a decision.</strong><br>
+<strong>WHAT THAT MEANS:</strong> ~104 named models in 2026, 60%+ of them specialists, and vendors rerouting one model name to another after nine weeks. Nobody can keep up, and nobody is meant to.<br>
+<strong>WHY IT MATTERS:</strong> The durable work is the routing layer, the evaluation harness, the cost accounting and the fallback logic — all backend engineering.<br>
+<strong>WHAT I SHOULD LEARN:</strong> Model routing, retries, timeouts, circuit breakers, per-request cost logging. These are things you already half-know from REST APIs.</p>
+
+<p><strong>TREND 5: WebGPU is a browser fact, and shaders are becoming JavaScript.</strong><br>
+<strong>WHAT THAT MEANS:</strong> ~86.8% global support, all four engines shipping, and Three.js recommending <code>WebGPURenderer</code> as the default for new work with automatic WebGL fallback. TSL means shader authoring no longer requires learning a separate language.<br>
+<strong>WHY IT MATTERS:</strong> The barrier to creative/3D web development just dropped substantially for JavaScript developers specifically.<br>
+<strong>WHAT I SHOULD LEARN:</strong> TSL. And accept the API churn as the price of being early.</p>
+
+<hr>
+
+<h2>🚀 MY ACTION PLAN</h2>
+
+<h3>TODAY — 30 MINUTES</h3>
+<p>Learn render purity. Read the React Compiler introduction on react.dev and then grep your own codebase for <code>Date.now()</code> and <code>new Date()</code> inside component bodies. You will find at least one.</p>
+
+<h3>TODAY — 1 HOUR</h3>
+<p>Build <code>dep-check.js</code>: a single Node file that reads <code>package-lock.json</code>, batches every package name and version, POSTs them to <code>https://api.osv.dev/v1/querybatch</code>, and prints any package with a known vulnerability or malware advisory. No dependencies, no API key, about 40 lines. Run it against every project you own.</p>
+
+<h3>THIS WEEK</h3>
+<p>Blocking vs non-blocking work in Node. Build the two-route demo, feel the server freeze, then fix it with a <code>worker_threads</code> pool. Then read about BullMQ — do not install it yet, just understand what problem it solves.</p>
+
+<h3>THIS WEEK'S PROJECT</h3>
+<p><strong>"Safe MCP Server Inspector"</strong> — a small Next.js app that combines everything above:</p>
+<ul>
+<li>Paste an npm package name. The backend fetches its metadata, its <code>package.json</code>, and queries OSV for every version.</li>
+<li>Flag the things that actually mattered this month: does it declare <code>postinstall</code> or <code>preinstall</code>? Does any dependency point at a URL instead of a registry version? Are there suspicious version jumps (<code>99.0.0</code>, <code>10.1.0</code>) or <code>0.0.0-stage</code> stubs? How old is the latest version?</li>
+<li>Cache every lookup with a Next.js cache tag and a <code>cacheLife</code> profile, and add a "refresh" Server Action using <code>updateTag</code>. <em>(That is skill #1.)</em></li>
+<li>Run the whole-dependency-tree scan as a queued background job returning <code>202 Accepted</code> with a job ID, not inline. <em>(That is skill #2.)</em></li>
+</ul>
+<p><strong>Why this project:</strong> it exercises caching, queues and supply-chain security together, it is built on today's actual news, it is genuinely useful to you afterwards, and it is not a tutorial clone — which makes it worth more in a portfolio than three to-do apps.</p>
+
+<h3>IGNORE FOR NOW</h3>
+<p>Go, and Next.js Go routes. The feature is experimental, the benchmarks are first-party, and learning a new backend language would cost you weeks that belong to caching, queues and TSL. Revisit if and when it reaches stable.</p>
+
+<hr>
+
+<h2>🎯 IF I ONLY HAVE 1 HOUR TODAY</h2>
+<p><strong>Build <code>dep-check.js</code>.</strong></p>
+<p>One file. No dependencies. Read <code>package-lock.json</code>, pull out every <code>{ name, version }</code>, POST them in batches to <code>https://api.osv.dev/v1/querybatch</code>, print anything that comes back with an advisory ID.</p>
+<p>Not because it is the most intellectually interesting thing on this page — TSL is — but because in one hour it gives you four things at once: a real tool you will keep using, a working understanding of the OSV database that every registry and scanner in today's briefing depends on, hands-on practice with batched API calls, and an honest answer to the question "am I currently shipping any of this month's malware?"</p>
+<p>Everything else on this list can wait until tomorrow. Start with the lockfile.</p>
+
+<hr>
+<p><em>Generated by Hermes · 31 December 2026 · Sources: Google SEC statement, Anthropic, OpenAI, GitHub advisories (GHSA-mx29-vmmg-mmhj), OSV / OpenSSF, Amazon Inspector, three.js r188 release notes, Next.js / Vercel, React team announcements, MCP specification and registry releases, OX Security, SafeDep, The Hacker News, Netlify changelog.</em></p>
+
+</body>
+</html>
